@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bmkg-content-inatews.storage.googleapis.com https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://inatews-api.lleans.dev wss://inatews-api.lleans.dev https://tiles.openfreemap.org https://service.earthscope.org https://bmkg-content-inatews.storage.googleapis.com https://www.ioc-sealevelmonitoring.org; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bmkg-content-inatews.storage.googleapis.com https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://api-quake.lleans.dev wss://api-quake.lleans.dev https://tiles.openfreemap.org https://service.earthscope.org https://bmkg-content-inatews.storage.googleapis.com https://www.ioc-sealevelmonitoring.org; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

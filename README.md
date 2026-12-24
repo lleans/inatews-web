@@ -1,7 +1,7 @@
 # Earthquake page
 
 The site: a live map and list of earthquakes in Indonesia, a page for each quake, and the tsunami pages. Static files,
-built with Nuxt. Most of what it shows comes from the API at `inatews-api.lleans.dev`, whose answers are described in
+built with Nuxt. Most of what it shows comes from the API at `api-quake.lleans.dev`, whose answers are described in
 [`app/types/api.ts`](app/types/api.ts). Unofficial: for warnings, go to [BMKG](https://inatews.bmkg.go.id).
 
 ## Run, test, build
