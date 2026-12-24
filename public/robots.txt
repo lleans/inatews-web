@@ -1,0 +1,5 @@
+# Everything is public and meant to be found, also by AI search.
+User-agent: *
+Allow: /
+
+Sitemap: {SITE_URL}/sitemap.xml

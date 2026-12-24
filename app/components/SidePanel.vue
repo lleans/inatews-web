@@ -55,7 +55,7 @@ onMounted(() => {
 onBeforeUnmount(() => { if (!back) kept.scrolled.set(path, scroller.value!.scrollTop) })
 
 /** The keyboard would cover a field in the low sheet. */
-useEventListener(scroller, 'focusin', ({ target }) => { if ((target as Element).matches('input')) tall.value = true })
+useEventListener(scroller, 'focusin', ({ target }) => { if ((target as Element).matches('input:not([type=checkbox]), textarea')) tall.value = true })
 
 /* ----- dragging the handle ----- */
 

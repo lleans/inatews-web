@@ -14,11 +14,15 @@ const POLL_AFTER = 30e3
 const POLL_EVERY = 60e3
 /** So that thousands of pages that lost the socket together do not all ask in the same second. */
 const SPREAD = 10e3
+/** The first connection may take this long before the page says that there is none. */
+const PATIENCE = 10e3
 
 const quakes = shallowRef<Quake[]>([])
 /** 'loading' until the first answer; 'failed' only while there is nothing to show. */
 const phase = ref<'loading' | 'ready' | 'failed'>('loading')
 const connected = ref(false)
+/** The first connection is still being made: that is not a lost one. */
+const opening = ref(true)
 const source = shallowRef<SourceStatus>({ state: 'ok', lastOkAt: null })
 /** `before` is what the page showed until now, null for a new quake. */
 const arrived = createEventHook<{ message: QuakeMessage, before: Quake | null }>()
@@ -110,12 +114,20 @@ export function startQuakes() {
     }
   }
   onOpen(false) // not open yet
-  const live = connectLive(LIVE_URL, { onMessage, onOpen })
+  const patience = setTimeout(() => { opening.value = false }, PATIENCE)
+  const live = connectLive(LIVE_URL, {
+    onMessage,
+    onOpen: (open) => {
+      opening.value = false
+      onOpen(open)
+    },
+  })
   const wake = () => { if (document.visibilityState === 'visible') live.wake() }
   window.addEventListener('online', wake)
   document.addEventListener('visibilitychange', wake)
   return () => {
     live.close()
+    clearTimeout(patience)
     clearTimeout(poll)
     clearTimeout(retry)
     window.removeEventListener('online', wake)
@@ -126,7 +138,7 @@ export function startQuakes() {
 export type LiveState = 'connecting' | 'live' | 'late' | 'down' | 'offline'
 
 const state = computed<LiveState>(() => {
-  if (!connected.value) return phase.value === 'loading' ? 'connecting' : 'offline'
+  if (!connected.value) return phase.value === 'loading' || (opening.value && phase.value === 'ready') ? 'connecting' : 'offline'
   return source.value.state === 'ok' ? 'live' : source.value.state
 })
 

@@ -4,6 +4,7 @@
 import type { Quake } from '~/types/api'
 import { computed, onScopeDispose, ref, shallowRef, toValue, watchEffect, type Component, type MaybeRefOrGetter } from 'vue'
 import { loadStationHistory } from './useStationHistory'
+import type { Area } from '~/lib/area'
 import type { LatLon } from '~/lib/geo'
 import type { MmiTone } from '~/lib/shaking'
 
@@ -46,6 +47,8 @@ const stations = shallowRef<StationPin[] | null>(null)
 const opened = shallowRef<OpenStation | null>(null)
 const track = shallowRef<TrackPoint[] | null>(null)
 const page = shallowRef<MapPage | null>(null)
+/** An area that is being looked at or changed; the reader's own waits meanwhile. */
+const area = shallowRef<Area | null>(null)
 /** The track point being pointed at, on the map or in the list beside it. */
 const activePoint = ref<number | null>(null)
 /** The station being pointed at, in a list or on the map, by code. */
@@ -53,7 +56,7 @@ const activeStation = ref<string | null>(null)
 
 /** Read by QuakeMap.vue. */
 export const useMapOverlay = () => ({
-  selected, stations, opened, track, page, activePoint, activeStation,
+  selected, stations, opened, track, page, area, activePoint, activeStation,
   /** Stations, a track or a page's own layers, not the other quakes, are what the map is about. */
   busy: computed(() => Boolean(stations.value?.length || track.value || page.value)),
 })
@@ -67,6 +70,9 @@ function show<T>(target: { value: T | null }, source: MaybeRefOrGetter<T | null>
 
 /** Give the map key and the map options over to a page's own layers. */
 export const showPage = (own: MaybeRefOrGetter<MapPage | null>) => show(page, own)
+
+/** Outline this area. */
+export const showArea = (own: MaybeRefOrGetter<Area | null>) => show(area, own)
 
 /** Ring this quake and bring it into view. */
 export const showQuake = (quake: MaybeRefOrGetter<Quake | null>) => show(selected, quake)

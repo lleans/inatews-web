@@ -11,6 +11,8 @@ import WarningBlock from '~/components/tsunami/WarningBlock.vue'
 import { Button } from '~/components/ui/button'
 import { useMinute } from '~/composables/useNow'
 import { useSwipe } from '~/composables/useSwipe'
+import { usePageHead } from '~/composables/usePageHead'
+import { PAGES } from '~/lib/seo'
 import { useQuakes } from '~/composables/useQuakes'
 import { formatMag, wibDate } from '~/lib/format'
 import { BMKG_TSUNAMI } from '~/lib/links'
@@ -37,7 +39,7 @@ const most = computed(() => Math.max(1, ...rows.value.map(r => r.highest?.height
 
 useSwipe(useTemplateRef<HTMLElement>('body'), way => way === -1, () => navigateTo('/'))
 
-useHead({ title: 'Tsunamis in Indonesia' })
+usePageHead('/tsunami', PAGES['/tsunami'])
 </script>
 
 <template>

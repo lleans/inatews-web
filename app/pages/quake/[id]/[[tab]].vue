@@ -12,10 +12,10 @@ import { Button } from '~/components/ui/button'
 import { showQuake } from '~/composables/useMapOverlay'
 import { useMinute } from '~/composables/useNow'
 import { useSwipe } from '~/composables/useSwipe'
+import { usePageHead } from '~/composables/usePageHead'
 import { useQuakeDetail } from '~/composables/useQuakeDetail'
-import { formatMag } from '~/lib/format'
-import { placeName } from '~/lib/places'
 import { BMKG_TSUNAMI } from '~/lib/links'
+import { quakeTitle } from '~/lib/share'
 import { stationCode } from '~/lib/stationHistory'
 import { warningState } from '~/lib/tsunami/state'
 
@@ -91,7 +91,11 @@ watch(tab, () => {
   scroller.scrollTop = Math.min(scroller.scrollTop, header.value!.lineAt())
 }, { flush: 'post' })
 
-useHead({ title: () => (quake.value ? `M${formatMag(quake.value.mag)} ${placeName(quake.value.place)}` : 'Earthquake') })
+// the tabs are one page to a search engine
+usePageHead(`/quake/${id}`, () => {
+  const title = quake.value ? quakeTitle(quake.value) : 'Earthquake'
+  return { title, description: `${title}: shaking, stations, seismograms and tsunami message, from BMKG data. Unofficial.` }
+})
 </script>
 
 <template>

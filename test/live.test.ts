@@ -191,6 +191,31 @@ describe('useQuakes', () => {
     stop()
   })
 
+  it('does not call the first connection lost while it is still opening', async () => {
+    const { state, stop } = await start()
+    await settle()
+    expect(state.value).toBe('connecting')
+    await vi.advanceTimersByTimeAsync(9000)
+    expect(state.value).toBe('connecting')
+    FakeSocket.last.open()
+    expect(state.value).toBe('live')
+    FakeSocket.last.fail()
+    expect(state.value).toBe('offline')
+    stop()
+  })
+
+  it('says so when the first connection fails, or takes over 10 s', async () => {
+    const first = await start()
+    await settle()
+    FakeSocket.last.fail()
+    expect(first.state.value).toBe('offline')
+    first.stop()
+    const second = await start()
+    await vi.advanceTimersByTimeAsync(10e3)
+    expect(second.state.value).toBe('offline')
+    second.stop()
+  })
+
   it('keeps trying when the first load fails', async () => {
     fetched.mockRejectedValueOnce(new TypeError('failed'))
     const { phase, quakes, stop } = await start()

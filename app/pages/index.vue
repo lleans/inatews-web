@@ -12,6 +12,8 @@ import { useMonth } from '~/composables/useMonth'
 import { useMinute, useNow } from '~/composables/useNow'
 import { FILTERS, useQuakeFilter } from '~/composables/useQuakeFilter'
 import { useSwipe } from '~/composables/useSwipe'
+import { usePageHead } from '~/composables/usePageHead'
+import { PAGES } from '~/lib/seo'
 import { useQuakes } from '~/composables/useQuakes'
 import { BMKG_TSUNAMI } from '~/lib/links'
 import { wibShort } from '~/lib/format'
@@ -45,7 +47,7 @@ useSwipe(useTemplateRef<HTMLElement>('body'), way => way === 1, () => navigateTo
 
 const top = computed(() => headline(quakes.value, now.value))
 
-useHead({ title: 'Indonesia earthquakes, live' })
+usePageHead('/', PAGES['/'])
 </script>
 
 <template>

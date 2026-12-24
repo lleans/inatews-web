@@ -16,6 +16,7 @@ import WarningBlock from '~/components/tsunami/WarningBlock.vue'
 import WarningSteps from '~/components/tsunami/WarningSteps.vue'
 import { Button } from '~/components/ui/button'
 import { showQuake } from '~/composables/useMapOverlay'
+import { usePageHead } from '~/composables/usePageHead'
 import { formatMag, wibDate } from '~/lib/format'
 import { BMKG_TSUNAMI } from '~/lib/links'
 import { gaugeKey, gaugesOf, openingStep, stateTag, stepsOf } from '~/lib/tsunami/events'
@@ -70,7 +71,10 @@ const SOURCES = [
   { what: 'Short gaps in the recording', from: 'joined' },
   { what: 'Sea level', from: 'Flanders Marine Institute (VLIZ); Intergovernmental Oceanographic Commission (IOC) (2026): Sea level station monitoring facility. DOI 10.14284/482', url: 'https://doi.org/10.14284/482' },
 ]
-useHead({ title: () => (event.value ? `Tsunami, ${wibDate(event.value.time)}` : 'Tsunami') })
+usePageHead(`/tsunami/${id}`, () => {
+  const title = event.value ? `Tsunami, ${wibDate(event.value.time)}` : 'Tsunami'
+  return { title, description: `${title}: BMKG’s messages, measured wave heights and sea level recordings. Unofficial.` }
+})
 </script>
 
 <template>

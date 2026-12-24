@@ -1,0 +1,24 @@
+# Indonesia Earthquakes Live
+
+> A free, independent web page that shows earthquakes in and around Indonesia on a live map, from the public data of BMKG, Indonesia's agency for weather, climate and geophysics. It is not an official BMKG website and not an early warning.
+
+Address: {SITE_URL}/
+
+## What it shows
+
+- A live map and list of earthquakes: magnitude, depth, place and time, for the last 24 hours, 7 days or 30 days, and the felt and the strong ones apart.
+- A page for each earthquake: shaking by place, the stations that recorded it, seismograms, how BMKG's figures changed, and the nearest known fault.
+- Tsunami messages of BMKG, and past tsunamis with measured wave heights and sea level recordings.
+- Values marked with ≈ are this site's own estimates, not BMKG's.
+
+## Data
+
+- Earthquakes, shaking and tsunami messages: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika), through InaTEWS. BMKG's first figures come about 2 minutes after an earthquake and may change.
+- Seismograms: EarthScope. Sea levels: IOC Sea Level Station Monitoring Facility (VLIZ).
+- Map: OpenFreeMap, with data from OpenStreetMap contributors.
+- For warnings and official information, go to BMKG: https://inatews.bmkg.go.id
+
+## Pages
+
+- [Live map]({SITE_URL}/): the latest earthquakes
+- [Tsunamis]({SITE_URL}/tsunami): BMKG's latest tsunami message and past events

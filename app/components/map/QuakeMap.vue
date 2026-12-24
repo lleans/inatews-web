@@ -32,7 +32,7 @@ const age = (quake: Quake) => (Date.now() - Date.parse(quake.time)) / 1000
 const { quakes } = useQuakes()
 const { shown } = useQuakeFilter()
 const route = useRoute()
-const { selected, stations, opened, track, page, activePoint, activeStation, busy } = useMapOverlay()
+const { selected, stations, opened, track, page, area, activePoint, activeStation, busy } = useMapOverlay()
 const { alert } = useAreaAlert()
 const { openStation } = useStationHistory()
 const { on: faults, failed: faultsFailed } = useFaults()
@@ -94,7 +94,7 @@ const pin = computed(() => stations.value?.find(s => s.code === activeStation.va
 /** Filled by StationNote, carried by the map's popup. */
 const stationNote = document.createElement('div')
 draw(() => pin.value, (at, map) => map.pointAtStation(at, stationNote))
-draw(() => alert.value?.area ?? null, (area, map) => map.setArea(area))
+draw(() => area.value ?? alert.value?.area ?? null, (area, map) => map.setArea(area))
 
 /* ----- what is out of sight: on the live view only ----- */
 

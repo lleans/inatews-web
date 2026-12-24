@@ -20,11 +20,15 @@ A build needs the address of the API in the environment variable `API_URL`, for 
 `.env.example`). It goes into the pages and into the security policy in `public/_headers`. On Cloudflare Pages it is set
 under Settings > Variables and Secrets; a change takes effect with the next deployment.
 
+`SITE_URL`, set the same way, is the site's own address. Search engines and link previews need it: `app/lib/seo.ts` has
+their titles and descriptions, and the build puts the address into `robots.txt`, `sitemap.xml` and `llms.txt`. Without
+it the site works, but these are left out.
+
 ## Where things are
 
 | In `app/` | |
 |---|---|
-| `pages/` | `/` live, `/quake/<id>/<tab>`, `/tsunami`, `/tsunami/<id>` |
+| `pages/` | `/` live, `/quake/<id>/<tab>`, `/tsunami`, `/tsunami/<id>`, and `/watchdog` for the owner |
 | `components/live`, `detail`, `tsunami`, `alert` | what stands in the panel; each tab of a quake is loaded when it is opened |
 | `components/map`, `lib/map` | the MapLibre map: `QuakeMap.vue` decides what it shows, `quakeMap.ts` draws it |
 | `components/SidePanel.vue` | the panel of every page: beside the map, or a sheet over the lower half of a phone |
@@ -41,6 +45,13 @@ under Settings > Variables and Secrets; a change takes effect with the next depl
   mark, and never shown as BMKG's.
 - **Phone or wide:** use the `side:` and `stacked:` variants for where the panel is, `lg:` for sizes
   (`assets/css/main.css`, `lib/layout.ts`).
+- **Watchdog** (`pages/watchdog`, `components/watchdog`, `lib/watchdog`): the owner's alerts, which the API watches and
+  sends to webhooks. It opens with the API's secret code, which stays in that browser. Nothing links to it elsewhere,
+  but what protects it is the code, not the address. The editor only shows the message; the API reads and checks it.
+- **Shared links to a quake** (`functions/quake/`, `lib/share.ts`): Cloudflare Pages runs this for `/quake/…` and puts
+  that quake's title and picture into the page for link previews. It needs `API_URL` and `SITE_URL` as above. Each load
+  of such an address counts as one of the account's 100,000 free Worker requests a day; keep Settings > Runtime > "Fail
+  open", so that over the limit the page still comes, without the quake's picture.
 - **Escape** goes one step back, the topmost thing first (`lib/escape.ts`).
 - **Colours** of depth are in `lib/depth.ts`. Red is only for danger, violet only for the first station.
 - `test/golden/` holds results of the prototype's calculations, `test/fixtures/` saved answers of the API.
