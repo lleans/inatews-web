@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* One alert: its area, and up to three webhooks. Nothing is stored before Save. */
-import { Plus, Trash2 } from '@lucide/vue'
+import { Check, Plus, Trash2 } from '@lucide/vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import AreaPicker from '~/components/alert/AreaPicker.vue'
 import BackLink from '~/components/BackLink.vue'
@@ -30,7 +30,13 @@ const open = ref(0)
 const drawing = ref(false)
 /** Which kind of message is looked at and tested. */
 const event = ref<WatchEvent>('quake')
-const done = ref('')
+/** What the last press came to. It is said on that button, so that nothing moves. */
+const done = ref<{ on: 'save' | 'test', text: string, failed?: boolean } | null>(null)
+const doing = ref<'save' | 'test' | null>(null)
+// a new alert gets its own address when it is stored, which opens this page again
+const justSaved = useState('watchdog-just-saved', () => '')
+if (justSaved.value === id) done.value = { on: 'save', text: 'Saved' }
+justSaved.value = ''
 
 const newHook = (): WantedHook => ({ id: newId(), address: '', template: overview.value!.presets[0]!.text })
 function begin() {
@@ -46,8 +52,8 @@ watch(overview, () => { if (!draft.value) begin() }, { immediate: true })
 showArea(() => draft.value?.area ?? null)
 
 const dirty = computed(() => draft.value !== null && JSON.stringify(draft.value) !== clean.value)
-watch(dirty, (now) => { if (now) done.value = '' })
-watch(event, () => { done.value = '' })
+watch(dirty, (now) => { if (now) done.value = null })
+watch(event, () => { if (done.value?.on === 'test') done.value = null })
 onBeforeRouteLeave(() => !dirty.value || !unlocked.value || confirm('Leave without saving?'))
 
 /** What still has to be filled in, said before the API has to refuse it. */
@@ -62,15 +68,27 @@ const missing = computed(() => {
 
 async function store() {
   const d = draft.value!
-  if (!await save(id, { ...d, area: d.area! })) return
+  done.value = null
+  doing.value = 'save'
+  const ok = await save(id, { ...d, area: d.area! })
+  doing.value = null
+  if (!ok) return
   begin()
-  done.value = 'Saved.'
-  if (fresh) navigateTo(`/watchdog/${id}`, { replace: true })
+  done.value = { on: 'save', text: 'Saved' }
+  if (!fresh) return
+  justSaved.value = id
+  navigateTo(`/watchdog/${id}`, { replace: true })
 }
 async function tryIt() {
-  if (!await test(id, event.value)) return
+  done.value = null
+  doing.value = 'test'
+  const tried = event.value
+  const ok = await test(id, tried)
+  doing.value = null
+  if (!ok) return
+  const { length } = stored.value!.hooks
   const failed = stored.value!.hooks.filter(h => !h.last?.ok).length
-  done.value = failed ? `Sent, but ${failed} of ${stored.value!.hooks.length} failed.` : `${event.value === 'tsunami' ? 'Tsunami' : 'Quake'} test sent.`
+  done.value = { on: 'test', text: failed ? `${failed} of ${length} failed` : `${tried === 'tsunami' ? 'Tsunami' : 'Quake'} test sent`, failed: failed > 0 }
 }
 async function drop() {
   if (!confirm(`Delete “${stored.value!.name}”?`) || !await remove(id)) return
@@ -130,15 +148,22 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
 
         <footer class="sticky bottom-0 z-20 -mx-5 space-y-2 border-t border-border bg-card px-5 py-3 lg:-mx-6 lg:px-6">
           <p v-if="problem" class="text-[13px] text-hot" role="alert">{{ problem }}</p>
-          <p v-else-if="done" class="text-[13px]" role="status">{{ done }}</p>
           <p v-else-if="dirty && missing" class="t-caption">{{ missing }}</p>
           <div class="flex gap-2">
-            <Button type="submit" class="flex-1" :disabled="busy || !dirty || Boolean(missing)">{{ busy ? 'Working…' : 'Save' }}</Button>
+            <Button type="submit" class="flex-1" :disabled="busy || !dirty || Boolean(missing)"><template v-if="done?.on === 'save'"><Check />Saved</template><template v-else>{{ doing === 'save' ? 'Saving…' : 'Save' }}</template></Button>
             <template v-if="stored">
-              <Button variant="outline" :disabled="busy || dirty" @click="tryIt">Send a {{ event }} test</Button>
+              <Button variant="outline" :disabled="busy || dirty" @click="tryIt">
+                <!-- the usual words stay underneath, to hold the width -->
+                <span class="grid text-center *:col-start-1 *:row-start-1">
+                  <span :class="(doing === 'test' || done?.on === 'test') && 'invisible'">Send a {{ event }} test</span>
+                  <span v-if="doing === 'test'">Sending…</span>
+                  <span v-else-if="done?.on === 'test'" :class="done.failed && 'text-hot'">{{ done.text }}</span>
+                </span>
+              </Button>
               <Button variant="ghost" :disabled="busy" @click="drop">Delete</Button>
             </template>
           </div>
+          <p class="sr-only" role="status">{{ done?.text }}</p>
         </footer>
       </form>
     </div>
