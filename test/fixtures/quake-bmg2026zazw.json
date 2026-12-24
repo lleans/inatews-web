@@ -1,0 +1,28 @@
+{
+ "quake": {
+  "id": "bmg2026zazw",
+  "bmgId": "bmg2026zazw",
+  "wibIds": [],
+  "time": "2026-12-23T07:27:33.925Z",
+  "lat": -8.084,
+  "lon": 118.54,
+  "depth": 15.4,
+  "mag": 2.7,
+  "place": "Sumbawa Region, Indonesia",
+  "placeLang": "en",
+  "reviewed": true,
+  "phases": 23,
+  "felt": null,
+  "tsunami": null,
+  "firstSeen": "2026-12-23T07:30:03.925Z",
+  "updatedAt": "2026-12-23T07:30:03.925Z"
+ },
+ "alerts": [],
+ "revisions": [],
+ "felt": [],
+ "shaking": [],
+ "focal": null,
+ "tensor": null,
+ "images": [],
+ "narrativeHtml": null
+}

@@ -1,0 +1,620 @@
+{
+ "quake": {
+  "id": "bmg2026yrvr",
+  "bmgId": "bmg2026yrvr",
+  "wibIds": [
+   "20261218140942",
+   "20261218140649"
+  ],
+  "time": "2026-12-18T07:06:48.236Z",
+  "lat": -9.789,
+  "lon": 121.372,
+  "depth": 106.9,
+  "mag": 5.9,
+  "place": "Savu Sea",
+  "placeLang": "en",
+  "reviewed": true,
+  "phases": 339,
+  "felt": "IV-V Saburaijua, IV Kab. Sumba Timur, III-IV Kab. Bima, III-IV Kota Bima, III-IV Kab. Sumbawa, III-IV Kab. Sumbawa Barat, III-IV Kab. Lombok Timur, III-IV Kab. Lombok Utara, III-IV Kota Mataram, III-IV Kab. Lombok Tengah, III-IV Kab. Ende, III Kab. Manggarai Barat, III Kab. Manggarai, III Kab. Sikka, III Kab. Rote, III Kab. Lembata, III Kab. Kupang, III Kota Kupang, II-III Kab. Sumba Barat Daya, II-III Denpasar, II Kab. Timor Tengah Selatan",
+  "tsunami": null,
+  "firstSeen": "2026-12-18T07:09:18.236Z",
+  "updatedAt": "2026-12-18T07:11:49.000Z"
+ },
+ "alerts": [
+  {
+   "wibId": "20261218140942",
+   "subject": "Gempa M>5",
+   "headline": "Info Gempa Mag:6.8, 18-Des-26 14:06:49 WIB, Lok:9.74 LS, 121.39 BT (102 km BaratLaut SABURAIJUA-NTT), Kedlmn:98 Km ::BMKG",
+   "description": "Telah terjadi gempabumi dengan kekuatan:6.8, lokasi: 102 km BaratLaut SABURAIJUA-NTT, waktu:18-Des-26 14:06:49 WIB, Gempa ini tidak berpotensi TSUNAMI",
+   "instructions": [
+    "Hati-hati terhadap gempabumi susulan yang mungkin terjadi"
+   ],
+   "area": "102 km BaratLaut SABURAIJUA-NTT",
+   "potential": "tidak berpotensi TSUNAMI",
+   "felt": null,
+   "sentAt": "2026-12-18T07:09:42.000Z"
+  },
+  {
+   "wibId": "20261218140649",
+   "subject": "Warning Gempa dirasakan",
+   "headline": "Info Gempa dirasakan Mag:6.8, 18-Des-26 14:06:49 WIB, Lok:9.74 LS, 121.39 BT (Pusat gempa berada di laut 103 km barat laut Saburaijua), Kedlmn:98 Km ::BMKG",
+   "description": "Telah terjadi gempabumi mag:6.8, lokasi:Pusat gempa berada di laut 103 km barat laut Saburaijua, waktu:18-Des-26 14:06:49 WIB, kedlmn:98 Km, gempa ini dirasakan(MMI):IV-V Saburaijua, IV Kab. Sumba Timur, III-IV Kab. Bima, III-IV Kota Bima, III-IV Kab. Sumbawa, III-IV Kab. Sumbawa Barat, III-IV Kab. Lombok Timur, III-IV Kab. Lombok Utara, III-IV Kota Mataram, III-IV Kab. Lombok Tengah, III-IV Kab. Ende, III Kab. Manggarai Barat, III Kab. Manggarai, III Kab. Sikka, III Kab. Rote, III Kab. Lembata, III Kab. Kupang, III Kota Kupang, II-III Kab. Sumba Barat Daya, II-III Denpasar, II Kab. Timor Tengah Selatan",
+   "instructions": [
+    "Hati-hati terhadap gempabumi susulan yang mungkin terjadi"
+   ],
+   "area": "Pusat gempa berada di laut 103 km barat laut Saburaijua",
+   "potential": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+   "felt": "IV-V Saburaijua, IV Kab. Sumba Timur, III-IV Kab. Bima, III-IV Kota Bima, III-IV Kab. Sumbawa, III-IV Kab. Sumbawa Barat, III-IV Kab. Lombok Timur, III-IV Kab. Lombok Utara, III-IV Kota Mataram, III-IV Kab. Lombok Tengah, III-IV Kab. Ende, III Kab. Manggarai Barat, III Kab. Manggarai, III Kab. Sikka, III Kab. Rote, III Kab. Lembata, III Kab. Kupang, III Kota Kupang, II-III Kab. Sumba Barat Daya, II-III Denpasar, II Kab. Timor Tengah Selatan",
+   "sentAt": "2026-12-18T07:11:49.000Z"
+  }
+ ],
+ "revisions": [
+  {
+   "at": "2026-12-18T07:08:24.000Z",
+   "minutesAfter": 1.55,
+   "lat": -9.68,
+   "lon": 121.39,
+   "depth": 80,
+   "phases": 16,
+   "magType": null,
+   "mag": null,
+   "magCount": null,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:24.000Z",
+   "minutesAfter": 1.55,
+   "lat": -9.68,
+   "lon": 121.39,
+   "depth": 80,
+   "phases": 16,
+   "magType": "M",
+   "mag": 6.39,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:27.000Z",
+   "minutesAfter": 1.6,
+   "lat": -9.68,
+   "lon": 121.39,
+   "depth": 80,
+   "phases": 16,
+   "magType": "M",
+   "mag": 6.4,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:32.000Z",
+   "minutesAfter": 1.68,
+   "lat": -9.68,
+   "lon": 121.39,
+   "depth": 80,
+   "phases": 16,
+   "magType": "M",
+   "mag": 6.42,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:35.000Z",
+   "minutesAfter": 1.73,
+   "lat": -9.68,
+   "lon": 121.39,
+   "depth": 80,
+   "phases": 16,
+   "magType": "M",
+   "mag": 6.42,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:35.000Z",
+   "minutesAfter": 1.73,
+   "lat": -9.67,
+   "lon": 121.39,
+   "depth": 82,
+   "phases": 18,
+   "magType": "M",
+   "mag": 6.31,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:45.000Z",
+   "minutesAfter": 1.91,
+   "lat": -9.7,
+   "lon": 121.36,
+   "depth": 91,
+   "phases": 25,
+   "magType": "M",
+   "mag": 6.6,
+   "magCount": 18,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:47.000Z",
+   "minutesAfter": 1.93,
+   "lat": -9.7,
+   "lon": 121.36,
+   "depth": 91,
+   "phases": 25,
+   "magType": "M",
+   "mag": 6.6,
+   "magCount": 18,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:56.000Z",
+   "minutesAfter": 2.1,
+   "lat": -9.7,
+   "lon": 121.36,
+   "depth": 91,
+   "phases": 25,
+   "magType": "M",
+   "mag": 6.62,
+   "magCount": 18,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:08:59.000Z",
+   "minutesAfter": 2.16,
+   "lat": -9.75,
+   "lon": 121.4,
+   "depth": 104,
+   "phases": 38,
+   "magType": "M",
+   "mag": 6.49,
+   "magCount": 29,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:01.000Z",
+   "minutesAfter": 2.2,
+   "lat": -9.75,
+   "lon": 121.4,
+   "depth": 104,
+   "phases": 38,
+   "magType": "M",
+   "mag": 6.49,
+   "magCount": 29,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:07.000Z",
+   "minutesAfter": 2.28,
+   "lat": -9.75,
+   "lon": 121.4,
+   "depth": 104,
+   "phases": 38,
+   "magType": "M",
+   "mag": 6.49,
+   "magCount": 29,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:12.000Z",
+   "minutesAfter": 2.36,
+   "lat": -9.75,
+   "lon": 121.4,
+   "depth": 104,
+   "phases": 38,
+   "magType": "M",
+   "mag": 6.56,
+   "magCount": 29,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:17.000Z",
+   "minutesAfter": 2.45,
+   "lat": -9.75,
+   "lon": 121.4,
+   "depth": 104,
+   "phases": 38,
+   "magType": "M",
+   "mag": 6.59,
+   "magCount": 29,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:19.000Z",
+   "minutesAfter": 2.5,
+   "lat": -9.75,
+   "lon": 121.4,
+   "depth": 104,
+   "phases": 38,
+   "magType": "M",
+   "mag": 6.61,
+   "magCount": 29,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:19.000Z",
+   "minutesAfter": 2.5,
+   "lat": -9.82,
+   "lon": 121.37,
+   "depth": 113,
+   "phases": 54,
+   "magType": "M",
+   "mag": 6.6,
+   "magCount": 41,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:22.000Z",
+   "minutesAfter": 2.55,
+   "lat": -9.82,
+   "lon": 121.37,
+   "depth": 113,
+   "phases": 54,
+   "magType": "M",
+   "mag": 6.6,
+   "magCount": 41,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:27.000Z",
+   "minutesAfter": 2.63,
+   "lat": -9.82,
+   "lon": 121.37,
+   "depth": 113,
+   "phases": 54,
+   "magType": "M",
+   "mag": 6.58,
+   "magCount": 41,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:27.000Z",
+   "minutesAfter": 2.63,
+   "lat": -9.82,
+   "lon": 121.37,
+   "depth": 113,
+   "phases": 54,
+   "magType": "Mw(mB)",
+   "mag": 6.64,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:32.000Z",
+   "minutesAfter": 2.71,
+   "lat": -9.82,
+   "lon": 121.37,
+   "depth": 113,
+   "phases": 54,
+   "magType": "Mw(mB)",
+   "mag": 6.61,
+   "magCount": 13,
+   "manual": false
+  },
+  {
+   "at": "2026-12-18T07:09:33.000Z",
+   "minutesAfter": 2.73,
+   "lat": -9.74,
+   "lon": 121.39,
+   "depth": 98,
+   "phases": 43,
+   "magType": "Mw(mB)",
+   "mag": 6.75,
+   "magCount": 13,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:11:22.000Z",
+   "minutesAfter": 4.56,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:11:29.000Z",
+   "minutesAfter": 4.66,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:11:33.000Z",
+   "minutesAfter": 4.73,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:12:31.000Z",
+   "minutesAfter": 5.7,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:12:54.000Z",
+   "minutesAfter": 6.08,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:13:19.000Z",
+   "minutesAfter": 6.5,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:13:36.000Z",
+   "minutesAfter": 6.78,
+   "lat": -9.84,
+   "lon": 121.37,
+   "depth": 106,
+   "phases": 113,
+   "magType": "Mw(mB)",
+   "mag": 6.45,
+   "magCount": 57,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:14:04.000Z",
+   "minutesAfter": 7.25,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "Mw(mB)",
+   "mag": 6.28,
+   "magCount": 162,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:16:29.000Z",
+   "minutesAfter": 9.66,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "Mw(mB)",
+   "mag": 6.28,
+   "magCount": 162,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:16:50.000Z",
+   "minutesAfter": 10.01,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "Mw(mB)",
+   "mag": 6.28,
+   "magCount": 162,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:16:58.000Z",
+   "minutesAfter": 10.16,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "Mw",
+   "mag": 6.26,
+   "magCount": 53,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:17:49.000Z",
+   "minutesAfter": 11.01,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "MLv",
+   "mag": 6.65,
+   "magCount": 59,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:19:49.000Z",
+   "minutesAfter": 13,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "MLv",
+   "mag": 6.65,
+   "magCount": 59,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:19:54.000Z",
+   "minutesAfter": 13.1,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "Mw",
+   "mag": 5.91,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:20:02.000Z",
+   "minutesAfter": 13.23,
+   "lat": -9.85,
+   "lon": 121.36,
+   "depth": 109,
+   "phases": 261,
+   "magType": "MLv",
+   "mag": 6.65,
+   "magCount": 59,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:22:30.000Z",
+   "minutesAfter": 15.68,
+   "lat": -9.77,
+   "lon": 121.36,
+   "depth": 104,
+   "phases": 341,
+   "magType": "MLv",
+   "mag": 6.64,
+   "magCount": 60,
+   "manual": true
+  },
+  {
+   "at": "2026-12-18T07:32:21.000Z",
+   "minutesAfter": 25.53,
+   "lat": -9.77,
+   "lon": 121.36,
+   "depth": 104,
+   "phases": 341,
+   "magType": "mb",
+   "mag": 6.29,
+   "magCount": 227,
+   "manual": true
+  }
+ ],
+ "felt": [
+  {
+   "lo": 4,
+   "hi": 5,
+   "places": [
+    "Saburaijua"
+   ]
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "places": [
+    "Kab. Sumba Timur"
+   ]
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "places": [
+    "Kab. Bima",
+    "Kota Bima",
+    "Kab. Sumbawa",
+    "Kab. Sumbawa Barat",
+    "Kab. Lombok Timur",
+    "Kab. Lombok Utara",
+    "Kota Mataram",
+    "Kab. Lombok Tengah",
+    "Kab. Ende"
+   ]
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "places": [
+    "Kab. Manggarai Barat",
+    "Kab. Manggarai",
+    "Kab. Sikka",
+    "Kab. Rote",
+    "Kab. Lembata",
+    "Kab. Kupang",
+    "Kota Kupang"
+   ]
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "places": [
+    "Kab. Sumba Barat Daya",
+    "Denpasar"
+   ]
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "places": [
+    "Kab. Timor Tengah Selatan"
+   ]
+  }
+ ],
+ "shaking": [],
+ "focal": {
+  "np1": {
+   "strike": 165.91986967397634,
+   "dip": 47.78358177194161,
+   "rake": 161.80890226424697
+  },
+  "np2": {
+   "strike": 268.3712525442183,
+   "dip": 76.63169788624167,
+   "rake": 43.68131815653984
+  },
+  "mw": 5.96,
+  "depth": 101
+ },
+ "tensor": {
+  "np1": {
+   "strike": 165.9,
+   "dip": 47.8,
+   "rake": 161.8
+  },
+  "np2": {
+   "strike": 268.4,
+   "dip": 76.6,
+   "rake": 43.7
+  },
+  "mw": 6,
+  "depth": 101,
+  "stations": 37,
+  "exponent": 17,
+  "mrr": 2.76,
+  "mtt": -3.02,
+  "mpp": 0.26,
+  "mrt": -5.73,
+  "mrp": -2.05,
+  "mtp": 6.34
+ },
+ "images": [
+  {
+   "kind": "shakemap",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261218140942.mmi.jpg"
+  },
+  {
+   "kind": "focal",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261218140942_focal.png"
+  },
+  {
+   "kind": "tensor",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/mt.bmg2026yrvr.png"
+  }
+ ],
+ "narrativeHtml": "<p><strong>GEMPABUMI TEKTONIK M6,8 DI SABURAIJUA, NUSA TENGGARA TIMUR</strong><br><strong>TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p><br><br>Hari Jum'at, 18 Desember 2026, pukul 14:06:49 WIB wilayah Saburaijua-Nusa Tenggara Timur diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter <em>update</em> dengan magnitudo <strong>M6,3 </strong>pada kedalaman <strong>104 km</strong>. Episenter gempa bumi terletak pada koordinat 9,77° LS; 121,36° BT, atau tepatnya berlokasi di <strong>laut</strong> pada jarak 101 km barat laut Saburaijua-NTT. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI.</strong><br><br>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi menengah akibat deformasi batuan dalam lempeng. Hasil analisis mekanisme sumber menunjukkan bahwa gempabumi memiliki mekanisme sesar naik dengan kombinasi mendatar (<em>oblique thrust fault)</em>.<br><br>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:<br>1. IV-V MMI (<strong>Getaran dirasakan hampir semua penduduk, orang banyak terbangun</strong>) di Kab. Sabu Raijua<br>2. IV MMI (<strong>Bila pada siang hari dirasakan oleh orang banyak dalam rumah</strong>) di Kab. Sumba Timur<br>3. III-IV MMI (<strong>Bila pada siang hari dirasakan oleh orang banyak dalam rumah</strong>) di Kab. Bima, Kota Bima, Kab. Sumbawa, Kab. Sumbawa Barat, Kab. Lombok Barat, Kab. Lombok Timur, Kab. Lombok Utara, Kota Mataram, Kab. Lombok Tengah dan Kab. Ende<br>4. III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Kab. Manggarai Barat, Kab. Manggarai, Kab, Sikka, Kab. RoteI, Kab. Lembata, Kab. Kupang dan Kota Kupang<br>5. II-III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Kab. Sumba Barat Daya dan Denpasar<br>6. II MMI (<strong>Getaran dirasakan oleh beberapa orang, benda-benda ringan yang digantung bergoyang</strong>) di Kab. Timor Tengah Selatan<br><br>Hingga pukul 14:35 WIB, hasil monitoring BMKG menunjukkan tidak adanya aktivitas gempa bumi susulan (<em>aftershock</em>).<br><br>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat.<br><br>Himbauan kepada masyarakat:<br>1.Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.<br>2. Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.<br><br>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi seperti media sosial @infoBMKG, website www.bmkg.go.id atau https://inatews.bmkg.go.id/, dan Mobile Apps infobmkg atau wrs-bmkg.<br><br>Jakarta, 18 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG</p>\n<p><br><br><strong>Dr. WIJAYANTO, S.T., M.Sc.</strong></p>"
+}

@@ -1,0 +1,754 @@
+{
+ "quake": {
+  "id": "bmg2026yzik",
+  "bmgId": "bmg2026yzik",
+  "wibIds": [
+   "20261222163258",
+   "20261222163016"
+  ],
+  "time": "2026-12-22T09:30:16.535Z",
+  "lat": -6.261,
+  "lon": 104.235,
+  "depth": 48,
+  "mag": 5.1,
+  "place": "Sunda Strait, Indonesia",
+  "placeLang": "en",
+  "reviewed": true,
+  "phases": 162,
+  "felt": "III Bengkunat, III Pematang Sawah, III Lemong, II - III Liwa, II Semaka",
+  "tsunami": null,
+  "firstSeen": "2026-12-22T09:32:46.535Z",
+  "updatedAt": "2026-12-22T09:35:16.000Z"
+ },
+ "alerts": [
+  {
+   "wibId": "20261222163258",
+   "subject": "Gempa M>5",
+   "headline": "Info Gempa Mag:5.1, 22-Des-26 16:30:16 WIB, Lok:6.18 LS, 104.31 BT (87 km BaratDaya TANGGAMUS-LAMPUNG), Kedlmn:18 Km ::BMKG",
+   "description": "Telah terjadi gempabumi dengan kekuatan:5.1, lokasi: 87 km BaratDaya TANGGAMUS-LAMPUNG, waktu:22-Des-26 16:30:16 WIB, Gempa ini tidak berpotensi TSUNAMI",
+   "instructions": [
+    "Hati-hati terhadap gempabumi susulan yang mungkin terjadi"
+   ],
+   "area": "87 km BaratDaya TANGGAMUS-LAMPUNG",
+   "potential": "tidak berpotensi TSUNAMI",
+   "felt": null,
+   "sentAt": "2026-12-22T09:32:58.000Z"
+  },
+  {
+   "wibId": "20261222163016",
+   "subject": "Warning Gempa dirasakan",
+   "headline": "Info Gempa dirasakan Mag:5.1, 22-Des-26 16:30:16 WIB, Lok:6.18 LS, 104.31 BT (Pusat gempa berada di laut 87 km Barat Daya Tanggamus), Kedlmn:18 Km ::BMKG",
+   "description": "Telah terjadi gempabumi mag:5.1, lokasi:Pusat gempa berada di laut 87 km Barat Daya Tanggamus, waktu:22-Des-26 16:30:16 WIB, kedlmn:18 Km, gempa ini dirasakan(MMI):III Bengkunat, III Pematang Sawah, III Lemong, II - III Liwa, II Semaka",
+   "instructions": [
+    "Hati-hati terhadap gempabumi susulan yang mungkin terjadi"
+   ],
+   "area": "Pusat gempa berada di laut 87 km Barat Daya Tanggamus",
+   "potential": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+   "felt": "III Bengkunat, III Pematang Sawah, III Lemong, II - III Liwa, II Semaka",
+   "sentAt": "2026-12-22T09:35:16.000Z"
+  }
+ ],
+ "revisions": [
+  {
+   "at": "2026-12-22T09:31:41.000Z",
+   "minutesAfter": 1.43,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 19,
+   "magType": null,
+   "mag": null,
+   "magCount": null,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:31:41.000Z",
+   "minutesAfter": 1.43,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 19,
+   "magType": "M",
+   "mag": 5.11,
+   "magCount": 15,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:31:41.000Z",
+   "minutesAfter": 1.43,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 19,
+   "magType": "M",
+   "mag": 5.12,
+   "magCount": 15,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:31:47.000Z",
+   "minutesAfter": 1.51,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 19,
+   "magType": "M",
+   "mag": 5.18,
+   "magCount": 15,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:31:51.000Z",
+   "minutesAfter": 1.6,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 19,
+   "magType": "M",
+   "mag": 5.2,
+   "magCount": 15,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:31:51.000Z",
+   "minutesAfter": 1.6,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 21,
+   "magType": "M",
+   "mag": 5.16,
+   "magCount": 17,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:31:57.000Z",
+   "minutesAfter": 1.68,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 21,
+   "magType": "M",
+   "mag": 5.17,
+   "magCount": 17,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:01.000Z",
+   "minutesAfter": 1.76,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 21,
+   "magType": "M",
+   "mag": 5.19,
+   "magCount": 17,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:03.000Z",
+   "minutesAfter": 1.8,
+   "lat": -6.24,
+   "lon": 104.34,
+   "depth": 10,
+   "phases": 21,
+   "magType": "M",
+   "mag": 5.19,
+   "magCount": 17,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:03.000Z",
+   "minutesAfter": 1.8,
+   "lat": -6.23,
+   "lon": 104.33,
+   "depth": 10,
+   "phases": 30,
+   "magType": "M",
+   "mag": 5.31,
+   "magCount": 24,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:07.000Z",
+   "minutesAfter": 1.85,
+   "lat": -6.23,
+   "lon": 104.33,
+   "depth": 10,
+   "phases": 30,
+   "magType": "M",
+   "mag": 5.32,
+   "magCount": 24,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:12.000Z",
+   "minutesAfter": 1.93,
+   "lat": -6.23,
+   "lon": 104.33,
+   "depth": 10,
+   "phases": 30,
+   "magType": "M",
+   "mag": 5.32,
+   "magCount": 24,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:13.000Z",
+   "minutesAfter": 1.96,
+   "lat": -6.23,
+   "lon": 104.33,
+   "depth": 10,
+   "phases": 30,
+   "magType": "M",
+   "mag": 5.33,
+   "magCount": 24,
+   "manual": false
+  },
+  {
+   "at": "2026-12-22T09:32:13.000Z",
+   "minutesAfter": 1.95,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.11,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:17.000Z",
+   "minutesAfter": 2.01,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.12,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:21.000Z",
+   "minutesAfter": 2.08,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.14,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:22.000Z",
+   "minutesAfter": 2.1,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.14,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:27.000Z",
+   "minutesAfter": 2.18,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.14,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:32.000Z",
+   "minutesAfter": 2.26,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.14,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:36.000Z",
+   "minutesAfter": 2.33,
+   "lat": -6.16,
+   "lon": 104.42,
+   "depth": 10,
+   "phases": 32,
+   "magType": "M",
+   "mag": 5.15,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:36.000Z",
+   "minutesAfter": 2.31,
+   "lat": -6.14,
+   "lon": 104.42,
+   "depth": 22,
+   "phases": 35,
+   "magType": "M",
+   "mag": 5.15,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:47.000Z",
+   "minutesAfter": 2.48,
+   "lat": -6.14,
+   "lon": 104.42,
+   "depth": 22,
+   "phases": 35,
+   "magType": "M",
+   "mag": 5.15,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:50.000Z",
+   "minutesAfter": 2.55,
+   "lat": -6.14,
+   "lon": 104.42,
+   "depth": 22,
+   "phases": 35,
+   "magType": "M",
+   "mag": 5.16,
+   "magCount": 23,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:50.000Z",
+   "minutesAfter": 2.56,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.08,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:52.000Z",
+   "minutesAfter": 2.58,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.1,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:32:57.000Z",
+   "minutesAfter": 2.66,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.08,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:02.000Z",
+   "minutesAfter": 2.75,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.06,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:07.000Z",
+   "minutesAfter": 2.83,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.06,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:11.000Z",
+   "minutesAfter": 2.91,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.06,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:17.000Z",
+   "minutesAfter": 3,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.06,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:22.000Z",
+   "minutesAfter": 3.08,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:27.000Z",
+   "minutesAfter": 3.16,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.07,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:32.000Z",
+   "minutesAfter": 3.25,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.07,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:37.000Z",
+   "minutesAfter": 3.33,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.07,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:42.000Z",
+   "minutesAfter": 3.41,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:47.000Z",
+   "minutesAfter": 3.5,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:52.000Z",
+   "minutesAfter": 3.58,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:33:57.000Z",
+   "minutesAfter": 3.66,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:02.000Z",
+   "minutesAfter": 3.75,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:07.000Z",
+   "minutesAfter": 3.83,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:07.000Z",
+   "minutesAfter": 3.85,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:12.000Z",
+   "minutesAfter": 3.91,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:17.000Z",
+   "minutesAfter": 4,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.05,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:22.000Z",
+   "minutesAfter": 4.08,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.06,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:34:48.000Z",
+   "minutesAfter": 4.53,
+   "lat": -6.18,
+   "lon": 104.31,
+   "depth": 18,
+   "phases": 64,
+   "magType": "M",
+   "mag": 5.06,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:35:29.000Z",
+   "minutesAfter": 5.2,
+   "lat": -6.21,
+   "lon": 104.25,
+   "depth": 25,
+   "phases": 118,
+   "magType": "Mw(mB)",
+   "mag": 5.15,
+   "magCount": 32,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:36:05.000Z",
+   "minutesAfter": 5.81,
+   "lat": -6.21,
+   "lon": 104.25,
+   "depth": 25,
+   "phases": 118,
+   "magType": "Mw(mB)",
+   "mag": 5.15,
+   "magCount": 32,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:36:05.000Z",
+   "minutesAfter": 5.81,
+   "lat": -6.21,
+   "lon": 104.25,
+   "depth": 25,
+   "phases": 118,
+   "magType": "Mw",
+   "mag": 5.1,
+   "magCount": 6,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:41:17.000Z",
+   "minutesAfter": 11,
+   "lat": -6.26,
+   "lon": 104.24,
+   "depth": 48,
+   "phases": 162,
+   "magType": "Mw",
+   "mag": 5.1,
+   "magCount": 6,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:44:49.000Z",
+   "minutesAfter": 14.53,
+   "lat": -6.26,
+   "lon": 104.24,
+   "depth": 48,
+   "phases": 162,
+   "magType": "Mw",
+   "mag": 5.1,
+   "magCount": 6,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:44:54.000Z",
+   "minutesAfter": 14.63,
+   "lat": -6.26,
+   "lon": 104.24,
+   "depth": 48,
+   "phases": 162,
+   "magType": "Mw",
+   "mag": 5.1,
+   "magCount": 6,
+   "manual": true
+  },
+  {
+   "at": "2026-12-22T09:45:19.000Z",
+   "minutesAfter": 15.05,
+   "lat": -6.26,
+   "lon": 104.24,
+   "depth": 48,
+   "phases": 162,
+   "magType": "Mw",
+   "mag": 5.08,
+   "magCount": 61,
+   "manual": true
+  }
+ ],
+ "felt": [
+  {
+   "lo": 3,
+   "hi": 3,
+   "places": [
+    "Bengkunat",
+    "Pematang Sawah",
+    "Lemong"
+   ]
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "places": [
+    "Liwa"
+   ]
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "places": [
+    "Semaka"
+   ]
+  }
+ ],
+ "shaking": [],
+ "focal": {
+  "np1": {
+   "strike": 119.11814250613094,
+   "dip": 58.39118504048176,
+   "rake": 85.30852714935995
+  },
+  "np2": {
+   "strike": 308.0171408459819,
+   "dip": 31.91937671912354,
+   "rake": 97.5703726365423
+  },
+  "mw": 5.13,
+  "depth": 60
+ },
+ "tensor": {
+  "np1": {
+   "strike": 119.1,
+   "dip": 58.4,
+   "rake": 85.3
+  },
+  "np2": {
+   "strike": 308,
+   "dip": 31.9,
+   "rake": 97.6
+  },
+  "mw": 5.1,
+  "depth": 60,
+  "stations": 61,
+  "exponent": 16,
+  "mrr": 4.07,
+  "mtt": -3.25,
+  "mpp": -0.82,
+  "mrt": 2.05,
+  "mrp": -1.01,
+  "mtp": 2.75
+ },
+ "images": [
+  {
+   "kind": "shakemap",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261222163258.mmi.jpg"
+  },
+  {
+   "kind": "focal",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261222163258_focal.png"
+  },
+  {
+   "kind": "tensor",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/mt.bmg2026yzik.png"
+  }
+ ],
+ "narrativeHtml": "<p></p>\n<p><strong>GEMPABUMI TEKTONIK M5,1 DI SELAT SUNDA, LAMPUNG, TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p> </p>\n<p>Hari Selasa, 22 Desember 2026, pukul 16.30.16 WIB, wilayah Selat Sunda diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter <em>update</em> dengan magnitudo <strong>M5,1</strong> pada kedalaman <strong>48 km</strong>. Episenter gempa bumi terletak pada koordinat 6,26° LS ; 104,24° BT, atau tepatnya berlokasi di <strong>laut</strong> 99 km barat daya Tanggamus, Lampung. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI</strong>.</p>\n<p>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas subduksi Lempeng Indo-Australia yang menunjam di bawah Lempeng Eurasia. Hasil analisis mekanisme sumber menunjukkan bahwa gempa bumi memiliki mekanisme sesar naik (<em>thrust fault</em>).</p>\n<p>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:</p>\n<ol>\n<li>III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Bengkunat, Pematang Sawa, Lemong, Liwa.</li>\n<li>II MMI (<strong>Getaran dirasakan oleh beberapa orang, benda-benda ringan yang digantung bergoyang</strong>) di Semaka.</li>\n</ol>\n<p>Hingga pukul 16.50.00 WIB, hasil monitoring BMKG belum menunjukkan adanya aktivitas gempa bumi susulan (<em>aftershock</em>).</p>\n<p>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat. Imbauan kepada masyarakat:</p>\n<ol>\n<li>Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.</li>\n<li>Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.</li>\n</ol>\n<p>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi (Instagram/Twitter @infoBMKG), website (http://www.bmkg.go.id atau https://inatews.bmkg.go.id/web/detail?name=20261222163258&amp;day=578), telegram channel (https://t.me/InaTEWS_BMKG) atau melalui Mobile Apps (IOS dan Android): wrs-bmkg atau infobmkg.*</p>\n<h4> </h4>\n<p>Jakarta, 22 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG</p>\n<h4><br><strong>Dr. WIJAYANTO, S.T., M.Sc.</strong></h4>\n<p> </p>"
+}

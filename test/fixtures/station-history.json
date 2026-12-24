@@ -1,0 +1,11987 @@
+{
+ "generatedAt": "2026-12-23T10:32:54.000Z",
+ "quakes": [
+  {
+   "id": "20261208232739",
+   "time": "2026-12-08T16:27:39.000Z",
+   "mag": 2.6,
+   "depth": 14.0,
+   "place": "Pusat gempa berada di laut 18 km Barat Laut Lombok Barat",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "20261208110651",
+   "time": "2026-12-08T04:06:51.000Z",
+   "mag": 3.7,
+   "depth": 11.0,
+   "place": "Pusat gempa berada di laut 27 km barat laut Pulau Panjang",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "bmg2026xzcq",
+   "time": "2026-12-08T01:03:46.313Z",
+   "mag": 5.0,
+   "depth": 9.3,
+   "place": "Sumbawa Region, Indonesia",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "20261207215113",
+   "time": "2026-12-07T14:51:13.000Z",
+   "mag": 4.5,
+   "depth": 7.0,
+   "place": "Pusat gempa berada di laut 47 km utara Ruteng, Manggarai",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "bmg2026xxth",
+   "time": "2026-12-07T07:10:25.355Z",
+   "mag": 4.8,
+   "depth": 98.1,
+   "place": "Minahassa Peninsula, Sulawesi",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "20261207074906",
+   "time": "2026-12-07T00:49:06.000Z",
+   "mag": 4.3,
+   "depth": 11.0,
+   "place": "Pusat gempa berada di laut 21 km Barat Daya PulauNumfor",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "bmg2026xwsi",
+   "time": "2026-12-06T17:33:57.205Z",
+   "mag": 5.1,
+   "depth": 54.9,
+   "place": "Savu Sea",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "bmg2026xvvn",
+   "time": "2026-12-06T06:03:19.001Z",
+   "mag": 5.5,
+   "depth": 579.6,
+   "place": "Java, Indonesia",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "20261205185026",
+   "time": "2026-12-05T11:50:26.000Z",
+   "mag": 3.9,
+   "depth": 3.0,
+   "place": "Pusat gempa berada di laut 65 km utara Ruteng-Manggarai",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "bmg2026xqtw",
+   "time": "2026-12-03T11:32:10.664Z",
+   "mag": 5.2,
+   "depth": 7.8,
+   "place": "Flores Region, Indonesia",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "bmg2026xijf",
+   "time": "2026-11-28T21:03:26.016Z",
+   "mag": 5.2,
+   "depth": 5.0,
+   "place": "Talaud Islands, Indonesia",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "bmg2026wymp",
+   "time": "2026-11-23T11:24:32.919Z",
+   "mag": 4.9,
+   "depth": 10.0,
+   "place": "West Papua Region, Indonesia",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "bmg2026wyfb",
+   "time": "2026-11-23T07:36:23.546Z",
+   "mag": 5.4,
+   "depth": 136.0,
+   "place": "Banda Sea",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "bmg2026wqlc",
+   "time": "2026-11-19T01:34:50.444Z",
+   "mag": 5.1,
+   "depth": 22.4,
+   "place": "Off West Coast of Northern Sumatra",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "bmg2026wovu",
+   "time": "2026-11-18T04:41:33.316Z",
+   "mag": 5.8,
+   "depth": 5.0,
+   "place": "Flores Region, Indonesia",
+   "placeLang": "en",
+   "open": true
+  },
+  {
+   "id": "20260815073130",
+   "time": "2026-08-14T21:58:24.000Z",
+   "mag": 7.7,
+   "depth": 15.0,
+   "place": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "20260616102744",
+   "time": "2026-06-16T03:27:44.000Z",
+   "mag": 6.7,
+   "depth": 10.0,
+   "place": "di darat 42 km tenggara Palu",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20260608101548",
+   "time": "2026-06-07T23:37:42.000Z",
+   "mag": 7.7,
+   "depth": 47.0,
+   "place": "244 km BaratLaut PULAUKARATUNG-SULUT",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "20260408231747",
+   "time": "2026-04-08T16:17:47.000Z",
+   "mag": 4.5,
+   "depth": 10.0,
+   "place": "di laut 22 km tenggara Larantuka",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20260402095625",
+   "time": "2026-04-01T22:48:16.000Z",
+   "mag": 7.6,
+   "depth": 62.0,
+   "place": "129 km Tenggara BITUNG-SULUT",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "20260313021820",
+   "time": "2026-03-12T19:18:18.000Z",
+   "mag": 5.3,
+   "depth": 53.0,
+   "place": "Pusat gempa di laut 121 km BaratDaya Kab. Sukabumi",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20260206010613",
+   "time": "2026-02-05T18:06:13.000Z",
+   "mag": 6.2,
+   "depth": 58.0,
+   "place": "89 km Tenggara PACITAN-JATIM",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20260127131532",
+   "time": "2026-01-27T06:15:32.000Z",
+   "mag": 4.5,
+   "depth": 11.0,
+   "place": "di darat 16 km timur Bantul",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20251228091134",
+   "time": "2025-12-28T02:11:34.000Z",
+   "mag": 4.6,
+   "depth": 10.0,
+   "place": "Pusat gempa berada di darat 18 km timur laut Agam",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20251105173711",
+   "time": "2025-11-05T10:37:11.000Z",
+   "mag": 4.8,
+   "depth": 10.0,
+   "place": "Pusat gempa berada di laut 24 km tenggara Tarakan",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20251031155122",
+   "time": "2025-10-31T08:51:22.000Z",
+   "mag": 3.4,
+   "depth": 10.0,
+   "place": "Pusat gempa berada di darat 28 km timur laut Wonosobo",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20251010132510",
+   "time": "2025-10-10T01:44:00.000Z",
+   "mag": 7.4,
+   "depth": 58.0,
+   "place": "275 km BaratLaut PULAUKARATUNG-SULUT",
+   "placeLang": "id",
+   "open": true
+  },
+  {
+   "id": "20250926215503",
+   "time": "2025-09-26T14:55:03.000Z",
+   "mag": 4.5,
+   "depth": 5.0,
+   "place": "Pusat gempa berada di darat 19 km barat laut Tanggamus",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20250920234744",
+   "time": "2025-09-20T16:47:44.000Z",
+   "mag": 4.0,
+   "depth": 7.0,
+   "place": "Pusat gempa berada di darat 26 km timur laut Sukabumi",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20250919011950",
+   "time": "2025-09-18T18:19:50.000Z",
+   "mag": 6.5,
+   "depth": 24.0,
+   "place": "di darat 29 km BaratLaut Nabire",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20250523025237",
+   "time": "2025-05-22T19:52:38.000Z",
+   "mag": 6.0,
+   "depth": 84.0,
+   "place": "47 km Barat Daya Bengkulu",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20250124203712",
+   "time": "2025-01-24T13:37:12.000Z",
+   "mag": 4.9,
+   "depth": 10.0,
+   "place": "Pusat gempa berada di darat 14 km barat daya Kolaka",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20250108005223",
+   "time": "2025-01-07T17:52:23.000Z",
+   "mag": 4.9,
+   "depth": 11.0,
+   "place": "Pusat gempa berada di laut 64 km timur laut Kota Bima",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20241121112854",
+   "time": "2024-11-21T04:28:54.000Z",
+   "mag": 3.0,
+   "depth": 5.0,
+   "place": "Pusat gempa berada di darat 15 km tenggara Cianjur",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240907085144",
+   "time": "2024-09-07T01:51:44.000Z",
+   "mag": 4.9,
+   "depth": 10.0,
+   "place": "Pusat gempa berada di darat, 2 km timur laut Gianyar",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240726104945",
+   "time": "2024-07-26T03:49:45.000Z",
+   "mag": 3.9,
+   "depth": 8.0,
+   "place": "Pusat gempa berada di darat 6 Km Baratlaut Kuningan",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240323202029",
+   "time": "2024-03-23T13:20:29.000Z",
+   "mag": 5.6,
+   "depth": 27.0,
+   "place": "31km BaratDaya BENGKULUSELATAN",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240322112245",
+   "time": "2024-03-22T04:22:45.000Z",
+   "mag": 6.0,
+   "depth": 10.0,
+   "place": "132km TimurLaut TUBAN-JATIM",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240225200703",
+   "time": "2024-02-25T13:07:03.000Z",
+   "mag": 5.7,
+   "depth": 10.0,
+   "place": "Pusat gempa berada di laut 85 km BaratDaya Bayah",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240125192413",
+   "time": "2024-01-25T12:24:13.000Z",
+   "mag": 5.6,
+   "depth": 11.0,
+   "place": "di laut 47 km BaratLaut Mbay",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240119003618",
+   "time": "2024-01-18T17:36:18.000Z",
+   "mag": 5.4,
+   "depth": 10.0,
+   "place": "di darat 9 km BaratDaya Tojo Una-Una",
+   "placeLang": "id",
+   "open": false
+  },
+  {
+   "id": "20240109034845",
+   "time": "2024-01-08T20:48:45.000Z",
+   "mag": 7.0,
+   "depth": 56.0,
+   "place": "Pusat gempa berada di laut 85 km Barat Laut Pulau Karatung",
+   "placeLang": "id",
+   "open": false
+  }
+ ],
+ "stations": {
+  "AAFM": {
+   "name": "Alor Selatan, Alor",
+   "lat": -8.273,
+   "lon": 124.723,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.4998,
+     "km": 430.29
+    },
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.0706,
+     "km": 457.24
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.1607,
+     "km": 177.21
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0382,
+     "km": 386.22
+    }
+   ]
+  },
+  "AAI": {
+   "name": "Ambon",
+   "lat": -3.687,
+   "lon": 128.194,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.0892,
+     "km": 464.01
+    }
+   ]
+  },
+  "ABJI": {
+   "name": "Asem Bagus, Java",
+   "lat": -7.796,
+   "lon": 114.234,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0657,
+     "km": 213.71
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 0.2813,
+     "km": 146.89
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.2332,
+     "km": 308.54
+    }
+   ]
+  },
+  "ABSM": {
+   "name": "Argamakmur, Bengkulu Utara, Bengkulu",
+   "lat": -3.425,
+   "lon": 102.263,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 70.0798,
+     "km": 117.62
+    }
+   ]
+  },
+  "ACBM": {
+   "name": "Type MR, Ayu Ciparay",
+   "lat": -7.03,
+   "lon": 107.683,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.5839,
+     "km": 152.78
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2323,
+     "km": 125.67
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.54,
+     "km": 86.62
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.5956,
+     "km": 205.29
+    }
+   ]
+  },
+  "ACJM": {
+   "name": "Astanajapura, Cirebon, Jawa Barat",
+   "lat": -6.803,
+   "lon": 108.615,
+   "readings": [
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.394,
+     "km": 162.66
+    }
+   ]
+  },
+  "ALTI": {
+   "name": "Alor Timur, Alor",
+   "lat": -8.291,
+   "lon": 125.125,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.5419,
+     "km": 388.98
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0941,
+     "km": 221.12
+    }
+   ]
+  },
+  "AMGI": {
+   "name": "KAMPUS STMKG",
+   "lat": -6.265,
+   "lon": 106.749,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.49,
+     "km": 57.06
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.3961,
+     "km": 174.85
+    }
+   ]
+  },
+  "ANAN": {
+   "name": "BPBD Kab Alor",
+   "lat": -8.216,
+   "lon": 124.518,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.247,
+     "km": 320.39
+    },
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.3832,
+     "km": 450.89
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 2.3079,
+     "km": 311.43
+    },
+    {
+     "quake": 18,
+     "mmi": 2,
+     "pga": 0.2871,
+     "km": 155.64
+    }
+   ]
+  },
+  "ANAPI": {
+   "name": "Anggi, Pegunungan Arfak",
+   "lat": -1.323,
+   "lon": 133.912,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.44,
+     "km": 86.44
+    },
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.048,
+     "km": 373.62
+    },
+    {
+     "quake": 29,
+     "mmi": 2,
+     "pga": 1.2789,
+     "km": 291.05
+    }
+   ]
+  },
+  "APSI": {
+   "name": "Ampana, Sulawesi",
+   "lat": -0.911,
+   "lon": 121.649,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.3959,
+     "km": 183.63
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 11.9795,
+     "km": 150.38
+    }
+   ]
+  },
+  "APSR": {
+   "name": "REIS Air Tawar",
+   "lat": -0.895,
+   "lon": 100.347,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 4.3757,
+     "km": 85.21
+    }
+   ]
+  },
+  "APSSI": {
+   "name": "Air Periukan, Seluma, Bengkulu",
+   "lat": -3.932,
+   "lon": 102.465,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.096,
+     "km": 283.91
+    }
+   ]
+  },
+  "ARMI": {
+   "name": "Station Type A, Aru, Kepulauan Aru, Maluku",
+   "lat": -5.775,
+   "lon": 134.219,
+   "readings": [
+    {
+     "quake": 29,
+     "mmi": 3,
+     "pga": 7.5695,
+     "km": 287.33
+    }
+   ]
+  },
+  "ARSKI": {
+   "name": "Arjasa, Sumenep",
+   "lat": -6.858,
+   "lon": 115.286,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2176,
+     "km": 253.11
+    }
+   ]
+  },
+  "ASJR": {
+   "name": "REIS Anyer",
+   "lat": -6.064,
+   "lon": 105.921,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.2009,
+     "km": 247.61
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.1627,
+     "km": 169.5
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2254,
+     "km": 105.47
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.6974,
+     "km": 170.31
+    }
+   ]
+  },
+  "ASTTI": {
+   "name": "Amanuban Selatan, Timor Tengah Selatan",
+   "lat": -10.068,
+   "lon": 124.299,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 0.5978,
+     "km": 192.97
+    },
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 0.2705,
+     "km": 458.47
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 4.7785,
+     "km": 335.25
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0539,
+     "km": 223.42
+    }
+   ]
+  },
+  "ATJN": {
+   "name": "BPBD Pamekasan",
+   "lat": -7.16,
+   "lon": 113.49,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3861,
+     "km": 110.45
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": null,
+     "km": 201.32
+    }
+   ]
+  },
+  "ATKTI": {
+   "name": "Amfoang Timur, Kupang",
+   "lat": -9.425,
+   "lon": 124.09,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.2744,
+     "km": 197.24
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 2.4167,
+     "km": 283.98
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.051,
+     "km": 153.6
+    }
+   ]
+  },
+  "ATNI": {
+   "name": "Atambua, BMG",
+   "lat": -9.084,
+   "lon": 124.864,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 0.8565,
+     "km": 355.66
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0157,
+     "km": 411.58
+    }
+   ]
+  },
+  "BALB": {
+   "name": "Pemkab Lebak",
+   "lat": -6.362,
+   "lon": 106.251,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.9506,
+     "km": 204.28
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.8575,
+     "km": 56.45
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.7093,
+     "km": 142.55
+    }
+   ]
+  },
+  "BALE": {
+   "name": "Pos Observasi Geofisika Lembang",
+   "lat": -6.811,
+   "lon": 107.621,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.1478,
+     "km": 167.85
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.4249,
+     "km": 206.92
+    }
+   ]
+  },
+  "BAPJI": {
+   "name": "Badegan, Ponorogo",
+   "lat": -7.912,
+   "lon": 111.305,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 3,
+     "pga": 1.8238,
+     "km": 267.62
+    },
+    {
+     "quake": 21,
+     "mmi": 5,
+     "pga": 256.3347,
+     "km": 128.81
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 8.4368,
+     "km": 89.89
+    }
+   ]
+  },
+  "BASI": {
+   "name": "Baing, Sumba (BMKG)",
+   "lat": -10.219,
+   "lon": 120.578,
+   "readings": [
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 0.6066,
+     "km": 226.89
+    }
+   ]
+  },
+  "BASO": {
+   "name": "BARU SULAWESI OUTCROP",
+   "lat": -4.538,
+   "lon": 119.626,
+   "readings": [
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0186,
+     "km": 447.46
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0206,
+     "km": 431.55
+    }
+   ]
+  },
+  "BATPI": {
+   "name": "Babo, Teluk Bintuni, Papua Barat",
+   "lat": -2.543,
+   "lon": 133.446,
+   "readings": [
+    {
+     "quake": 29,
+     "mmi": 3,
+     "pga": 1.9051,
+     "km": 244.29
+    }
+   ]
+  },
+  "BBBCM": {
+   "name": "Sulawesi Bonto Bahari, Selatan",
+   "lat": -5.577,
+   "lon": 120.448,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 0.2029,
+     "km": 290.96
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 4.5835,
+     "km": 298.33
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.2176,
+     "km": 226.34
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0774,
+     "km": 308.23
+    }
+   ]
+  },
+  "BBBR": {
+   "name": "REIS Badung",
+   "lat": -8.607,
+   "lon": 115.178,
+   "readings": [
+    {
+     "quake": 34,
+     "mmi": 4,
+     "pga": 21.461,
+     "km": 21.24
+    }
+   ]
+  },
+  "BBCI": {
+   "name": "Type A, Biau, Buol, Sulawesi Tengah",
+   "lat": 1.158,
+   "lon": 121.436,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.321,
+     "km": 250.08
+    }
+   ]
+  },
+  "BBCM": {
+   "name": "Bontocani, Bone",
+   "lat": -5.039,
+   "lon": 120.058,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.0676,
+     "km": 354.71
+    },
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.4298,
+     "km": 369.24
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.1774,
+     "km": 222.64
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0882,
+     "km": 378.24
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0196,
+     "km": 463.4
+    }
+   ]
+  },
+  "BBJM": {
+   "name": "Bubulan, Bojonegoro",
+   "lat": -7.326,
+   "lon": 111.81,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.541,
+     "km": 485.31
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3067,
+     "km": 182.63
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.6303,
+     "km": 200.93
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.7556,
+     "km": 157.56
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 10.7722,
+     "km": 182.41
+    }
+   ]
+  },
+  "BBJR": {
+   "name": "REIS Banjarnegara",
+   "lat": -7.392,
+   "lon": 109.689,
+   "readings": [
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.1793,
+     "km": 40.37
+    }
+   ]
+  },
+  "BBLSI": {
+   "name": "Banggai Tengah, Banggai Laut",
+   "lat": -1.638,
+   "lon": 123.522,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 3,
+     "pga": 8.6759,
+     "km": 170.27
+    }
+   ]
+  },
+  "BBSI": {
+   "name": "Bau Bau, Buton",
+   "lat": -5.488,
+   "lon": 122.571,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 1.9237,
+     "km": 316.68
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.0725,
+     "km": 179.78
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0235,
+     "km": 341.95
+    }
+   ]
+  },
+  "BBSR": {
+   "name": "REIS Bengkunat",
+   "lat": -5.524,
+   "lon": 104.234,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0872,
+     "km": 293.01
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 6.1652,
+     "km": 291.81
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 6.0956,
+     "km": 193.49
+    }
+   ]
+  },
+  "BCJN": {
+   "name": "BPBD Blora",
+   "lat": -6.97,
+   "lon": 111.45,
+   "readings": [
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": null,
+     "km": 164.47
+    }
+   ]
+  },
+  "BCSN": {
+   "name": "BPBD Banggai",
+   "lat": -0.967,
+   "lon": 122.789,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 3,
+     "pga": 6.074,
+     "km": 96.94
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": null,
+     "km": 148.72
+    }
+   ]
+  },
+  "BDCM": {
+   "name": "Banawa Selatan, Donggala",
+   "lat": -0.873,
+   "lon": 119.587,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 71.7164,
+     "km": 66.39
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 2.3589,
+     "km": 207.69
+    }
+   ]
+  },
+  "BDMUI": {
+   "name": "Pulau Batang Dua, Ternate",
+   "lat": 1.322,
+   "lon": 126.362,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 7,
+     "pga": 481.3544,
+     "km": 17.05
+    }
+   ]
+  },
+  "BEFA": {
+   "name": "STA MET FATMAWATI BENGKULU",
+   "lat": -3.858,
+   "lon": 102.337,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 6,
+     "pga": 127.5588,
+     "km": 92.95
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 14.8245,
+     "km": 100.72
+    }
+   ]
+  },
+  "BEKI": {
+   "name": "STA GEOF KEPAHIYANG BENGKULU",
+   "lat": -3.651,
+   "lon": 102.593,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 55.4886,
+     "km": 114.82
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 16.2709,
+     "km": 114.65
+    }
+   ]
+  },
+  "BEPA": {
+   "name": "STA KLIM P.BAAI BENGKULU",
+   "lat": -3.865,
+   "lon": 102.312,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 6,
+     "pga": 158.2916,
+     "km": 91.84
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 9.5736,
+     "km": 101.24
+    }
+   ]
+  },
+  "BESM": {
+   "name": "Beutong, Nagan Raya",
+   "lat": 4.152,
+   "lon": 96.325,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.2283,
+     "km": 406.16
+    }
+   ]
+  },
+  "BGCI": {
+   "name": "Balantak, Banggai",
+   "lat": -0.882,
+   "lon": 123.391,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 3,
+     "pga": 6.419,
+     "km": 85.71
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 3.4476,
+     "km": 216.18
+    }
+   ]
+  },
+  "BGCM": {
+   "name": "Balaesang, Donggala",
+   "lat": -0.05,
+   "lon": 119.88,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 14.898,
+     "km": 108.86
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.0564,
+     "km": 209.06
+    }
+   ]
+  },
+  "BHCM": {
+   "name": "Bahodopi, Morowali",
+   "lat": -2.796,
+   "lon": 122.126,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.1656,
+     "km": 313.29
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 6.5454,
+     "km": 279.3
+    },
+    {
+     "quake": 31,
+     "mmi": 2,
+     "pga": 0.3528,
+     "km": 144.81
+    }
+   ]
+  },
+  "BJMI": {
+   "name": "STA MET BANJARMASIN",
+   "lat": -3.439,
+   "lon": 114.752,
+   "readings": [
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 1.1976,
+     "km": 368.9
+    }
+   ]
+  },
+  "BKASI": {
+   "name": "Gaw Bukit Koto, Agam",
+   "lat": -0.202,
+   "lon": 100.318,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.5312,
+     "km": 422.05
+    },
+    {
+     "quake": 23,
+     "mmi": 4,
+     "pga": 13.4309,
+     "km": 24.5
+    }
+   ]
+  },
+  "BKJI": {
+   "name": "Banjar, Kota Banjar",
+   "lat": -7.363,
+   "lon": 108.532,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 2.5568,
+     "km": 204.91
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.9968,
+     "km": 289.75
+    }
+   ]
+  },
+  "BKSI": {
+   "name": "Bulukumba, Sulawesi",
+   "lat": -5.322,
+   "lon": 120.122,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.911,
+     "km": 337.4
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.0911,
+     "km": 233.84
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0304,
+     "km": 346.26
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0049,
+     "km": 490.97
+    }
+   ]
+  },
+  "BLCM": {
+   "name": "Balaesang Tanjung, Donggala",
+   "lat": -0.123,
+   "lon": 119.687,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 10.5517,
+     "km": 110.56
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.3518,
+     "km": 223.13
+    }
+   ]
+  },
+  "BLJI": {
+   "name": "Banyuglugur, Java",
+   "lat": -7.745,
+   "lon": 113.595,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0608,
+     "km": 283.62
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1686,
+     "km": 175.19
+    },
+    {
+     "quake": 21,
+     "mmi": 2,
+     "pga": 1.6023,
+     "km": 300.71
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 0.2127,
+     "km": 211.53
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.5919,
+     "km": 260.91
+    }
+   ]
+  },
+  "BLJR": {
+   "name": "REIS Bayah",
+   "lat": -6.933,
+   "lon": 106.246,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.5006,
+     "km": 149.09
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.1617,
+     "km": 251.59
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.4112,
+     "km": 42.13
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.6978,
+     "km": 99.83
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 8.4535,
+     "km": 83.06
+    }
+   ]
+  },
+  "BLSM": {
+   "name": "Batukuning Lakitan Ulu, Musi Rawas, Sumatera Selatan",
+   "lat": -3.14,
+   "lon": 102.807,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 7.1844,
+     "km": 161.65
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 7.6714,
+     "km": 169.76
+    }
+   ]
+  },
+  "BLSN": {
+   "name": "BPBD Kab. Aceh Barat Daya",
+   "lat": 3.74,
+   "lon": 96.853,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 1.7865,
+     "km": 360.63
+    }
+   ]
+  },
+  "BMJR": {
+   "name": "REIS Stamet Banyuwangi",
+   "lat": -8.215,
+   "lon": 114.355,
+   "readings": [
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 1.2838,
+     "km": 114.59
+    }
+   ]
+  },
+  "BMNI": {
+   "name": "STA MET BIMA",
+   "lat": -8.543,
+   "lon": 118.693,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 1.8277,
+     "km": 221.75
+    },
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.1303,
+     "km": 213.91
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0206,
+     "km": 223.79
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 2.0139,
+     "km": 205.63
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 42.3742,
+     "km": 263.67
+    },
+    {
+     "quake": 32,
+     "mmi": 5,
+     "pga": 50.4955,
+     "km": 73.47
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 2.2481,
+     "km": 276.15
+    }
+   ]
+  },
+  "BMPI": {
+   "name": "STA MET BIAK",
+   "lat": -1.191,
+   "lon": 136.104,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.4145,
+     "km": 163.51
+    },
+    {
+     "quake": 29,
+     "mmi": 3,
+     "pga": 1.9296,
+     "km": 257.42
+    }
+   ]
+  },
+  "BMSI": {
+   "name": "Bangko, Merangin, Jambi",
+   "lat": -2.066,
+   "lon": 102.315,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 1.3328,
+     "km": 248.1
+    }
+   ]
+  },
+  "BNSI": {
+   "name": "Bone, Sulawesi",
+   "lat": -4.401,
+   "lon": 120.106,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 1.0927,
+     "km": 434.53
+    }
+   ]
+  },
+  "BNSN": {
+   "name": "BPBD KOTA BIMA",
+   "lat": -8.466,
+   "lon": 118.76,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 74.0919,
+     "km": 256.06
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": null,
+     "km": 268.0
+    }
+   ]
+  },
+  "BNTI": {
+   "name": "Bajawa, Ngada",
+   "lat": -8.788,
+   "lon": 120.977,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.9908,
+     "km": 74.96
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.2479,
+     "km": 247.64
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.638,
+     "km": 86.7
+    },
+    {
+     "quake": 9,
+     "mmi": 4,
+     "pga": 27.5351,
+     "km": 65.15
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 13.0095,
+     "km": 78.0
+    },
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 132.9546,
+     "km": 41.66
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.1039,
+     "km": 238.95
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.1842,
+     "km": 198.43
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 19.4011,
+     "km": 62.97
+    }
+   ]
+  },
+  "BOJI": {
+   "name": "Sawit, Boyolali",
+   "lat": -7.568,
+   "lon": 110.689,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.145,
+     "km": 300.07
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.7775,
+     "km": 171.84
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 7.6656,
+     "km": 40.09
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.6723,
+     "km": 268.84
+    }
+   ]
+  },
+  "BOSM": {
+   "name": "Type MR, Banding Agung, Oku Selatan, Sumatera Selatan",
+   "lat": -4.859,
+   "lon": 104.021,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.4939,
+     "km": 86.87
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 15.9583,
+     "km": 241.02
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 18.3495,
+     "km": 146.68
+    }
+   ]
+  },
+  "BPMJM": {
+   "name": "Batumarmar, Pamekasan",
+   "lat": -6.951,
+   "lon": 113.492,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.196,
+     "km": 89.92
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 0.098,
+     "km": 269.01
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 10.0274,
+     "km": 184.07
+    }
+   ]
+  },
+  "BPSM": {
+   "name": "Bayang, Pesisir Selatan",
+   "lat": -1.192,
+   "lon": 100.59,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.4753,
+     "km": 483.09
+    },
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.1956,
+     "km": 126.07
+    }
+   ]
+  },
+  "BPSR": {
+   "name": "REIS Bonjol",
+   "lat": 0.001,
+   "lon": 100.221,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.292,
+     "km": 407.78
+    },
+    {
+     "quake": 23,
+     "mmi": 4,
+     "pga": 23.865,
+     "km": 23.28
+    }
+   ]
+  },
+  "BSJN": {
+   "name": "Kecamatan Benowo Kota Surabaya",
+   "lat": -7.249,
+   "lon": 112.646,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.6293,
+     "km": 253.85
+    }
+   ]
+  },
+  "BSJR": {
+   "name": "REIS Banjarsari",
+   "lat": -6.558,
+   "lon": 106.0,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 5.0627,
+     "km": 196.38
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.6948,
+     "km": 204.39
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.9065,
+     "km": 67.54
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 14.4903,
+     "km": 116.03
+    }
+   ]
+  },
+  "BSSI": {
+   "name": "Benteng, P.Selayar (BMKG)",
+   "lat": -6.143,
+   "lon": 120.49,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.0461,
+     "km": 479.85
+    },
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.0294,
+     "km": 231.35
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0157,
+     "km": 215.21
+    },
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.2087,
+     "km": 227.97
+    },
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 4.5139,
+     "km": 237.75
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.1029,
+     "km": 273.88
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.1215,
+     "km": 266.37
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.3165,
+     "km": 246.72
+    }
+   ]
+  },
+  "BTJN": {
+   "name": "BPBD TEMANGGUNG",
+   "lat": -7.294,
+   "lon": 110.182,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 6.0358,
+     "km": 220.86
+    }
+   ]
+  },
+  "BTSI": {
+   "name": "Stasiun Meteorologi Maritim Klas II Bitung",
+   "lat": 1.443,
+   "lon": 125.179,
+   "readings": [
+    {
+     "quake": 17,
+     "mmi": 5,
+     "pga": 17.6282,
+     "km": 452.14
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 86.6986,
+     "km": 104.4
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 5.4047,
+     "km": 398.64
+    }
+   ]
+  },
+  "BTSN": {
+   "name": "Kantor BPBD Kabupaten Bombana",
+   "lat": -4.781,
+   "lon": 122.06,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 3,
+     "pga": null,
+     "km": 84.83
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": null,
+     "km": 396.89
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": null,
+     "km": 413.8
+    }
+   ]
+  },
+  "BTSR": {
+   "name": "REIS Bengkulu",
+   "lat": -3.819,
+   "lon": 102.3,
+   "readings": [
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 12.2245,
+     "km": 106.21
+    }
+   ]
+  },
+  "BUBSI": {
+   "name": "Bunta, Banggai",
+   "lat": -0.855,
+   "lon": 122.207,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 3,
+     "pga": 5.7722,
+     "km": 127.58
+    },
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 14.3354,
+     "km": 212.72
+    }
+   ]
+  },
+  "BUMSI": {
+   "name": "Bungku Utara, Morowali",
+   "lat": -1.978,
+   "lon": 121.335,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 2,
+     "pga": 0.9398,
+     "km": 283.26
+    },
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 107.9617,
+     "km": 153.08
+    }
+   ]
+  },
+  "BWJI": {
+   "name": "Bawean, BMG",
+   "lat": -5.851,
+   "lon": 112.658,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2911,
+     "km": 62.73
+    },
+    {
+     "quake": 37,
+     "mmi": 5,
+     "pga": 65.5277,
+     "km": 37.79
+    }
+   ]
+  },
+  "BYJR": {
+   "name": "REIS Bantul",
+   "lat": -7.899,
+   "lon": 110.322,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 5,
+     "pga": 46.06,
+     "km": 159.4
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 9.1895,
+     "km": 18.79
+    }
+   ]
+  },
+  "BYLI": {
+   "name": "Bayan, Lombok Utara",
+   "lat": -8.227,
+   "lon": 116.42,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0617,
+     "km": 55.09
+    },
+    {
+     "quake": 1,
+     "mmi": 2,
+     "pga": 1.3779,
+     "km": 31.45
+    },
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 11.2955,
+     "km": 30.79
+    },
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 1.1682,
+     "km": 122.13
+    }
+   ]
+  },
+  "CASI": {
+   "name": "Calang, Sumatra",
+   "lat": 4.629,
+   "lon": 95.577,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.0657,
+     "km": 471.57
+    }
+   ]
+  },
+  "CBJI": {
+   "name": "Citeko",
+   "lat": -6.698,
+   "lon": 106.935,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 8.2163,
+     "km": 157.52
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.1388,
+     "km": 39.63
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 4.0503,
+     "km": 151.12
+    }
+   ]
+  },
+  "CBJM": {
+   "name": "Cipongkor, Bandung Barat",
+   "lat": -6.931,
+   "lon": 107.356,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 6.1877,
+     "km": 143.91
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.3714,
+     "km": 22.97
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.2313,
+     "km": 121.87
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 3.0106,
+     "km": 175.83
+    }
+   ]
+  },
+  "CBJN": {
+   "name": "BPBD Kota Cirebon",
+   "lat": -6.732,
+   "lon": 108.532,
+   "readings": [
+    {
+     "quake": 35,
+     "mmi": 2,
+     "pga": null,
+     "km": 22.39
+    }
+   ]
+  },
+  "CBJR": {
+   "name": "REIS Cikalong Wetan",
+   "lat": -6.735,
+   "lon": 107.439,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.8112,
+     "km": 166.15
+    }
+   ]
+  },
+  "CBTN": {
+   "name": "Kantor Kecamatan Cibalong",
+   "lat": -7.514,
+   "lon": 108.183,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 13.1212,
+     "km": 164.73
+    }
+   ]
+  },
+  "CCJM": {
+   "name": "Campaka, Cianjur",
+   "lat": -7.017,
+   "lon": 107.14,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 22.9261,
+     "km": 128.21
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.566,
+     "km": 68.58
+    },
+    {
+     "quake": 33,
+     "mmi": 4,
+     "pga": 24.2785,
+     "km": 6.42
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.4185,
+     "km": 146.09
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 31.8284,
+     "km": 150.24
+    }
+   ]
+  },
+  "CCJR": {
+   "name": "REIS Campaka",
+   "lat": -6.998,
+   "lon": 107.143,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.5244,
+     "km": 130.12
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.4057,
+     "km": 68.0
+    },
+    {
+     "quake": 33,
+     "mmi": 4,
+     "pga": 22.0343,
+     "km": 4.32
+    }
+   ]
+  },
+  "CCSR": {
+   "name": "REIS Ciwandan",
+   "lat": -6.034,
+   "lon": 105.942,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.1147,
+     "km": 249.57
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.0774,
+     "km": 170.41
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.1264,
+     "km": 106.31
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 0.8869,
+     "km": 173.62
+    }
+   ]
+  },
+  "CGJR": {
+   "name": "REIS Caringin-Garut",
+   "lat": -7.523,
+   "lon": 107.489,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 8.1869,
+     "km": 103.45
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2401,
+     "km": 132.1
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.9073,
+     "km": 173.78
+    }
+   ]
+  },
+  "CIJI": {
+   "name": "Cipedes, Kota Tasikmalaya",
+   "lat": -7.317,
+   "lon": 108.196,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 5.832,
+     "km": 174.86
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0304,
+     "km": 189.17
+    },
+    {
+     "quake": 35,
+     "mmi": 2,
+     "pga": 1.2466,
+     "km": 52.93
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 1.7934,
+     "km": 253.52
+    }
+   ]
+  },
+  "CIJM": {
+   "name": "Cikedung, Indramayu, Jawa Barat",
+   "lat": -6.493,
+   "lon": 108.185,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 0.5547,
+     "km": 279.39
+    }
+   ]
+  },
+  "CIKJI": {
+   "name": "Cibuaya, Karawang",
+   "lat": -6.042,
+   "lon": 107.347,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.0774,
+     "km": 233.61
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.6184,
+     "km": 115.68
+    }
+   ]
+  },
+  "CILA": {
+   "name": "STA MET CILACAP",
+   "lat": -7.718,
+   "lon": 109.015,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.3073,
+     "km": 244.78
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.869,
+     "km": 278.49
+    }
+   ]
+  },
+  "CILJI": {
+   "name": "Cibeber, Lebak",
+   "lat": -6.822,
+   "lon": 106.316,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.7603,
+     "km": 156.28
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 2.352,
+     "km": 30.23
+    }
+   ]
+  },
+  "CLJO": {
+   "name": "Gunung Gebas Serang Banten",
+   "lat": -6.566,
+   "lon": 106.404,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 4.8255,
+     "km": 178.42
+    },
+    {
+     "quake": 28,
+     "mmi": 3,
+     "pga": 5.0215,
+     "km": 28.23
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 8.7024,
+     "km": 127.19
+    }
+   ]
+  },
+  "CLJR": {
+   "name": "REIS Cigemblong",
+   "lat": -6.735,
+   "lon": 106.159,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 12.7116,
+     "km": 171.7
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.2352,
+     "km": 230.27
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 2.0433,
+     "km": 46.52
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.2078,
+     "km": 254.88
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 19.994,
+     "km": 99.97
+    }
+   ]
+  },
+  "CMJN": {
+   "name": "BPBD Ciamis",
+   "lat": -7.328,
+   "lon": 108.363,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 5.6624,
+     "km": 190.04
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0461,
+     "km": 206.99
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.448,
+     "km": 271.65
+    }
+   ]
+  },
+  "CNLN": {
+   "name": "ITDC Mandalika",
+   "lat": -8.89,
+   "lon": 116.283,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 1.7111,
+     "km": 46.29
+    },
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.7311,
+     "km": 77.59
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 4.3345,
+     "km": 82.72
+    },
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.2538,
+     "km": 481.58
+    },
+    {
+     "quake": 7,
+     "mmi": 3,
+     "pga": 2.3353,
+     "km": 459.11
+    },
+    {
+     "quake": 34,
+     "mmi": 3,
+     "pga": null,
+     "km": 110.49
+    }
+   ]
+  },
+  "CPJR": {
+   "name": "REIS Cikeusik",
+   "lat": -6.729,
+   "lon": 105.872,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.6832,
+     "km": 188.55
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.2132,
+     "km": 78.22
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 1.764,
+     "km": 286.53
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 17.5675,
+     "km": 96.64
+    }
+   ]
+  },
+  "CSBJI": {
+   "name": "Compreng, Subang",
+   "lat": -6.405,
+   "lon": 107.882,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.0809,
+     "km": 219.38
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.3528,
+     "km": 148.86
+    },
+    {
+     "quake": 35,
+     "mmi": 2,
+     "pga": 2.6519,
+     "km": 85.78
+    }
+   ]
+  },
+  "CSJI": {
+   "name": "Ciracap, Sukabumi",
+   "lat": -7.33,
+   "lon": 106.521,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 11.2034,
+     "km": 101.13
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.7209,
+     "km": 64.84
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 15.2331,
+     "km": 73.96
+    }
+   ]
+  },
+  "CSJM": {
+   "name": "Congeang, Sumedang",
+   "lat": -6.741,
+   "lon": 108.01,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.2891,
+     "km": 198.38
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.589,
+     "km": 486.46
+    }
+   ]
+  },
+  "CSJR": {
+   "name": "REIS Cikembar",
+   "lat": -6.972,
+   "lon": 106.824,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.5862,
+     "km": 129.07
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 3.5123,
+     "km": 36.54
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 8.1389,
+     "km": 122.65
+    }
+   ]
+  },
+  "CSTN": {
+   "name": "Kantor Kecamatan Cisewu",
+   "lat": -7.377,
+   "lon": 107.501,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 12.1108,
+     "km": 113.98
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2087,
+     "km": 123.27
+    }
+   ]
+  },
+  "CTJI": {
+   "name": "Waduk Cacaban, Java",
+   "lat": -7.008,
+   "lon": 109.184,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.1617,
+     "km": 284.66
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.1284,
+     "km": 82.01
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.0911,
+     "km": 80.5
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.2744,
+     "km": 371.34
+    }
+   ]
+  },
+  "CWJM": {
+   "name": "Cikalong Wetan, Bandung Barat",
+   "lat": -6.742,
+   "lon": 107.445,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 4.5805,
+     "km": 165.66
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.5123,
+     "km": 194.2
+    }
+   ]
+  },
+  "DBNFM": {
+   "name": "Donggo, Nusa Tenggara Barat",
+   "lat": -8.424,
+   "lon": 118.595,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 1.324,
+     "km": 214.43
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 25.4222,
+     "km": 274.1
+    },
+    {
+     "quake": 39,
+     "mmi": 2,
+     "pga": 0.9918,
+     "km": 285.76
+    }
+   ]
+  },
+  "DCJN": {
+   "name": "Kantor Bpbd kab. Demak",
+   "lat": -6.894,
+   "lon": 110.63,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 5.2842,
+     "km": 242.67
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 0.7223,
+     "km": 109.62
+    }
+   ]
+  },
+  "DEBI": {
+   "name": "Balai Besar Wilayah III Badung, Bali",
+   "lat": -8.738,
+   "lon": 115.179,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 2.2883,
+     "km": 360.51
+    }
+   ]
+  },
+  "DEMO": {
+   "name": "Stasiun Meteorologi Klas I Ngurah Rai Denpasar",
+   "lat": -8.75,
+   "lon": 115.177,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 0.8457,
+     "km": 174.32
+    }
+   ]
+  },
+  "DOCM": {
+   "name": "Donggala, Donggala",
+   "lat": -0.676,
+   "lon": 119.749,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 23.3289,
+     "km": 59.76
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.3018,
+     "km": 193.95
+    }
+   ]
+  },
+  "DSJR": {
+   "name": "REIS Kadudampit",
+   "lat": -6.846,
+   "lon": 106.924,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.7763,
+     "km": 142.09
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.3485,
+     "km": 39.46
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 8.4809,
+     "km": 139.76
+    }
+   ]
+  },
+  "DTJN": {
+   "name": "BPBD Madiun",
+   "lat": -7.66,
+   "lon": 111.53,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 17.1539,
+     "km": 158.41
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 1.5474,
+     "km": 116.94
+    }
+   ]
+  },
+  "ECJN": {
+   "name": "Kantor BPBD kab. Kendal",
+   "lat": -6.919,
+   "lon": 110.2,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.9341,
+     "km": 255.9
+    }
+   ]
+  },
+  "ESJR": {
+   "name": "REIS Ciemas",
+   "lat": -7.233,
+   "lon": 106.519,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 21.2464,
+     "km": 109.78
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.0843,
+     "km": 296.16
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.1754,
+     "km": 216.99
+    }
+   ]
+  },
+  "ESNI": {
+   "name": "Empang, Sumbawa",
+   "lat": -8.85,
+   "lon": 117.96,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.0784,
+     "km": 151.56
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 1.3759,
+     "km": 153.57
+    },
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.1901,
+     "km": 291.55
+    }
+   ]
+  },
+  "ESSN": {
+   "name": "BPBD Empat Lawang",
+   "lat": -3.61,
+   "lon": 103.11,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 9.9803,
+     "km": 153.14
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": null,
+     "km": 125.75
+    }
+   ]
+  },
+  "FAKI": {
+   "name": "GEOFON Fakfak",
+   "lat": -2.919,
+   "lon": 132.265,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.0559,
+     "km": 480.85
+    }
+   ]
+  },
+  "FKSPI": {
+   "name": "Fkour, Sorong Selatan",
+   "lat": -1.159,
+   "lon": 132.016,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.194,
+     "km": 283.89
+    }
+   ]
+  },
+  "GBJI": {
+   "name": "Gringsing, Batang",
+   "lat": -6.949,
+   "lon": 109.966,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0715,
+     "km": 350.69
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.5784,
+     "km": 264.86
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 1.5092,
+     "km": 117.63
+    },
+    {
+     "quake": 25,
+     "mmi": 2,
+     "pga": 2.4284,
+     "km": 18.66
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 3.038,
+     "km": 290.03
+    }
+   ]
+  },
+  "GBJO": {
+   "name": "Gunung Batu Lembang - VSAT",
+   "lat": -6.83,
+   "lon": 107.63,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 2.1374,
+     "km": 166.65
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0382,
+     "km": 116.28
+    }
+   ]
+  },
+  "GBJR": {
+   "name": "REIS Gunung Bunder",
+   "lat": -6.642,
+   "lon": 106.681,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.1776,
+     "km": 136.33
+    }
+   ]
+  },
+  "GCJR": {
+   "name": "REIS Pagelaran",
+   "lat": -7.206,
+   "lon": 107.143,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 25.6897,
+     "km": 110.22
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2195,
+     "km": 80.23
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.9006,
+     "km": 27.4
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.3496,
+     "km": 142.65
+    }
+   ]
+  },
+  "GEBBI": {
+   "name": "Gerokgak, Buleleng",
+   "lat": -8.164,
+   "lon": 114.714,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.4675,
+     "km": 216.92
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2391,
+     "km": 278.75
+    }
+   ]
+  },
+  "GEJI": {
+   "name": "Gedangan, Malang",
+   "lat": -8.41,
+   "lon": 112.645,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.3342,
+     "km": 445.11
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.1241,
+     "km": 243.87
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.6252,
+     "km": 244.7
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 1.9874,
+     "km": 297.76
+    }
+   ]
+  },
+  "GESM": {
+   "name": "Geumpang, Pidie",
+   "lat": 4.842,
+   "lon": 96.128,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.3548,
+     "km": 484.56
+    }
+   ]
+  },
+  "GGJM": {
+   "name": "Gabus, Grobogan",
+   "lat": -7.172,
+   "lon": 111.204,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.6056,
+     "km": 229.29
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.1003,
+     "km": 205.28
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 5.6634,
+     "km": 198.63
+    }
+   ]
+  },
+  "GGSN": {
+   "name": "Stasiun Geofisika Gorontalo",
+   "lat": 0.636,
+   "lon": 123.011,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.9349,
+     "km": 89.35
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": null,
+     "km": 258.58
+    }
+   ]
+  },
+  "GHMI": {
+   "name": "Gane Barat, Halmahera Selatan",
+   "lat": -0.356,
+   "lon": 127.88,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 7.7057,
+     "km": 232.64
+    }
+   ]
+  },
+  "GKJM": {
+   "name": "Gedangsari, Gunung Kidul",
+   "lat": -7.841,
+   "lon": 110.592,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 5,
+     "pga": 63.455,
+     "km": 149.52
+    },
+    {
+     "quake": 22,
+     "mmi": 5,
+     "pga": 139.848,
+     "km": 11.69
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.4655,
+     "km": 298.86
+    }
+   ]
+  },
+  "GLMI": {
+   "name": "Galela, Maluku (BMKG)",
+   "lat": 1.838,
+   "lon": 127.788,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 16.8648,
+     "km": 166.22
+    }
+   ]
+  },
+  "GRJI": {
+   "name": "Gresik, Java",
+   "lat": -6.915,
+   "lon": 112.479,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2901,
+     "km": 97.74
+    },
+    {
+     "quake": 21,
+     "mmi": 2,
+     "pga": 0.6419,
+     "km": 272.77
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.0725,
+     "km": 243.71
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 8.2594,
+     "km": 129.13
+    }
+   ]
+  },
+  "GSI": {
+   "name": "GEOFON Gunungsitoli, Nias",
+   "lat": 1.304,
+   "lon": 97.576,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.195,
+     "km": 141.41
+    }
+   ]
+  },
+  "GSNI": {
+   "name": "BPBD GORONTALO",
+   "lat": 0.534,
+   "lon": 123.075,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 2,
+     "pga": 2.0698,
+     "km": 77.38
+    }
+   ]
+  },
+  "GTJN": {
+   "name": "BPBD Garut - VSAT",
+   "lat": -7.215,
+   "lon": 107.902,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.0017,
+     "km": 155.21
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.9267,
+     "km": 223.4
+    }
+   ]
+  },
+  "GUJM": {
+   "name": "Gubug, Grobogan",
+   "lat": -7.172,
+   "lon": 111.203,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.2509,
+     "km": 229.38
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.0543,
+     "km": 205.3
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 0.8467,
+     "km": 110.5
+    }
+   ]
+  },
+  "HINSI": {
+   "name": "Hibala, Nias Selatan",
+   "lat": -0.54,
+   "lon": 98.499,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.1764,
+     "km": 241.84
+    }
+   ]
+  },
+  "HMHN": {
+   "name": "BPBD Halmahera Timur",
+   "lat": 0.677,
+   "lon": 128.284,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.1921,
+     "km": 412.38
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 20.629,
+     "km": 215.1
+    }
+   ]
+  },
+  "HSSR": {
+   "name": "REIS Hiliran Baganti Talangbabungo",
+   "lat": -1.098,
+   "lon": 100.88,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.6674,
+     "km": 134.82
+    }
+   ]
+  },
+  "IBJN": {
+   "name": "BPBD Indramayu",
+   "lat": -6.335,
+   "lon": 108.34,
+   "readings": [
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": null,
+     "km": 66.39
+    }
+   ]
+  },
+  "IBTI": {
+   "name": "Ile Boleng, Flores Timur",
+   "lat": -8.389,
+   "lon": 123.264,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.4263,
+     "km": 292.62
+    },
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 1.1417,
+     "km": 232.62
+    },
+    {
+     "quake": 18,
+     "mmi": 4,
+     "pga": 107.5668,
+     "km": 16.47
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.7899,
+     "km": 226.17
+    }
+   ]
+  },
+  "IHMI": {
+   "name": "Ibu, Halmahera Barat",
+   "lat": 1.508,
+   "lon": 127.556,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 2,
+     "pga": 0.341,
+     "km": 182.59
+    },
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.1333,
+     "km": 485.5
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 82.7639,
+     "km": 130.88
+    }
+   ]
+  },
+  "ILSN": {
+   "name": "Institut Teknologi Sumatera",
+   "lat": -5.361,
+   "lon": 105.312,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 2,
+     "pga": 1.2671,
+     "km": 89.6
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0902,
+     "km": 208.58
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 0.3724,
+     "km": 256.66
+    }
+   ]
+  },
+  "ISSR": {
+   "name": "REIS Ilir Taro",
+   "lat": -4.227,
+   "lon": 102.675,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.2166,
+     "km": 245.83
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 71.4293,
+     "km": 53.83
+    }
+   ]
+  },
+  "ITSU": {
+   "name": "KOMPLEKS ITS SURABAYA",
+   "lat": -7.285,
+   "lon": 112.794,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.194,
+     "km": 118.17
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.4608,
+     "km": 261.48
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 15.0724,
+     "km": 176.86
+    }
+   ]
+  },
+  "IWPI": {
+   "name": "Rasiei, Teluk Wondama",
+   "lat": -2.758,
+   "lon": 134.516,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.1411,
+     "km": 190.43
+    },
+    {
+     "quake": 29,
+     "mmi": 4,
+     "pga": 26.8765,
+     "km": 129.87
+    }
+   ]
+  },
+  "JABI": {
+   "name": "Balai Besar Wilayah II Tangerang Selatan",
+   "lat": -6.303,
+   "lon": 106.757,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.0496,
+     "km": 199.56
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.6274,
+     "km": 171.76
+    }
+   ]
+  },
+  "JACE": {
+   "name": "Stasiun Meteorologi Klas I Soekarno-Hatta Cengkareng",
+   "lat": -6.124,
+   "lon": 106.68,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.3646,
+     "km": 219.43
+    }
+   ]
+  },
+  "JAGI": {
+   "name": "GEOFON Jajag, Java",
+   "lat": -8.47,
+   "lon": 114.152,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.1235,
+     "km": 279.33
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3293,
+     "km": 273.34
+    }
+   ]
+  },
+  "JAKO": {
+   "name": "KANTOR BALAI KOTA JAKARTA",
+   "lat": -6.181,
+   "lon": 106.829,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.8399,
+     "km": 212.33
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.5468,
+     "km": 68.94
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.3412,
+     "km": 187.42
+    }
+   ]
+  },
+  "JAPE": {
+   "name": "Stasiun Klimatologi Klas II Tangerang Selatan",
+   "lat": -6.261,
+   "lon": 106.751,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2793,
+     "km": 57.54
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.4622,
+     "km": 175.33
+    }
+   ]
+  },
+  "JARU": {
+   "name": "Stasiun Meteorologi Klas II Budiarto Curug",
+   "lat": -6.287,
+   "lon": 106.564,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.7379,
+     "km": 203.61
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.4406,
+     "km": 51.54
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 4.2218,
+     "km": 162.76
+    }
+   ]
+  },
+  "JASI": {
+   "name": "Station Type B Sangir Balai Janggo, Solok Selatan, Sumatera Barat",
+   "lat": -1.415,
+   "lon": 101.458,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.4547,
+     "km": 204.81
+    }
+   ]
+  },
+  "JASN": {
+   "name": "Pusdalops BPBK Aceh Jaya",
+   "lat": 4.635,
+   "lon": 95.68,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.4292,
+     "km": 469.67
+    }
+   ]
+  },
+  "JAUI": {
+   "name": "KAMPUS UI DEPOK",
+   "lat": -6.367,
+   "lon": 106.827,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.7566,
+     "km": 50.56
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.3255,
+     "km": 170.32
+    }
+   ]
+  },
+  "JBJI": {
+   "name": "Jasinga, Bogor",
+   "lat": -6.484,
+   "lon": 106.47,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.5802,
+     "km": 184.98
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.2201,
+     "km": 32.0
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.8465,
+     "km": 138.58
+    }
+   ]
+  },
+  "JBJM": {
+   "name": "Jepon, Blora",
+   "lat": -6.973,
+   "lon": 111.459,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2107,
+     "km": 194.4
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.5353,
+     "km": 228.64
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 1.0564,
+     "km": 146.17
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 13.2604,
+     "km": 164.17
+    }
+   ]
+  },
+  "JBJN": {
+   "name": "BPBD JEMBER",
+   "lat": -8.156,
+   "lon": 113.717,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.3271,
+     "km": 295.36
+    }
+   ]
+  },
+  "JCJI": {
+   "name": "Jatiwangi",
+   "lat": -6.734,
+   "lon": 108.263,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.9467,
+     "km": 217.64
+    }
+   ]
+  },
+  "JCJN": {
+   "name": "BPBD Jepara",
+   "lat": -6.595,
+   "lon": 110.67,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.4294,
+     "km": 273.27
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": null,
+     "km": 202.96
+    }
+   ]
+  },
+  "JHMI": {
+   "name": "Jailolo, Halmahera Barat",
+   "lat": 1.082,
+   "lon": 127.478,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 51.3902,
+     "km": 119.43
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 2.8743,
+     "km": 436.56
+    }
+   ]
+  },
+  "JMSI": {
+   "name": "Jangkat, Merangin, Jambi",
+   "lat": -2.637,
+   "lon": 101.887,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 9.0699,
+     "km": 189.1
+    }
+   ]
+  },
+  "JPJI": {
+   "name": "Jatiluhur, Purwakarta",
+   "lat": -6.531,
+   "lon": 107.418,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.1015,
+     "km": 185.41
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.099,
+     "km": 95.71
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 1.1662,
+     "km": 204.4
+    }
+   ]
+  },
+  "JPSI": {
+   "name": "Jurai, Pesisir Selatan",
+   "lat": -1.342,
+   "lon": 100.586,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.6919,
+     "km": 489.37
+    },
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.1035,
+     "km": 141.04
+    }
+   ]
+  },
+  "JPSR": {
+   "name": "REIS IV Jurai",
+   "lat": -1.341,
+   "lon": 100.586,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 2.1482,
+     "km": 141.01
+    }
+   ]
+  },
+  "JSBFM": {
+   "name": "Jereweh, Nusa Tenggara Barat",
+   "lat": -8.872,
+   "lon": 116.816,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.3048,
+     "km": 92.49
+    },
+    {
+     "quake": 1,
+     "mmi": 2,
+     "pga": 2.3902,
+     "km": 62.89
+    },
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 28.4043,
+     "km": 69.14
+    },
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 5.1499,
+     "km": 165.81
+    }
+   ]
+  },
+  "JSJR": {
+   "name": "REIS Jampang Kulon",
+   "lat": -7.257,
+   "lon": 106.625,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 17.9095,
+     "km": 104.14
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 2.402,
+     "km": 56.6
+    }
+   ]
+  },
+  "JSRJI": {
+   "name": "Jenar, Sragen, Jawa Tengah",
+   "lat": -7.336,
+   "lon": 111.118,
+   "readings": [
+    {
+     "quake": 25,
+     "mmi": 5,
+     "pga": 88.9762,
+     "km": 134.53
+    }
+   ]
+  },
+  "JTJM": {
+   "name": "Jampang Tengah, Sukabumi",
+   "lat": -7.057,
+   "lon": 106.802,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.5333,
+     "km": 120.58
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.8542,
+     "km": 42.05
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 17.2451,
+     "km": 115.43
+    }
+   ]
+  },
+  "JTJN": {
+   "name": "Kec Tambakrejo",
+   "lat": -7.27,
+   "lon": 111.62,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.6848,
+     "km": 200.6
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 0.7791,
+     "km": 141.3
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": null,
+     "km": 184.15
+    }
+   ]
+  },
+  "JUII": {
+   "name": "KAMPUS UII YOGYAKARTA",
+   "lat": -7.687,
+   "lon": 110.415,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 15.7623,
+     "km": 172.37
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 18.0261,
+     "km": 21.96
+    }
+   ]
+  },
+  "JWJM": {
+   "name": "Juwangi, Boyolali",
+   "lat": -7.206,
+   "lon": 110.731,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.9563,
+     "km": 207.44
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.0843,
+     "km": 90.11
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 3.0282,
+     "km": 236.83
+    }
+   ]
+  },
+  "KARPI": {
+   "name": "Kabare, Raja Ampat",
+   "lat": -0.061,
+   "lon": 130.991,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 2,
+     "pga": 0.6635,
+     "km": 192.25
+    }
+   ]
+  },
+  "KBBI": {
+   "name": "Kintamani, Bangli",
+   "lat": -8.286,
+   "lon": 115.255,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0382,
+     "km": 91.2
+    },
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 3.4202,
+     "km": 157.21
+    },
+    {
+     "quake": 34,
+     "mmi": 4,
+     "pga": 24.696,
+     "km": 28.04
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.7732,
+     "km": 427.41
+    }
+   ]
+  },
+  "KBJM": {
+   "name": "Kunduran, Blora",
+   "lat": -7.051,
+   "lon": 111.233,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.4341,
+     "km": 220.7
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.6256,
+     "km": 218.34
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 5.0313,
+     "km": 122.53
+    }
+   ]
+  },
+  "KBJN": {
+   "name": "BPBD KEBUMEN - VSAT",
+   "lat": -7.668,
+   "lon": 109.668,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.9408,
+     "km": 406.39
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 1.0016,
+     "km": 360.17
+    }
+   ]
+  },
+  "KBSR": {
+   "name": "REIS Ketahun",
+   "lat": -3.382,
+   "lon": 101.82,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 14.5804,
+     "km": 122.23
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 26.4375,
+     "km": 174.06
+    }
+   ]
+  },
+  "KBSSI": {
+   "name": "Kodi Bangedo, Sumba Barat Daya",
+   "lat": -9.593,
+   "lon": 118.993,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.0559,
+     "km": 234.22
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.1333,
+     "km": 400.85
+    },
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 1.5572,
+     "km": 228.02
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 10.2057,
+     "km": 260.98
+    }
+   ]
+  },
+  "KCJN": {
+   "name": "Kantor Pertanian Pembenihan",
+   "lat": -7.702,
+   "lon": 110.597,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 30.724,
+     "km": 162.31
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 36.3021,
+     "km": 22.09
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": null,
+     "km": 286.7
+    }
+   ]
+  },
+  "KCJR": {
+   "name": "REIS Pasir Kelapa",
+   "lat": -6.906,
+   "lon": 107.111,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 13.868,
+     "km": 138.48
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 1.029,
+     "km": 61.15
+    },
+    {
+     "quake": 33,
+     "mmi": 3,
+     "pga": 8.4819,
+     "km": 7.35
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.2313,
+     "km": 148.92
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 13.2398,
+     "km": 153.2
+    }
+   ]
+  },
+  "KDI": {
+   "name": "Kendari, Sulawesi",
+   "lat": -3.957,
+   "lon": 122.619,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0255,
+     "km": 342.19
+    }
+   ]
+  },
+  "KGCM": {
+   "name": "Kwandang, Gorontalo",
+   "lat": 0.64,
+   "lon": 122.852,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 3,
+     "pga": 3.6456,
+     "km": 93.78
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.0888,
+     "km": 247.43
+    }
+   ]
+  },
+  "KHK": {
+   "name": "Kahang-Kahang, Bali",
+   "lat": -8.364,
+   "lon": 115.61,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.7811,
+     "km": 118.92
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 3.2938,
+     "km": 118.78
+    }
+   ]
+  },
+  "KHSSI": {
+   "name": "Katala Hamu Lingu, Sumba Timur",
+   "lat": -9.801,
+   "lon": 119.945,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.1225,
+     "km": 395.49
+    },
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.0706,
+     "km": 190.36
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.1245,
+     "km": 294.32
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0137,
+     "km": 208.3
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 2.5264,
+     "km": 187.02
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 11.906,
+     "km": 188.83
+    }
+   ]
+  },
+  "KJCM": {
+   "name": "Kelara, Sulawesi Selatan",
+   "lat": -5.565,
+   "lon": 119.803,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 3.5839,
+     "km": 328.22
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.1078,
+     "km": 299.98
+    }
+   ]
+  },
+  "KJJR": {
+   "name": "REIS BPBD Sumedang",
+   "lat": -6.861,
+   "lon": 107.92,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.197,
+     "km": 148.46
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.2301,
+     "km": 236.2
+    }
+   ]
+  },
+  "KKJM": {
+   "name": "Kokap, Kulon Progo",
+   "lat": -7.843,
+   "lon": 110.057,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2656,
+     "km": 375.89
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 24.5167,
+     "km": 181.98
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 13.4387,
+     "km": 47.79
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.0686,
+     "km": 82.94
+    }
+   ]
+  },
+  "KKJN": {
+   "name": "BPBD KUNINGAN",
+   "lat": -6.984,
+   "lon": 108.483,
+   "readings": [
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.4831,
+     "km": 242.22
+    }
+   ]
+  },
+  "KKJR": {
+   "name": "REIS Kulon progo",
+   "lat": -7.848,
+   "lon": 110.169,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.8947,
+     "km": 365.26
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 32.8829,
+     "km": 173.68
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 7.1442,
+     "km": 35.44
+    }
+   ]
+  },
+  "KKSI": {
+   "name": "Kolaka, Sulawesi (BMKG)",
+   "lat": -4.172,
+   "lon": 121.651,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.1019,
+     "km": 463.19
+    },
+    {
+     "quake": 31,
+     "mmi": 4,
+     "pga": 19.8568,
+     "km": 21.58
+    }
+   ]
+  },
+  "KLJI": {
+   "name": "Klakah, Lumajang",
+   "lat": -7.996,
+   "lon": 113.252,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.409,
+     "km": 255.38
+    }
+   ]
+  },
+  "KLKI": {
+   "name": "Stasiun Meteorologi Pomalaa Kolaka",
+   "lat": -4.181,
+   "lon": 121.611,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 4,
+     "pga": 47.1772,
+     "km": 25.82
+    }
+   ]
+  },
+  "KLNI": {
+   "name": "Mataram, Plombok",
+   "lat": -8.422,
+   "lon": 116.095,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1166,
+     "km": 410.97
+    }
+   ]
+  },
+  "KMBFM": {
+   "name": "Kuwus, Manggarai Barat",
+   "lat": -8.565,
+   "lon": 120.313,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 3,
+     "pga": 6.5591,
+     "km": 50.42
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.6517,
+     "km": 318.15
+    },
+    {
+     "quake": 8,
+     "mmi": 2,
+     "pga": 2.7156,
+     "km": 67.66
+    },
+    {
+     "quake": 14,
+     "mmi": 5,
+     "pga": 111.6818,
+     "km": 46.24
+    },
+    {
+     "quake": 15,
+     "mmi": 7,
+     "pga": 622.7998,
+     "km": 90.8
+    },
+    {
+     "quake": 32,
+     "mmi": 2,
+     "pga": 3.7877,
+     "km": 121.35
+    },
+    {
+     "quake": 39,
+     "mmi": 5,
+     "pga": 90.602,
+     "km": 102.25
+    }
+   ]
+  },
+  "KMJR": {
+   "name": "REIS Kota Magelang",
+   "lat": -7.61,
+   "lon": 110.207,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3303,
+     "km": 349.49
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 11.7629,
+     "km": 190.98
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 9.0268,
+     "km": 42.5
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.5831,
+     "km": 309.8
+    }
+   ]
+  },
+  "KMMI": {
+   "name": "Kalianget",
+   "lat": -7.041,
+   "lon": 113.916,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2283,
+     "km": 127.48
+    }
+   ]
+  },
+  "KOMFI": {
+   "name": "Komodo, Manggarai Barat",
+   "lat": -8.536,
+   "lon": 119.547,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 180.4641,
+     "km": 170.74
+    }
+   ]
+  },
+  "KPJI": {
+   "name": "Karang Pucung, Java",
+   "lat": -7.333,
+   "lon": 108.931,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.3793,
+     "km": 246.08
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.0441,
+     "km": 111.89
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.0882,
+     "km": 69.37
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.2822,
+     "km": 411.41
+    }
+   ]
+  },
+  "KPJM": {
+   "name": "Kapas, Bojonegoro",
+   "lat": -7.188,
+   "lon": 111.928,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.0925,
+     "km": 219.25
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 18.8121,
+     "km": 164.06
+    }
+   ]
+  },
+  "KPSR": {
+   "name": "REIS Krui",
+   "lat": -5.211,
+   "lon": 103.939,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 2,
+     "pga": 2.3089,
+     "km": 69.49
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 11.8845,
+     "km": 248.21
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 12.4323,
+     "km": 149.06
+    }
+   ]
+  },
+  "KRJI": {
+   "name": "Station Kerinci, Sumatra",
+   "lat": -2.091,
+   "lon": 101.462,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 6.1299,
+     "km": 253.09
+    }
+   ]
+  },
+  "KSI": {
+   "name": "Station Kepahiang, Indonesia",
+   "lat": -3.652,
+   "lon": 102.593,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 49.9643,
+     "km": 114.75
+    }
+   ]
+  },
+  "KSJR": {
+   "name": "REIS Kalapanungal",
+   "lat": -6.831,
+   "lon": 106.662,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.2853,
+     "km": 145.06
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 11.0956,
+     "km": 119.15
+    }
+   ]
+  },
+  "KSPJI": {
+   "name": "Kutasari, Purbalingga",
+   "lat": -7.293,
+   "lon": 109.266,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.198,
+     "km": 434.89
+    },
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.3273,
+     "km": 281.81
+    },
+    {
+     "quake": 21,
+     "mmi": 2,
+     "pga": 2.3892,
+     "km": 284.02
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.194,
+     "km": 149.37
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.1872,
+     "km": 74.97
+    }
+   ]
+  },
+  "KTMI": {
+   "name": "Kormomolin, Kepulauan Tanimbar",
+   "lat": -7.669,
+   "lon": 131.579,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 2,
+     "pga": 1.0888,
+     "km": 367.66
+    }
+   ]
+  },
+  "KTSR": {
+   "name": "REIS Kotaagung",
+   "lat": -5.489,
+   "lon": 104.641,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 4,
+     "pga": 20.3693,
+     "km": 14.65
+    }
+   ]
+  },
+  "KTTI": {
+   "name": "Kolbano, Timor Tengah Selatan",
+   "lat": -10.014,
+   "lon": 124.534,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.2871,
+     "km": 219.12
+    },
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.2724,
+     "km": 513.05
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 0.8791,
+     "km": 355.02
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0127,
+     "km": 234.72
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0304,
+     "km": 413.25
+    }
+   ]
+  },
+  "KUBSI": {
+   "name": "Kulisusu, Buton Utara",
+   "lat": -4.781,
+   "lon": 123.187,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 0.7076,
+     "km": 416.32
+    }
+   ]
+  },
+  "KUEL": {
+   "name": "STASIUN METEOROLOGI KUPANG",
+   "lat": -10.168,
+   "lon": 123.671,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 3.1409,
+     "km": 284.22
+    }
+   ]
+  },
+  "KUGE": {
+   "name": "STA GEOF KUPANG",
+   "lat": -10.164,
+   "lon": 123.589,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 0.5331,
+     "km": 115.98
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 4.3718,
+     "km": 276.9
+    }
+   ]
+  },
+  "KULA": {
+   "name": "STA KLIM KUPANG",
+   "lat": -10.138,
+   "lon": 123.666,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 0.7615,
+     "km": 124.56
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.1401,
+     "km": 401.35
+    }
+   ]
+  },
+  "KUMA": {
+   "name": "STA MAGNET KUPANG",
+   "lat": -10.199,
+   "lon": 123.67,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 1.2475,
+     "km": 123.82
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.1343,
+     "km": 205.77
+    }
+   ]
+  },
+  "KWJI": {
+   "name": "Kertek, Wonosobo",
+   "lat": -7.384,
+   "lon": 109.969,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.0223,
+     "km": 225.43
+    }
+   ]
+  },
+  "KWSI": {
+   "name": "Stasiun Klimatologi Klas II Kayuwatu Manado",
+   "lat": 1.501,
+   "lon": 124.918,
+   "readings": [
+    {
+     "quake": 17,
+     "mmi": 4,
+     "pga": 10.7251,
+     "km": 446.29
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 3.0204,
+     "km": 402.6
+    }
+   ]
+  },
+  "KYJR": {
+   "name": "REIS Kota Yogyakarta",
+   "lat": -7.799,
+   "lon": 110.387,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 5,
+     "pga": 31.1797,
+     "km": 163.93
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 22.5576,
+     "km": 13.81
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.8438,
+     "km": 310.24
+    }
+   ]
+  },
+  "LABA": {
+   "name": "STASIUN METEOROLOGI LABUAN BAJO",
+   "lat": -8.487,
+   "lon": 119.887,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 2,
+     "pga": 1.6699,
+     "km": 84.89
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 12.7488,
+     "km": 77.56
+    },
+    {
+     "quake": 32,
+     "mmi": 3,
+     "pga": 6.8767,
+     "km": 74.52
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 14.0032,
+     "km": 145.38
+    }
+   ]
+  },
+  "LATA": {
+   "name": "Stasiun Meteorologi Klas IV Maritim Tanjung Karang",
+   "lat": -5.455,
+   "lon": 105.311,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 1,
+     "pga": 0.2381,
+     "km": 246.56
+    }
+   ]
+  },
+  "LBDSI": {
+   "name": "Labuan, Donggala",
+   "lat": -0.62,
+   "lon": 119.86,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.05,
+     "km": 366.08
+    },
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 100.4451,
+     "km": 55.03
+    }
+   ]
+  },
+  "LBFI": {
+   "name": "Labuhan Bajo China",
+   "lat": -8.48,
+   "lon": 119.892,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.5968,
+     "km": 84.12
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.0539,
+     "km": 360.6
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0666,
+     "km": 96.99
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 4.7305,
+     "km": 76.77
+    },
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 75.4629,
+     "km": 133.52
+    }
+   ]
+  },
+  "LBMI": {
+   "name": "Labuha, Bacan (BMKG)",
+   "lat": -0.638,
+   "lon": 127.501,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 11.2396,
+     "km": 229.42
+    }
+   ]
+  },
+  "LBNFM": {
+   "name": "Lambu, Nusa Tenggara Barat",
+   "lat": -8.602,
+   "lon": 119.012,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.3518,
+     "km": 180.83
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.2832,
+     "km": 436.32
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 4.4619,
+     "km": 172.76
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 99.6895,
+     "km": 229.24
+    },
+    {
+     "quake": 32,
+     "mmi": 4,
+     "pga": 20.5232,
+     "km": 52.0
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 3.3869,
+     "km": 242.26
+    }
+   ]
+  },
+  "LBTSI": {
+   "name": "Lintau Buo Utara, Tanah Datar",
+   "lat": -0.475,
+   "lon": 100.625,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.0951,
+     "km": 461.8
+    },
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 1.37,
+     "km": 67.51
+    }
+   ]
+  },
+  "LCJN": {
+   "name": "Kantor bpbd pekalongan kota",
+   "lat": -6.892,
+   "lon": 109.66,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.6093,
+     "km": 288.08
+    },
+    {
+     "quake": 25,
+     "mmi": 3,
+     "pga": 3.3918,
+     "km": 37.55
+    }
+   ]
+  },
+  "LCJR": {
+   "name": "REIS Cilaku",
+   "lat": -6.866,
+   "lon": 107.162,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.3332,
+     "km": 65.55
+    },
+    {
+     "quake": 33,
+     "mmi": 2,
+     "pga": 1.8022,
+     "km": 10.5
+    }
+   ]
+  },
+  "LDSI": {
+   "name": "Sukandebi, Sumatra Utara",
+   "lat": 2.886,
+   "lon": 98.157,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.3322,
+     "km": 317.11
+    }
+   ]
+  },
+  "LEMFI": {
+   "name": "Lembor, Manggarai Barat",
+   "lat": -8.707,
+   "lon": 120.172,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 1.3201,
+     "km": 72.48
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.147,
+     "km": 321.01
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.2234,
+     "km": 89.54
+    },
+    {
+     "quake": 14,
+     "mmi": 4,
+     "pga": 21.7148,
+     "km": 67.66
+    },
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 155.8866,
+     "km": 107.77
+    }
+   ]
+  },
+  "LESM": {
+   "name": "Type MR, Lemong, Pesisir Barat, Lampung",
+   "lat": -4.961,
+   "lon": 103.713,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 1.3063,
+     "km": 104.82
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 22.3734,
+     "km": 215.59
+    }
+   ]
+  },
+  "LFTI": {
+   "name": "STA MET LARANTUKA FLORES",
+   "lat": -8.275,
+   "lon": 123.001,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.5811,
+     "km": 237.18
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 16.6923,
+     "km": 146.02
+    },
+    {
+     "quake": 18,
+     "mmi": 4,
+     "pga": 14.8245,
+     "km": 21.61
+    }
+   ]
+  },
+  "LHSM": {
+   "name": "Type MR, Semendo, Lahat, Sumatera Selatan",
+   "lat": -4.178,
+   "lon": 103.574,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.1284,
+     "km": 177.19
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 8.4368,
+     "km": 183.76
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 6.6375,
+     "km": 110.45
+    }
+   ]
+  },
+  "LISM": {
+   "name": "Lingge Isaq, Aceh Tengah",
+   "lat": 4.479,
+   "lon": 96.787,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.2724,
+     "km": 442.13
+    }
+   ]
+  },
+  "LKCI": {
+   "name": "Lasusua, Lasusua, Sulawesi Tenggara",
+   "lat": -3.492,
+   "lon": 120.886,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 2,
+     "pga": 2.0394,
+     "km": 120.41
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.488,
+     "km": 272.25
+    }
+   ]
+  },
+  "LKSM": {
+   "name": "Type MR, Suliki, Limapuluh Koto, Sumatera Barat",
+   "lat": 0.184,
+   "lon": 100.601,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 4.6099,
+     "km": 68.24
+    }
+   ]
+  },
+  "LKUCM": {
+   "name": "Station Langgikima, Sulawesi Tenggara",
+   "lat": -3.292,
+   "lon": 122.233,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 3,
+     "pga": 1.2064,
+     "km": 97.41
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.1946,
+     "km": 257.83
+    }
+   ]
+  },
+  "LLSI": {
+   "name": "Lubuk Linggau Barat, Kota Lubuk Linggau, Sumatera Selatan",
+   "lat": -3.278,
+   "lon": 102.914,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 11.1455,
+     "km": 157.85
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 6.1093,
+     "km": 155.8
+    }
+   ]
+  },
+  "LLSM": {
+   "name": "Type MR, Limau, Tanggamus, Lampung",
+   "lat": -5.6,
+   "lon": 104.809,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 4,
+     "pga": 26.6952,
+     "km": 36.13
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0284,
+     "km": 233.82
+    },
+    {
+     "quake": 38,
+     "mmi": 1,
+     "pga": 0.5723,
+     "km": 252.18
+    }
+   ]
+  },
+  "LMTI": {
+   "name": "Langke Rembong, Manggarai",
+   "lat": -8.601,
+   "lon": 120.477,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0755,
+     "km": 487.89
+    },
+    {
+     "quake": 3,
+     "mmi": 4,
+     "pga": 28.7375,
+     "km": 44.83
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.1548,
+     "km": 301.83
+    },
+    {
+     "quake": 8,
+     "mmi": 2,
+     "pga": 3.9425,
+     "km": 62.76
+    },
+    {
+     "quake": 14,
+     "mmi": 5,
+     "pga": 192.8875,
+     "km": 43.21
+    },
+    {
+     "quake": 15,
+     "mmi": 8,
+     "pga": 486.2299,
+     "km": 75.39
+    },
+    {
+     "quake": 39,
+     "mmi": 4,
+     "pga": 34.5323,
+     "km": 87.15
+    }
+   ]
+  },
+  "LOCM": {
+   "name": "Lore Tengah, Poso, Sulawesi Tengah",
+   "lat": -1.65,
+   "lon": 120.183,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 8.7151,
+     "km": 152.67
+    }
+   ]
+  },
+  "LOMSI": {
+   "name": "Lohia, Muna",
+   "lat": -4.911,
+   "lon": 122.742,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.0329,
+     "km": 383.35
+    }
+   ]
+  },
+  "LPCM": {
+   "name": "Lembang, Pinrang",
+   "lat": -3.501,
+   "lon": 119.538,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 1.4171,
+     "km": 276.27
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.1088,
+     "km": 259.63
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0559,
+     "km": 340.14
+    }
+   ]
+  },
+  "LPJR": {
+   "name": "REIS Langkaplancar",
+   "lat": -7.504,
+   "lon": 108.402,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 31.6364,
+     "km": 186.64
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.4283,
+     "km": 233.66
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.1597,
+     "km": 173.06
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.1764,
+     "km": 217.81
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.2911,
+     "km": 150.77
+    },
+    {
+     "quake": 35,
+     "mmi": 2,
+     "pga": 2.5215,
+     "km": 65.24
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.2862,
+     "km": 472.35
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 6.1436,
+     "km": 274.34
+    }
+   ]
+  },
+  "LPSM": {
+   "name": "Type MR, Lengayang, Pesisir Selatan, Sumatera Barat",
+   "lat": -1.708,
+   "lon": 100.72,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 0.9614,
+     "km": 184.41
+    }
+   ]
+  },
+  "LPSR": {
+   "name": "REIS Linggo Sari Baganti Kumpulan Banang",
+   "lat": -1.908,
+   "lon": 100.877,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 3.1027,
+     "km": 294.43
+    }
+   ]
+  },
+  "LRTI": {
+   "name": "LRTI",
+   "lat": -8.275,
+   "lon": 123.0,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 20.6388,
+     "km": 145.92
+    },
+    {
+     "quake": 18,
+     "mmi": 4,
+     "pga": 18.6788,
+     "km": 21.69
+    }
+   ]
+  },
+  "LSCM": {
+   "name": "Lalabati Rilau, Soppeng",
+   "lat": -4.365,
+   "lon": 119.899,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.223,
+     "km": 445.7
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.1166,
+     "km": 214.62
+    }
+   ]
+  },
+  "LSJR": {
+   "name": "REIS Lengkong",
+   "lat": -7.131,
+   "lon": 106.692,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 27.9702,
+     "km": 114.57
+    },
+    {
+     "quake": 28,
+     "mmi": 3,
+     "pga": 3.3428,
+     "km": 44.15
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 10.6967,
+     "km": 100.85
+    }
+   ]
+  },
+  "LSNI": {
+   "name": "Lunyuk, Sumbawa",
+   "lat": -8.96,
+   "lon": 117.18,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.5145,
+     "km": 89.25
+    },
+    {
+     "quake": 2,
+     "mmi": 4,
+     "pga": 10.1763,
+     "km": 94.17
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.1891,
+     "km": 396.34
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 1.3838,
+     "km": 377.76
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 32.5889,
+     "km": 433.46
+    }
+   ]
+  },
+  "LSSN": {
+   "name": "BPBD Luwu Timur",
+   "lat": -2.614,
+   "lon": 121.1,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": null,
+     "km": 179.06
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": null,
+     "km": 171.86
+    }
+   ]
+  },
+  "LTJN": {
+   "name": "Kantor Bakesbangpol dan PBD",
+   "lat": -8.095,
+   "lon": 112.17,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 26.6178,
+     "km": 153.75
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.8516,
+     "km": 186.68
+    }
+   ]
+  },
+  "LTNI": {
+   "name": "Lombok Timur, Nusa Tenggara Barat",
+   "lat": -8.75,
+   "lon": 116.48,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0804,
+     "km": 53.24
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 0.7232,
+     "km": 59.06
+    }
+   ]
+  },
+  "LTNSI": {
+   "name": "Lahewa Timur, Nias Utara",
+   "lat": 1.336,
+   "lon": 97.32,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 2,
+     "pga": 4.3639,
+     "km": 123.28
+    }
+   ]
+  },
+  "LTSM": {
+   "name": "Lumut, Tapanuli Tengah",
+   "lat": 1.529,
+   "lon": 98.93,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 1.2583,
+     "km": 284.43
+    },
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.3387,
+     "km": 229.38
+    }
+   ]
+  },
+  "LUCM": {
+   "name": "Lore Utara, Poso, Sulawesi Tengah",
+   "lat": -1.426,
+   "lon": 120.323,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 9.6069,
+     "km": 129.6
+    }
+   ]
+  },
+  "LUWI": {
+   "name": "GEOFON Luwuk, Sulawesi",
+   "lat": -1.042,
+   "lon": 122.772,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 2,
+     "pga": 4.0092,
+     "km": 105.41
+    }
+   ]
+  },
+  "MAKBI": {
+   "name": "Manggis, Karangasem",
+   "lat": -8.487,
+   "lon": 115.505,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.1303,
+     "km": 59.25
+    },
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.8095,
+     "km": 131.67
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 2.9723,
+     "km": 132.12
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.6086,
+     "km": 365.16
+    }
+   ]
+  },
+  "MAPI": {
+   "name": "STA MET MANOKWARI",
+   "lat": -0.89,
+   "lon": 134.051,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.5204,
+     "km": 67.85
+    }
+   ]
+  },
+  "MASFI": {
+   "name": "Magepanda, Sikka",
+   "lat": -8.537,
+   "lon": 122.032,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.9594,
+     "km": 160.35
+    },
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 1.8267,
+     "km": 211.93
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.1725,
+     "km": 158.6
+    },
+    {
+     "quake": 9,
+     "mmi": 4,
+     "pga": 53.3179,
+     "km": 71.26
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 5.8104,
+     "km": 165.11
+    }
+   ]
+  },
+  "MASSI": {
+   "name": "Marore, Kepulauan Sangihe",
+   "lat": 4.733,
+   "lon": 125.479,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 2,
+     "pga": 0.5841,
+     "km": 243.68
+    }
+   ]
+  },
+  "MBBI": {
+   "name": "Muara Bungo, Bungo, Jambi",
+   "lat": -1.541,
+   "lon": 102.098,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 2,
+     "pga": 0.7752,
+     "km": 302.35
+    }
+   ]
+  },
+  "MBJI": {
+   "name": "Majalengka Banjarnegara Jawa Indonesia",
+   "lat": -7.449,
+   "lon": 109.632,
+   "readings": [
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.1852,
+     "km": 105.51
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.0176,
+     "km": 49.29
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.1372,
+     "km": 349.73
+    }
+   ]
+  },
+  "MBJN": {
+   "name": "Museum Gempabumi Boyolali",
+   "lat": -7.568,
+   "lon": 110.689,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 6.0054,
+     "km": 171.82
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 8.9739,
+     "km": 40.07
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.7203,
+     "km": 268.86
+    }
+   ]
+  },
+  "MBPI": {
+   "name": "Manimeri, Teluk Bintuni",
+   "lat": -2.035,
+   "lon": 133.732,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.1421,
+     "km": 148.94
+    }
+   ]
+  },
+  "MBRPI": {
+   "name": "Misool Barat, Raja Ampat",
+   "lat": -1.771,
+   "lon": 130.407,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.0274,
+     "km": 390.29
+    }
+   ]
+  },
+  "MBSM": {
+   "name": "Marga Sakti Seblat, Bengkulu Utara, Bengkulu",
+   "lat": -3.145,
+   "lon": 101.837,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 40.4172,
+     "km": 141.78
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 20.5094,
+     "km": 195.08
+    }
+   ]
+  },
+  "MBSN": {
+   "name": "BPBD Mamasa",
+   "lat": -2.96,
+   "lon": 119.36,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": null,
+     "km": 309.94
+    }
+   ]
+  },
+  "MBSR": {
+   "name": "REIS Manna",
+   "lat": -4.441,
+   "lon": 102.894,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 29.791,
+     "km": 124.43
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 42.5712,
+     "km": 39.66
+    }
+   ]
+  },
+  "MCJN": {
+   "name": "Kantor SEKDA Magelang",
+   "lat": -7.504,
+   "lon": 110.221,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 11.5611,
+     "km": 199.57
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 2.1844,
+     "km": 50.36
+    }
+   ]
+  },
+  "MGAI": {
+   "name": "MGAI",
+   "lat": 4.008,
+   "lon": 126.67,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.1352,
+     "km": 114.49
+    },
+    {
+     "quake": 17,
+     "mmi": 6,
+     "pga": 53.7324,
+     "km": 231.39
+    },
+    {
+     "quake": 41,
+     "mmi": 4,
+     "pga": 10.3547,
+     "km": 109.17
+    }
+   ]
+  },
+  "MGJR": {
+   "name": "REIS Pamulihan",
+   "lat": -7.41,
+   "lon": 107.692,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 29.3373,
+     "km": 125.95
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2597,
+     "km": 142.97
+    }
+   ]
+  },
+  "MIPI": {
+   "name": "Station Type A, Mimika Baru, Mimika, Papua",
+   "lat": -4.53,
+   "lon": 136.893,
+   "readings": [
+    {
+     "quake": 29,
+     "mmi": 3,
+     "pga": 10.2077,
+     "km": 190.48
+    }
+   ]
+  },
+  "MISSI": {
+   "name": "Miangas, Kepulauan Talaud",
+   "lat": 5.553,
+   "lon": 126.581,
+   "readings": [
+    {
+     "quake": 17,
+     "mmi": 6,
+     "pga": 49.6145,
+     "km": 136.12
+    },
+    {
+     "quake": 26,
+     "mmi": 4,
+     "pga": 10.5252,
+     "km": 175.08
+    }
+   ]
+  },
+  "MKBI": {
+   "name": "Station Muko-Muko, Bengkulu, Indonesia (BMKG)",
+   "lat": -2.447,
+   "lon": 101.24,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.1735,
+     "km": 283.17
+    }
+   ]
+  },
+  "MKJM": {
+   "name": "Manisrenggo, Klaten",
+   "lat": -7.663,
+   "lon": 110.483,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 8.7377,
+     "km": 171.16
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 11.4689,
+     "km": 23.04
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.4655,
+     "km": 291.97
+    }
+   ]
+  },
+  "MKS": {
+   "name": "Gowa, Sulawesi (BMKG)",
+   "lat": -5.218,
+   "lon": 119.47,
+   "readings": [
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0255,
+     "km": 343.73
+    }
+   ]
+  },
+  "MKSM": {
+   "name": "Type MR, Muara Sahung, Kaur, Bengkulu",
+   "lat": -4.529,
+   "lon": 103.36,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.393,
+     "km": 164.86
+    },
+    {
+     "quake": 30,
+     "mmi": 5,
+     "pga": 84.2212,
+     "km": 167.34
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 62.6073,
+     "km": 75.66
+    }
+   ]
+  },
+  "MKSR": {
+   "name": "REIS Muara Sahung",
+   "lat": -4.528,
+   "lon": 103.36,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.296,
+     "km": 164.91
+    },
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 23.8816,
+     "km": 167.32
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 30.8965,
+     "km": 75.67
+    }
+   ]
+  },
+  "MLJI": {
+   "name": "Malang Jawa Indonesia",
+   "lat": -8.157,
+   "lon": 112.447,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.341,
+     "km": 222.1
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 9.4041,
+     "km": 172.42
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.1411,
+     "km": 217.84
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.5811,
+     "km": 266.41
+    }
+   ]
+  },
+  "MLJM": {
+   "name": "Mantup, Lamongan",
+   "lat": -7.248,
+   "lon": 112.338,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2391,
+     "km": 136.46
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.4853,
+     "km": 234.12
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 13.1859,
+     "km": 165.02
+    }
+   ]
+  },
+  "MLJN": {
+   "name": "BPBD Majalengka",
+   "lat": -6.838,
+   "lon": 108.24,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.3665,
+     "km": 208.33
+    }
+   ]
+  },
+  "MLJR": {
+   "name": "REIS Malingping",
+   "lat": -6.779,
+   "lon": 106.02,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 4.8696,
+     "km": 175.2
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.2926,
+     "km": 61.92
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 14.2688,
+     "km": 92.0
+    }
+   ]
+  },
+  "MLMMI": {
+   "name": "Moa Lakor, Maluku Barat Daya",
+   "lat": -8.148,
+   "lon": 127.792,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 3,
+     "pga": 3.4104,
+     "km": 150.23
+    }
+   ]
+  },
+  "MLSN": {
+   "name": "BPBD Kota Metro",
+   "lat": -5.113,
+   "lon": 105.32,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.6037,
+     "km": 98.08
+    }
+   ]
+  },
+  "MMCI": {
+   "name": "Mamasa, Mamasa",
+   "lat": -2.956,
+   "lon": 119.363,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 2.353,
+     "km": 225.78
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.0196,
+     "km": 298.04
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0363,
+     "km": 309.4
+    }
+   ]
+  },
+  "MMRI": {
+   "name": "GEOFON Maumere, Flores",
+   "lat": -8.636,
+   "lon": 122.238,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 134.7363,
+     "km": 70.06
+    }
+   ]
+  },
+  "MNAI": {
+   "name": "GEOFON Manna, Sumatra",
+   "lat": -4.361,
+   "lon": 102.956,
+   "readings": [
+    {
+     "quake": 36,
+     "mmi": 5,
+     "pga": 166.4657,
+     "km": 48.66
+    }
+   ]
+  },
+  "MNI": {
+   "name": "Manado, Sulawesi",
+   "lat": 1.444,
+   "lon": 124.84,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.1431,
+     "km": 276.78
+    },
+    {
+     "quake": 17,
+     "mmi": 4,
+     "pga": 20.4154,
+     "km": 453.16
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 76.8036,
+     "km": 140.7
+    }
+   ]
+  },
+  "MPSM": {
+   "name": "Type MR, Mapat Tunggul, Pasaman, Sumatera Barat",
+   "lat": 0.589,
+   "lon": 100.138,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 14.6961,
+     "km": 84.51
+    }
+   ]
+  },
+  "MRSI": {
+   "name": "Marisa, Sulawesi",
+   "lat": 0.477,
+   "lon": 121.941,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.2534,
+     "km": 182.73
+    }
+   ]
+  },
+  "MSBA": {
+   "name": "Stasiun Meteorologi Klas III Andi Jemma Masamba",
+   "lat": -2.555,
+   "lon": 120.324,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 27.391,
+     "km": 160.7
+    }
+   ]
+  },
+  "MSCM": {
+   "name": "Masamba, Luwu Utara",
+   "lat": -2.536,
+   "lon": 120.281,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 17.3715,
+     "km": 158.38
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.1127,
+     "km": 239.86
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 2.1776,
+     "km": 204.87
+    }
+   ]
+  },
+  "MSHHI": {
+   "name": "Maba Selatan, Halmahera Timur",
+   "lat": 0.629,
+   "lon": 128.425,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.1793,
+     "km": 398.13
+    }
+   ]
+  },
+  "MTAI": {
+   "name": "Morotai, North Maluku",
+   "lat": 2.198,
+   "lon": 128.276,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.1568,
+     "km": 183.75
+    },
+    {
+     "quake": 19,
+     "mmi": 3,
+     "pga": 4.9304,
+     "km": 231.84
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 2.1746,
+     "km": 363.56
+    }
+   ]
+  },
+  "MTCM": {
+   "name": "Malili, Luwu Timur",
+   "lat": -2.574,
+   "lon": 121.054,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.1901,
+     "km": 353.25
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 18.9424,
+     "km": 185.54
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.3577,
+     "km": 185.34
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 4.3218,
+     "km": 168.77
+    }
+   ]
+  },
+  "MTJN": {
+   "name": "Kantor BPBD Kabupaten Mojokerto",
+   "lat": -7.49,
+   "lon": 112.46,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.2252,
+     "km": 221.08
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": null,
+     "km": 192.47
+    }
+   ]
+  },
+  "MTMTI": {
+   "name": "Malaka Tengah, Malaka",
+   "lat": -9.58,
+   "lon": 124.88,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 2.4422,
+     "km": 371.37
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0382,
+     "km": 231.76
+    }
+   ]
+  },
+  "MTSI": {
+   "name": "Manduamas, Tapanuli Tengah",
+   "lat": 2.152,
+   "lon": 98.252,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.4665,
+     "km": 260.52
+    }
+   ]
+  },
+  "MTSM": {
+   "name": "Type MR, Muara Dua, Oku Selatan, Sumatera Selatan",
+   "lat": -4.479,
+   "lon": 103.506,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 2,
+     "pga": 1.2544,
+     "km": 156.54
+    },
+    {
+     "quake": 30,
+     "mmi": 5,
+     "pga": 103.3567,
+     "km": 180.07
+    },
+    {
+     "quake": 36,
+     "mmi": 5,
+     "pga": 176.2207,
+     "km": 91.75
+    }
+   ]
+  },
+  "MTSN": {
+   "name": "Kantor BPBD Kabupaten Muna",
+   "lat": -4.83,
+   "lon": 122.72,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": null,
+     "km": 132.32
+    }
+   ]
+  },
+  "MUSN": {
+   "name": "BPBD Kab. Bolaang Mongondow",
+   "lat": 0.878,
+   "lon": 124.028,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 1.078,
+     "km": 153.38
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 14.4511,
+     "km": 231.06
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": null,
+     "km": 360.28
+    }
+   ]
+  },
+  "NANFI": {
+   "name": "Nangaroro, Nagekeo",
+   "lat": -8.761,
+   "lon": 121.302,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.8967,
+     "km": 97.01
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.5851,
+     "km": 226.4
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.1617,
+     "km": 103.62
+    },
+    {
+     "quake": 9,
+     "mmi": 3,
+     "pga": 24.7862,
+     "km": 44.6
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 12.8262,
+     "km": 101.17
+    },
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 183.7647,
+     "km": 26.58
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.1764,
+     "km": 203.24
+    }
+   ]
+  },
+  "NBJR": {
+   "name": "REIS Desa Ngembul",
+   "lat": -8.175,
+   "lon": 112.335,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.145,
+     "km": 409.72
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.3263,
+     "km": 228.04
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 30.0762,
+     "km": 161.79
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.7546,
+     "km": 205.96
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 2.0139,
+     "km": 268.01
+    }
+   ]
+  },
+  "NBMI": {
+   "name": "Namrole, Buru Selatan",
+   "lat": -3.851,
+   "lon": 126.7,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.0764,
+     "km": 485.0
+    }
+   ]
+  },
+  "NEKI": {
+   "name": "STA KLIM NEGARA BALI",
+   "lat": -8.341,
+   "lon": 114.617,
+   "readings": [
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.734,
+     "km": 381.78
+    }
+   ]
+  },
+  "NGJI": {
+   "name": "Ngawi, Java",
+   "lat": -7.368,
+   "lon": 111.461,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0549,
+     "km": 215.94
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.449,
+     "km": 186.94
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.246,
+     "km": 120.72
+    }
+   ]
+  },
+  "NJBM": {
+   "name": "Station Negara, Bali",
+   "lat": -8.31,
+   "lon": 114.617,
+   "readings": [
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 2.6225,
+     "km": 83.95
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.1235,
+     "km": 379.2
+    }
+   ]
+  },
+  "NJLSI": {
+   "name": "Suoh",
+   "lat": -5.195,
+   "lon": 104.28,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 4,
+     "pga": 21.5512,
+     "km": 39.8
+    }
+   ]
+  },
+  "NKBI": {
+   "name": "Nusa Penida, Klungkung",
+   "lat": -8.726,
+   "lon": 115.526,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0568,
+     "km": 59.8
+    },
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.1872,
+     "km": 135.73
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 1.4455,
+     "km": 137.43
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.4543,
+     "km": 385.29
+    },
+    {
+     "quake": 34,
+     "mmi": 4,
+     "pga": 26.6246,
+     "km": 29.99
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.0735,
+     "km": 482.31
+    }
+   ]
+  },
+  "NNKI": {
+   "name": "STA MET NUNUKAN",
+   "lat": 4.135,
+   "lon": 117.666,
+   "readings": [
+    {
+     "quake": 24,
+     "mmi": 3,
+     "pga": 5.2234,
+     "km": 91.14
+    }
+   ]
+  },
+  "OMBFM": {
+   "name": "Komodo, Manggarai Barat",
+   "lat": -8.691,
+   "lon": 119.825,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 10.5654,
+     "km": 94.31
+    },
+    {
+     "quake": 32,
+     "mmi": 3,
+     "pga": 4.2228,
+     "km": 81.17
+    },
+    {
+     "quake": 39,
+     "mmi": 4,
+     "pga": 11.4248,
+     "km": 157.37
+    }
+   ]
+  },
+  "OSSN": {
+   "name": "BPBD Palopo",
+   "lat": -3.019,
+   "lon": 120.18,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": null,
+     "km": 254.81
+    }
+   ]
+  },
+  "OTJN": {
+   "name": "Kantor BPBD Kab. Jombang",
+   "lat": -7.55,
+   "lon": 112.23,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.3193,
+     "km": 200.92
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": null,
+     "km": 198.77
+    }
+   ]
+  },
+  "OUSN": {
+   "name": "BPBD Kota Kotamobagu",
+   "lat": 0.735,
+   "lon": 124.302,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 19.502,
+     "km": 204.27
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": null,
+     "km": 376.03
+    }
+   ]
+  },
+  "PABI": {
+   "name": "Pasaman, Pasaman Barat",
+   "lat": 0.124,
+   "lon": 99.872,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.5233,
+     "km": 367.56
+    },
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 6.0505,
+     "km": 41.34
+    }
+   ]
+  },
+  "PABKI": {
+   "name": "Paramasan, Kalimantan Selatan",
+   "lat": -3.112,
+   "lon": 115.364,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0412,
+     "km": 430.83
+    }
+   ]
+  },
+  "PAFM": {
+   "name": "Pantar Tengah, Alor",
+   "lat": -8.383,
+   "lon": 124.128,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 1.2887,
+     "km": 278.81
+    },
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.2146,
+     "km": 494.37
+    },
+    {
+     "quake": 18,
+     "mmi": 2,
+     "pga": 0.7918,
+     "km": 111.0
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.2666,
+     "km": 321.01
+    }
+   ]
+  },
+  "PAPA": {
+   "name": "STA GEOF PADANG PANJANG",
+   "lat": -0.466,
+   "lon": 100.379,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 6.4827,
+     "km": 45.23
+    }
+   ]
+  },
+  "PASC": {
+   "name": "STA KLIM SICINCIN PADANG",
+   "lat": -0.546,
+   "lon": 100.29,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.4047,
+     "km": 427.74
+    },
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 7.7293,
+     "km": 46.8
+    }
+   ]
+  },
+  "PASI": {
+   "name": "Stasiun Meteorologi Klas II Mutiara Palu",
+   "lat": -0.916,
+   "lon": 119.905,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 6,
+     "pga": 105.643,
+     "km": 32.89
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.4661,
+     "km": 172.06
+    }
+   ]
+  },
+  "PASJI": {
+   "name": "Padarincang, Serang",
+   "lat": -6.212,
+   "lon": 105.984,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.5272,
+     "km": 230.19
+    }
+   ]
+  },
+  "PASSI": {
+   "name": "Solok",
+   "lat": -0.872,
+   "lon": 100.752,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.1078,
+     "km": 487.47
+    },
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.6007,
+     "km": 106.53
+    }
+   ]
+  },
+  "PATU": {
+   "name": "STA MAR TELUK BAYUR PDG",
+   "lat": -0.996,
+   "lon": 100.37,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.9188,
+     "km": 96.63
+    }
+   ]
+  },
+  "PBCI": {
+   "name": "Poigar, Bolaang Mongondow",
+   "lat": 0.383,
+   "lon": 124.04,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 2,
+     "pga": 2.2207,
+     "km": 118.79
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 26.361,
+     "km": 243.63
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.2372,
+     "km": 330.8
+    }
+   ]
+  },
+  "PBJI": {
+   "name": "Pasir Jambu",
+   "lat": -7.087,
+   "lon": 107.476,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.9523,
+     "km": 135.48
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.1049,
+     "km": 105.78
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.2066,
+     "km": 181.62
+    }
+   ]
+  },
+  "PBJR": {
+   "name": "REIS Pundong",
+   "lat": -7.956,
+   "lon": 110.343,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.3014,
+     "km": 354.83
+    },
+    {
+     "quake": 21,
+     "mmi": 5,
+     "pga": 58.8872,
+     "km": 153.46
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 11.9972,
+     "km": 18.79
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.8085,
+     "km": 326.38
+    }
+   ]
+  },
+  "PBKI": {
+   "name": "Pangkalan Bun, Kalimantan",
+   "lat": -2.705,
+   "lon": 111.67,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1186,
+     "km": 422.8
+    }
+   ]
+  },
+  "PBLI": {
+   "name": "Pujut, Lombok Tengah",
+   "lat": -8.822,
+   "lon": 116.278,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.6742,
+     "km": 39.97
+    },
+    {
+     "quake": 1,
+     "mmi": 2,
+     "pga": 1.6797,
+     "km": 71.87
+    },
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 9.4776,
+     "km": 76.82
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.125,
+     "km": 453.9
+    },
+    {
+     "quake": 34,
+     "mmi": 3,
+     "pga": 6.1083,
+     "km": 107.39
+    }
+   ]
+  },
+  "PBMSI": {
+   "name": "Poigar, Bolaang Mongondow",
+   "lat": 0.995,
+   "lon": 124.282,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 26.5325,
+     "km": 201.45
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 2.6499,
+     "km": 483.0
+    }
+   ]
+  },
+  "PBNI": {
+   "name": "Parado, Bima",
+   "lat": -8.79,
+   "lon": 118.57,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.1156,
+     "km": 471.84
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 1.3338,
+     "km": 225.11
+    },
+    {
+     "quake": 15,
+     "mmi": 7,
+     "pga": 142.4303,
+     "km": 279.55
+    }
+   ]
+  },
+  "PBSI": {
+   "name": "Pulau Batu, Sumatra",
+   "lat": -0.055,
+   "lon": 98.28,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.4273,
+     "km": 197.98
+    }
+   ]
+  },
+  "PBSN": {
+   "name": "BPBD Polewali",
+   "lat": -3.34,
+   "lon": 119.33,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 3.918,
+     "km": 266.59
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": null,
+     "km": 286.6
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": null,
+     "km": 341.76
+    }
+   ]
+  },
+  "PCI": {
+   "name": "Palu",
+   "lat": -0.905,
+   "lon": 119.837,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 36.9244,
+     "km": 39.78
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.3949,
+     "km": 179.69
+    }
+   ]
+  },
+  "PCJI": {
+   "name": "Pacitan, Java",
+   "lat": -8.195,
+   "lon": 111.177,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 5,
+     "pga": 70.3072,
+     "km": 299.74
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 38.5679,
+     "km": 100.75
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 1.9992,
+     "km": 83.82
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.3342,
+     "km": 297.92
+    }
+   ]
+  },
+  "PCJM": {
+   "name": "Type MR, Pabuaran, Cirebon, Jawa Barat",
+   "lat": -6.913,
+   "lon": 108.719,
+   "readings": [
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.9369,
+     "km": 134.34
+    }
+   ]
+  },
+  "PCJR": {
+   "name": "REIS Pangandaran",
+   "lat": -7.682,
+   "lon": 108.648,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 4.412,
+     "km": 206.76
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.5655,
+     "km": 87.24
+    }
+   ]
+  },
+  "PDLI": {
+   "name": "Type A, Tambora",
+   "lat": -8.104,
+   "lon": 117.873,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.0225,
+     "km": 132.4
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 0.736,
+     "km": 281.43
+    }
+   ]
+  },
+  "PDSI": {
+   "name": "Station Padang, Sumatra",
+   "lat": -0.912,
+   "lon": 100.462,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.6272,
+     "km": 91.78
+    }
+   ]
+  },
+  "PGASI": {
+   "name": "Pining",
+   "lat": 4.108,
+   "lon": 97.589,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.0617,
+     "km": 415.73
+    }
+   ]
+  },
+  "PGJM": {
+   "name": "Panggang, Gunung Kidul",
+   "lat": -8.01,
+   "lon": 110.414,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.8908,
+     "km": 351.53
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 73.6695,
+     "km": 144.57
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 23.9287,
+     "km": 17.69
+    },
+    {
+     "quake": 35,
+     "mmi": 1,
+     "pga": 0.047,
+     "km": 247.2
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.2871,
+     "km": 325.85
+    }
+   ]
+  },
+  "PGJR": {
+   "name": "REIS Pameungpeuk",
+   "lat": -7.646,
+   "lon": 107.728,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 5.8761,
+     "km": 116.76
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 1.5298,
+     "km": 199.84
+    }
+   ]
+  },
+  "PICM": {
+   "name": "Parigi Utara, Parigi Moutong",
+   "lat": -0.711,
+   "lon": 120.089,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 6,
+     "pga": 142.3626,
+     "km": 33.91
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.7346,
+     "km": 156.48
+    }
+   ]
+  },
+  "PJJR": {
+   "name": "REIS Puger",
+   "lat": -8.371,
+   "lon": 113.478,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 8.1801,
+     "km": 263.9
+    }
+   ]
+  },
+  "PKCI": {
+   "name": "Palangga, Palangga, Sulawesi Tenggara",
+   "lat": -4.351,
+   "lon": 122.344,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 3,
+     "pga": 11.0123,
+     "km": 67.47
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0951,
+     "km": 451.24
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0647,
+     "km": 373.79
+    }
+   ]
+  },
+  "PKJI": {
+   "name": "Paninggaran, Pekalongan",
+   "lat": -7.168,
+   "lon": 109.58,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.6019,
+     "km": 269.9
+    },
+    {
+     "quake": 25,
+     "mmi": 2,
+     "pga": 1.0368,
+     "km": 38.06
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 1.6493,
+     "km": 339.07
+    }
+   ]
+  },
+  "PKJM": {
+   "name": "Pasawahan, Kuningan",
+   "lat": -6.796,
+   "lon": 108.44,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.4557,
+     "km": 227.65
+    }
+   ]
+  },
+  "PKKI": {
+   "name": "Palangkaraya, Kalimantan",
+   "lat": -2.241,
+   "lon": 113.972,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3891,
+     "km": 455.99
+    }
+   ]
+  },
+  "PLJI": {
+   "name": "Plosoklaten, Kediri",
+   "lat": -7.862,
+   "lon": 112.155,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 6.5072,
+     "km": 170.13
+    }
+   ]
+  },
+  "PLSI": {
+   "name": "Station Type B Pangkalan Koto Baru, Lima Puluh Koto, Sumatera Barat",
+   "lat": 0.237,
+   "lon": 100.554,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 2.5705,
+     "km": 67.82
+    }
+   ]
+  },
+  "PLSM": {
+   "name": "Sosa, Padanglawas",
+   "lat": 1.54,
+   "lon": 99.646,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.2038,
+     "km": 359.11
+    },
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.2283,
+     "km": 196.72
+    }
+   ]
+  },
+  "PMCI": {
+   "name": "Pasangkayu, Mamuju Utara",
+   "lat": -1.173,
+   "lon": 119.348,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 20.4232,
+     "km": 91.34
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 0.6546,
+     "km": 232.83
+    }
+   ]
+  },
+  "PMMI": {
+   "name": "Pulau Makian, Halmahera Selatan",
+   "lat": 0.374,
+   "lon": 127.416,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 22.7546,
+     "km": 141.34
+    }
+   ]
+  },
+  "PMTSI": {
+   "name": "TOBA",
+   "lat": 2.523,
+   "lon": 99.262,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.2685,
+     "km": 372.58
+    }
+   ]
+  },
+  "POBSI": {
+   "name": "Poleang, Bombana",
+   "lat": -4.74,
+   "lon": 122.002,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 0.5596,
+     "km": 380.27
+    }
+   ]
+  },
+  "POCI": {
+   "name": "Poso Pesisir, Poso",
+   "lat": -1.42,
+   "lon": 120.657,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.2156,
+     "km": 307.62
+    },
+    {
+     "quake": 16,
+     "mmi": 6,
+     "pga": 74.2252,
+     "km": 56.35
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 15.0322,
+     "km": 94.41
+    }
+   ]
+  },
+  "POJN": {
+   "name": "BPBD Ponorogo",
+   "lat": -7.87,
+   "lon": 111.49,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.6938,
+     "km": 249.83
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 1.812,
+     "km": 110.15
+    }
+   ]
+  },
+  "POKJI": {
+   "name": "Poncokusumo, Malang",
+   "lat": -8.053,
+   "lon": 112.812,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.2642,
+     "km": 201.64
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 13.525,
+     "km": 210.94
+    }
+   ]
+  },
+  "PPCM": {
+   "name": "Patampanua, Pinrang, Sulawesi Selatan",
+   "lat": -3.727,
+   "lon": 119.727,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.343,
+     "km": 234.03
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.2862,
+     "km": 348.18
+    }
+   ]
+  },
+  "PPJI": {
+   "name": "Tretes, Jawa",
+   "lat": -7.704,
+   "lon": 112.635,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.0216,
+     "km": 449.87
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0941,
+     "km": 167.84
+    },
+    {
+     "quake": 21,
+     "mmi": 2,
+     "pga": 0.8359,
+     "km": 217.6
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.049,
+     "km": 237.03
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 2.9959,
+     "km": 218.44
+    }
+   ]
+  },
+  "PPJR": {
+   "name": "REIS Pacitan",
+   "lat": -8.205,
+   "lon": 111.088,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 3,
+     "pga": 2.206,
+     "km": 307.41
+    },
+    {
+     "quake": 21,
+     "mmi": 6,
+     "pga": 123.8152,
+     "km": 100.33
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 3.7436,
+     "km": 75.62
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 1.864,
+     "km": 303.15
+    }
+   ]
+  },
+  "PPSI": {
+   "name": "Station Pulau Pagai, Sumatra",
+   "lat": -2.766,
+   "lon": 100.01,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 1.0261,
+     "km": 286.98
+    }
+   ]
+  },
+  "PPSM": {
+   "name": "Type MR, Pesisir Selatan, Pesisir Barat, Lampung",
+   "lat": -5.318,
+   "lon": 104.016,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 2,
+     "pga": 1.9796,
+     "km": 57.23
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 9.6765,
+     "km": 260.82
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 11.0897,
+     "km": 161.74
+    }
+   ]
+  },
+  "PPSN": {
+   "name": "BPBD Painan",
+   "lat": -1.35,
+   "lon": 100.579,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.0339,
+     "km": 141.61
+    }
+   ]
+  },
+  "PRJI": {
+   "name": "Pracimantoro, Wonogiri",
+   "lat": -8.072,
+   "lon": 110.792,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.8747,
+     "km": 321.96
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 81.2391,
+     "km": 119.93
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 16.1347,
+     "km": 40.14
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.9388,
+     "km": 306.58
+    }
+   ]
+  },
+  "PRLJI": {
+   "name": "Pasiran, Lumajang",
+   "lat": -8.232,
+   "lon": 113.114,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.4132,
+     "km": 219.61
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 22.8869,
+     "km": 231.57
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 0.6301,
+     "km": 248.05
+    }
+   ]
+  },
+  "PSJCM": {
+   "name": "Pasimassungu, Kep. Selayar",
+   "lat": -7.06,
+   "lon": 120.62,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.1372,
+     "km": 452.27
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.1058,
+     "km": 424.83
+    },
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 1.8551,
+     "km": 126.25
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.5145,
+     "km": 196.18
+    },
+    {
+     "quake": 39,
+     "mmi": 2,
+     "pga": 2.1619,
+     "km": 146.71
+    }
+   ]
+  },
+  "PSJM": {
+   "name": "Pelabuhan Ratu, Sukabumi",
+   "lat": -6.969,
+   "lon": 106.549,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.5984,
+     "km": 133.79
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.834,
+     "km": 24.54
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.0439,
+     "km": 99.62
+    }
+   ]
+  },
+  "PSLI": {
+   "name": "Rajabasa P. Sibesi, Lampung Selatan, Lampung",
+   "lat": -5.937,
+   "lon": 105.51,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 0.9026,
+     "km": 189.26
+    }
+   ]
+  },
+  "PSSI": {
+   "name": "Siau, Sulawesi Utara",
+   "lat": 2.735,
+   "lon": 125.404,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.2372,
+     "km": 157.64
+    },
+    {
+     "quake": 17,
+     "mmi": 5,
+     "pga": 16.1269,
+     "km": 310.42
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 11.7551,
+     "km": 175.41
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 2.9331,
+     "km": 257.01
+    }
+   ]
+  },
+  "PSSM": {
+   "name": "Type MR, Pematang Sawah, Tanggamus, Lampung",
+   "lat": -5.864,
+   "lon": 104.695,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 3,
+     "pga": 2.3108,
+     "km": 48.4
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0265,
+     "km": 230.43
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 1.1515,
+     "km": 233.64
+    }
+   ]
+  },
+  "PSSN": {
+   "name": "Stasiun Meteorologi Pinang sori - Sibolga",
+   "lat": 1.553,
+   "lon": 98.897,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.6272,
+     "km": 282.1
+    }
+   ]
+  },
+  "PSSR": {
+   "name": "REIS Sungai Pagu Muaralabuh",
+   "lat": -1.462,
+   "lon": 101.03,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 0.4939,
+     "km": 177.05
+    }
+   ]
+  },
+  "PTJI": {
+   "name": "Pondok Aren, Tangerang Selatan",
+   "lat": -6.266,
+   "lon": 106.749,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.6164,
+     "km": 203.63
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.4145,
+     "km": 57.02
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.4475,
+     "km": 174.81
+    }
+   ]
+  },
+  "PTJN": {
+   "name": "BPBD Sampang",
+   "lat": -7.18,
+   "lon": 113.24,
+   "readings": [
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": null,
+     "km": 276.08
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": null,
+     "km": 186.93
+    }
+   ]
+  },
+  "PTSN": {
+   "name": "Stasiun Meteorologi Klas III Kasiguncu Poso",
+   "lat": -1.172,
+   "lon": 119.374,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.1823,
+     "km": 431.44
+    },
+    {
+     "quake": 16,
+     "mmi": 6,
+     "pga": 63.6,
+     "km": 88.49
+    }
+   ]
+  },
+  "PTSR": {
+   "name": "REIS Pinangsori",
+   "lat": 1.553,
+   "lon": 98.897,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.9673,
+     "km": 282.1
+    }
+   ]
+  },
+  "PUSI": {
+   "name": "Kantor Pusat BMKG 1",
+   "lat": -6.156,
+   "lon": 106.841,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.8673,
+     "km": 72.07
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.2099,
+     "km": 190.52
+    }
+   ]
+  },
+  "PWCM": {
+   "name": "Pitumpanua, Sulawesi Selatan",
+   "lat": -3.674,
+   "lon": 120.4,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 2.7871,
+     "km": 285.49
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.6889,
+     "km": 162.21
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.3401,
+     "km": 308.02
+    }
+   ]
+  },
+  "PWJI": {
+   "name": "Pagerwojo, Java",
+   "lat": -8.022,
+   "lon": 111.804,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3254,
+     "km": 240.65
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 19.6431,
+     "km": 135.31
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.3753,
+     "km": 145.69
+    }
+   ]
+  },
+  "PWTMI": {
+   "name": "Ilwaki, Maluku Barat Daya",
+   "lat": -7.927,
+   "lon": 126.418,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 1,
+     "pga": 0.1235,
+     "km": 254.4
+    }
+   ]
+  },
+  "RAPI": {
+   "name": "RAPI",
+   "lat": -0.41,
+   "lon": 130.821,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.1588,
+     "km": 235.19
+    }
+   ]
+  },
+  "RASM": {
+   "name": "Type MR, Ranah Ampek Hulu Tapan, Pesisir Selatan, Sumatera Barat",
+   "lat": -2.166,
+   "lon": 101.071,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.5733,
+     "km": 246.75
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 5.0137,
+     "km": 260.74
+    }
+   ]
+  },
+  "RDCM": {
+   "name": "Rio Pakava, Donggala, Sulawesi Tengah",
+   "lat": -1.295,
+   "lon": 119.552,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 2.0894,
+     "km": 211.14
+    }
+   ]
+  },
+  "RKCM": {
+   "name": "Rauta, Sulawesi Tenggara",
+   "lat": -2.94,
+   "lon": 121.581,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 8.7102,
+     "km": 251.18
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 3.8632,
+     "km": 204.17
+    }
+   ]
+  },
+  "RLSR": {
+   "name": "REIS Rajabasa",
+   "lat": -5.83,
+   "lon": 105.676,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.1725,
+     "km": 282.27
+    },
+    {
+     "quake": 27,
+     "mmi": 2,
+     "pga": 0.3851,
+     "km": 135.1
+    }
+   ]
+  },
+  "RMNN": {
+   "name": "STASIUN METEOROLOGI RUTENG",
+   "lat": -8.598,
+   "lon": 120.478,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.1499,
+     "km": 301.98
+    },
+    {
+     "quake": 8,
+     "mmi": 2,
+     "pga": 3.3251,
+     "km": 62.38
+    },
+    {
+     "quake": 14,
+     "mmi": 6,
+     "pga": 183.7549,
+     "km": 42.85
+    },
+    {
+     "quake": 15,
+     "mmi": 8,
+     "pga": 549.6595,
+     "km": 75.23
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.048,
+     "km": 291.14
+    },
+    {
+     "quake": 32,
+     "mmi": 2,
+     "pga": 1.2524,
+     "km": 139.7
+    },
+    {
+     "quake": 39,
+     "mmi": 4,
+     "pga": 21.7932,
+     "km": 86.9
+    }
+   ]
+  },
+  "RMSM": {
+   "name": "Rawas Hulu, Musi Rawas, Sumatera Selatan",
+   "lat": -2.623,
+   "lon": 102.762,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 2.2844,
+     "km": 204.19
+    }
+   ]
+  },
+  "RNFM": {
+   "name": "Riung, Ngada",
+   "lat": -8.429,
+   "lon": 121.026,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 2,
+     "pga": 3.6329,
+     "km": 51.35
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.0892,
+     "km": 273.84
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.3822,
+     "km": 55.96
+    },
+    {
+     "quake": 9,
+     "mmi": 4,
+     "pga": 51.3853,
+     "km": 41.57
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 7.2589,
+     "km": 56.44
+    },
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 340.8822,
+     "km": 26.51
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0255,
+     "km": 230.33
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.2852,
+     "km": 194.74
+    },
+    {
+     "quake": 39,
+     "mmi": 4,
+     "pga": 54.6428,
+     "km": 27.67
+    }
+   ]
+  },
+  "ROTTI": {
+   "name": "Rote Barat Daya, Rote Ndao",
+   "lat": -10.806,
+   "lon": 123.013,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 3,
+     "pga": 3.4565,
+     "km": 73.76
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 6.4719,
+     "km": 287.0
+    }
+   ]
+  },
+  "RRSI": {
+   "name": "Station Type A, Rambah, Rokan Hulu, Riau",
+   "lat": 0.841,
+   "lon": 100.346,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 2.0962,
+     "km": 115.69
+    }
+   ]
+  },
+  "RSJR": {
+   "name": "REIS Ciracap",
+   "lat": -7.331,
+   "lon": 106.52,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 13.2143,
+     "km": 101.12
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 1.4876,
+     "km": 64.91
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 23.7199,
+     "km": 73.84
+    }
+   ]
+  },
+  "RSNI": {
+   "name": "Ropang, Sumbawa",
+   "lat": -8.91,
+   "lon": 117.56,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.1421,
+     "km": 115.99
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 2.4471,
+     "km": 119.28
+    },
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.1891,
+     "km": 335.83
+    },
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.6366,
+     "km": 391.3
+    }
+   ]
+  },
+  "RSSM": {
+   "name": "Ronggurnihuta, Samosir",
+   "lat": 2.598,
+   "lon": 98.783,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.0911,
+     "km": 337.33
+    }
+   ]
+  },
+  "RTBI": {
+   "name": "Rangdo, Negare",
+   "lat": -8.46,
+   "lon": 114.942,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.0157,
+     "km": 192.92
+    },
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.1245,
+     "km": 192.8
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.8761,
+     "km": 320.05
+    },
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 1.3661,
+     "km": 45.37
+    }
+   ]
+  },
+  "RTJN": {
+   "name": "Kantor BPBD Kota Probolinggo",
+   "lat": -7.55,
+   "lon": 112.23,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.0443,
+     "km": 200.92
+    }
+   ]
+  },
+  "SADLY": {
+   "name": "Gunung Kencana",
+   "lat": -6.574,
+   "lon": 106.074,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 3.968,
+     "km": 191.06
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.1705,
+     "km": 212.07
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.7791,
+     "km": 59.22
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.1833,
+     "km": 126.34
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.6652,
+     "km": 115.31
+    }
+   ]
+  },
+  "SAKJI": {
+   "name": "Samigaluh, Kulonprogo",
+   "lat": -7.686,
+   "lon": 110.155,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 2.2187,
+     "km": 358.31
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 48.118,
+     "km": 187.77
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 18.8366,
+     "km": 42.2
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.1333,
+     "km": 69.09
+    }
+   ]
+  },
+  "SAMI": {
+   "name": "Stasiun Meteorologi Klas II Sam Ratulangi Manado",
+   "lat": 1.537,
+   "lon": 124.922,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.1823,
+     "km": 263.24
+    },
+    {
+     "quake": 17,
+     "mmi": 4,
+     "pga": 16.7364,
+     "km": 442.32
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 68.6167,
+     "km": 133.95
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 3.1654,
+     "km": 398.79
+    }
+   ]
+  },
+  "SAPSI": {
+   "name": "Sausu, Parigi Moutong",
+   "lat": -1.0,
+   "lon": 120.464,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 52.2957,
+     "km": 22.33
+    }
+   ]
+  },
+  "SASI": {
+   "name": "Simpang Empat, Sumatra, Indonesia",
+   "lat": 0.124,
+   "lon": 99.875,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 17.7968,
+     "km": 41.15
+    }
+   ]
+  },
+  "SASR": {
+   "name": "REIS Setda",
+   "lat": -0.316,
+   "lon": 100.03,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.7272,
+     "km": 393.35
+    },
+    {
+     "quake": 23,
+     "mmi": 4,
+     "pga": 26.9598,
+     "km": 18.04
+    }
+   ]
+  },
+  "SAUI": {
+   "name": "GEOFON Saumlaki",
+   "lat": -7.983,
+   "lon": 131.299,
+   "readings": [
+    {
+     "quake": 12,
+     "mmi": 2,
+     "pga": 1.0065,
+     "km": 340.0
+    }
+   ]
+  },
+  "SBBM": {
+   "name": "Seririt, Bali",
+   "lat": -8.203,
+   "lon": 114.918,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2666,
+     "km": 296.99
+    },
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 2.3295,
+     "km": 59.16
+    }
+   ]
+  },
+  "SBJI": {
+   "name": "Serang",
+   "lat": -6.112,
+   "lon": 106.132,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.244,
+     "km": 233.99
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2195,
+     "km": 86.53
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 4.3649,
+     "km": 166.94
+    }
+   ]
+  },
+  "SBNI": {
+   "name": "Sabu, Nusa Tenggara Timur",
+   "lat": -10.492,
+   "lon": 121.846,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 0.4557,
+     "km": 84.25
+    },
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 0.2381,
+     "km": 288.88
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 5.5125,
+     "km": 203.96
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0372,
+     "km": 268.53
+    },
+    {
+     "quake": 39,
+     "mmi": 2,
+     "pga": 0.1147,
+     "km": 256.74
+    }
+   ]
+  },
+  "SBSI": {
+   "name": "Sibolga, Sumatra",
+   "lat": 1.399,
+   "lon": 99.431,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 3,
+     "pga": 2.9753,
+     "km": 331.49
+    }
+   ]
+  },
+  "SBSM": {
+   "name": "Sungai Beremas, Pasaman Barat",
+   "lat": 0.198,
+   "lon": 99.377,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 2,
+     "pga": 1.4475,
+     "km": 312.0
+    },
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.9081,
+     "km": 90.17
+    }
+   ]
+  },
+  "SBSSI": {
+   "name": "Sigi Biromaru, Sigi",
+   "lat": -1.206,
+   "lon": 119.889,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.295,
+     "km": 377.6
+    },
+    {
+     "quake": 16,
+     "mmi": 8,
+     "pga": 419.7595,
+     "km": 36.06
+    }
+   ]
+  },
+  "SCJI": {
+   "name": "Gunung Srandil, Java",
+   "lat": -7.681,
+   "lon": 109.169,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0764,
+     "km": 458.16
+    },
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.2558,
+     "km": 261.81
+    },
+    {
+     "quake": 21,
+     "mmi": 1,
+     "pga": 0.5027,
+     "km": 266.56
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.0666,
+     "km": 406.69
+    }
+   ]
+  },
+  "SCJM": {
+   "name": "Sukaluyu, Cianjur",
+   "lat": -6.844,
+   "lon": 107.222,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.4004,
+     "km": 147.61
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.0715,
+     "km": 71.65
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.243,
+     "km": 15.18
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.9228,
+     "km": 167.28
+    }
+   ]
+  },
+  "SCJN": {
+   "name": "Sekretariat Daerah Kota Magelang",
+   "lat": -7.504,
+   "lon": 110.22,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.7279,
+     "km": 199.61
+    }
+   ]
+  },
+  "SCJR": {
+   "name": "REIS Sukanagara",
+   "lat": -7.098,
+   "lon": 107.132,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 10.928,
+     "km": 120.15
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.2715,
+     "km": 72.17
+    },
+    {
+     "quake": 33,
+     "mmi": 2,
+     "pga": 1.7709,
+     "km": 15.45
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 5.2381,
+     "km": 145.74
+    }
+   ]
+  },
+  "SDCI": {
+   "name": "Sindue, Donggala",
+   "lat": -0.494,
+   "lon": 119.769,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 31.1238,
+     "km": 71.86
+    }
+   ]
+  },
+  "SDSM": {
+   "name": "Sidikalang, Dairi",
+   "lat": 2.754,
+   "lon": 98.287,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 2,
+     "pga": 1.6836,
+     "km": 313.45
+    }
+   ]
+  },
+  "SEMA": {
+   "name": "Stasiun Meteorologi Maritim Klas II Semarang",
+   "lat": -6.951,
+   "lon": 110.418,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1666,
+     "km": 302.26
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.4194,
+     "km": 102.53
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 3.2271,
+     "km": 246.85
+    }
+   ]
+  },
+  "SEME": {
+   "name": "STASIUN METEOROLOGI SEMARANG",
+   "lat": -6.993,
+   "lon": 110.376,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1343,
+     "km": 307.96
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 4.4619,
+     "km": 253.3
+    }
+   ]
+  },
+  "SGRJI": {
+   "name": "Selawi, Garut",
+   "lat": -7.01,
+   "lon": 108.019,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 2.4177,
+     "km": 178.53
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.589,
+     "km": 161.47
+    }
+   ]
+  },
+  "SICJI": {
+   "name": "Sidareja, Cilacap",
+   "lat": -7.472,
+   "lon": 108.808,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1431,
+     "km": 488.87
+    },
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.6292,
+     "km": 228.88
+    }
+   ]
+  },
+  "SIJM": {
+   "name": "Sidoarjo, Sidoarjo",
+   "lat": -7.41,
+   "lon": 112.761,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.2528,
+     "km": 132.58
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.8655,
+     "km": 249.23
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.2401,
+     "km": 255.45
+    }
+   ]
+  },
+  "SISI": {
+   "name": "Saibi, Sumatra",
+   "lat": -1.327,
+   "lon": 99.09,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.0774,
+     "km": 344.25
+    }
+   ]
+  },
+  "SISM": {
+   "name": "Silih Nara, Aceh Tengah",
+   "lat": 4.608,
+   "lon": 96.729,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.147,
+     "km": 456.25
+    }
+   ]
+  },
+  "SISMI": {
+   "name": "Siberut Selatan, Kepulauan Mentawai, Sumatera Barat",
+   "lat": -1.781,
+   "lon": 99.14,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 0.7526,
+     "km": 208.47
+    }
+   ]
+  },
+  "SIUMI": {
+   "name": "Siberut Utara, Kepulauan Mentawai",
+   "lat": -1.126,
+   "lon": 98.98,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 2,
+     "pga": 0.8114,
+     "km": 321.48
+    },
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.91,
+     "km": 163.73
+    }
+   ]
+  },
+  "SKJI": {
+   "name": "Sukabumi, Java",
+   "lat": -7.005,
+   "lon": 106.556,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.2059,
+     "km": 130.0
+    }
+   ]
+  },
+  "SKJR": {
+   "name": "REIS Sukoharjo",
+   "lat": -7.687,
+   "lon": 110.845,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 15.6604,
+     "km": 155.27
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 9.6167,
+     "km": 44.07
+    }
+   ]
+  },
+  "SKSM": {
+   "name": "Siulak Mukai, Kerinci, Jambi",
+   "lat": -1.946,
+   "lon": 101.35,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 4.6325,
+     "km": 271.19
+    }
+   ]
+  },
+  "SLBFM": {
+   "name": "Sekotong Tengah, Nusa Tenggara Barat",
+   "lat": -8.796,
+   "lon": 115.934,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.6929,
+     "km": 29.75
+    },
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.9281,
+     "km": 98.56
+    },
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 4.9333,
+     "km": 101.77
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 2.6725,
+     "km": 423.19
+    },
+    {
+     "quake": 34,
+     "mmi": 4,
+     "pga": 14.5726,
+     "km": 71.17
+    }
+   ]
+  },
+  "SLMI": {
+   "name": "STASIUN GEOFISIKA MANADO",
+   "lat": 1.443,
+   "lon": 124.839,
+   "readings": [
+    {
+     "quake": 17,
+     "mmi": 4,
+     "pga": 19.3844,
+     "km": 453.25
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 66.3803,
+     "km": 140.8
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 1.9316,
+     "km": 411.88
+    }
+   ]
+  },
+  "SLPI": {
+   "name": "Stasiun Geofisika Klas I Palu",
+   "lat": -0.905,
+   "lon": 119.837,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 0.4243,
+     "km": 179.69
+    }
+   ]
+  },
+  "SLSM": {
+   "name": "Type MR, Sungai Lasi, Solok, Sumatera Barat",
+   "lat": -0.831,
+   "lon": 100.653,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.5361,
+     "km": 95.86
+    }
+   ]
+  },
+  "SLSN": {
+   "name": "BPBD Lampung Selatan",
+   "lat": -5.72,
+   "lon": 105.58,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.342,
+     "km": 121.63
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": null,
+     "km": 211.44
+    }
+   ]
+  },
+  "SMSI": {
+   "name": "Sumalata, BMG",
+   "lat": 0.989,
+   "lon": 122.365,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.3744,
+     "km": 152.83
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.2323,
+     "km": 252.53
+    }
+   ]
+  },
+  "SMSM": {
+   "name": "Type MR, Simpati, Pasaman, Sumatera Barat",
+   "lat": -0.006,
+   "lon": 100.171,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 3,
+     "pga": 10.8996,
+     "km": 19.88
+    }
+   ]
+  },
+  "SMSR": {
+   "name": "REIS Siberut Selatan",
+   "lat": -1.596,
+   "lon": 99.213,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 1.0555,
+     "km": 186.7
+    }
+   ]
+  },
+  "SNBI": {
+   "name": "Sirombu, Nias Barat",
+   "lat": 0.963,
+   "lon": 97.43,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 3,
+     "pga": 10.6604,
+     "km": 106.73
+    }
+   ]
+  },
+  "SNFN": {
+   "name": "BPBD Sikka",
+   "lat": -8.624,
+   "lon": 122.211,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 1.2407,
+     "km": 197.92
+    },
+    {
+     "quake": 9,
+     "mmi": 4,
+     "pga": 18.0291,
+     "km": 92.69
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": null,
+     "km": 117.21
+    }
+   ]
+  },
+  "SNJI": {
+   "name": "Sawahan (JISNET)",
+   "lat": -7.781,
+   "lon": 111.759,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.4518,
+     "km": 222.54
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 41.8195,
+     "km": 154.71
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.8448,
+     "km": 140.14
+    }
+   ]
+  },
+  "SNSI": {
+   "name": "Sinabang, Aceh (BMKG)",
+   "lat": 2.409,
+   "lon": 96.327,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 2,
+     "pga": 1.3112,
+     "km": 213.26
+    }
+   ]
+  },
+  "SOEI": {
+   "name": "GEOFON Soe",
+   "lat": -9.755,
+   "lon": 124.267,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 0.5968,
+     "km": 198.52
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.0323,
+     "km": 193.85
+    }
+   ]
+  },
+  "SPJN": {
+   "name": "Univ.Jend Sudirman Purwokerto",
+   "lat": -7.407,
+   "lon": 109.254,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 1,
+     "pga": 0.2499,
+     "km": 277.06
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.2311,
+     "km": 276.89
+    }
+   ]
+  },
+  "SPJR": {
+   "name": "REIS Sumur",
+   "lat": -6.659,
+   "lon": 105.583,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.5165,
+     "km": 110.57
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 15.3439,
+     "km": 109.89
+    }
+   ]
+  },
+  "SPSI": {
+   "name": "Sidrap, Sulawesi",
+   "lat": -3.965,
+   "lon": 119.769,
+   "readings": [
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0676,
+     "km": 467.24
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0696,
+     "km": 368.16
+    }
+   ]
+  },
+  "SPSJM": {
+   "name": "Serang Panjang, Jawa Barat",
+   "lat": -6.667,
+   "lon": 107.614,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.3828,
+     "km": 180.71
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.4322,
+     "km": 60.72
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 1.4347,
+     "km": 214.56
+    }
+   ]
+  },
+  "SPSM": {
+   "name": "Sitellu Tali Urang Julu, Pakpak Bharat",
+   "lat": 2.516,
+   "lon": 98.374,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 1.0604,
+     "km": 299.14
+    }
+   ]
+  },
+  "SRPI": {
+   "name": "Serui, Papua (BMKG)",
+   "lat": -1.877,
+   "lon": 136.24,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.2675,
+     "km": 200.22
+    },
+    {
+     "quake": 29,
+     "mmi": 3,
+     "pga": 8.4192,
+     "km": 191.0
+    }
+   ]
+  },
+  "SRSI": {
+   "name": "Sorowako, Sulawesi Selatan",
+   "lat": -2.532,
+   "lon": 120.878,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.0284,
+     "km": 362.83
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 3.3781,
+     "km": 172.77
+    }
+   ]
+  },
+  "SSJM": {
+   "name": "Sukaraja, Sukabumi",
+   "lat": -6.887,
+   "lon": 106.963,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 5.2871,
+     "km": 138.14
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.1005,
+     "km": 44.95
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.4234,
+     "km": 22.17
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 5.048,
+     "km": 140.58
+    }
+   ]
+  },
+  "SSJR": {
+   "name": "REIS Sagaranten",
+   "lat": -7.211,
+   "lon": 106.884,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 50.028,
+     "km": 105.29
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 1.3416,
+     "km": 61.31
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 14.013,
+     "km": 115.7
+    }
+   ]
+  },
+  "SSSM": {
+   "name": "Type MR, Sangir, Solok Selatan, Sumatera Barat",
+   "lat": -1.564,
+   "lon": 101.237,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.7869,
+     "km": 200.02
+    }
+   ]
+  },
+  "SSSN": {
+   "name": "Kantor Bupati Sijunjung",
+   "lat": -0.665,
+   "lon": 100.94,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 2,
+     "pga": 0.8987,
+     "km": 108.41
+    }
+   ]
+  },
+  "SSSR": {
+   "name": "REIS Seluma",
+   "lat": -4.061,
+   "lon": 102.582,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.247,
+     "km": 264.9
+    },
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 52.5211,
+     "km": 99.21
+    },
+    {
+     "quake": 36,
+     "mmi": 5,
+     "pga": 87.659,
+     "km": 71.82
+    }
+   ]
+  },
+  "STSI": {
+   "name": "Station Type B Silaut, Pesisir Selatan, Sumatera Barat",
+   "lat": -2.389,
+   "lon": 101.048,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.3753,
+     "km": 268.28
+    },
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 9.3365,
+     "km": 241.17
+    }
+   ]
+  },
+  "SUBA": {
+   "name": "BALAI BESAR WILAYAH IV MAKASAR",
+   "lat": -5.143,
+   "lon": 119.452,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.5768,
+     "km": 388.26
+    }
+   ]
+  },
+  "SUBE": {
+   "name": "STA MET SUMBAWA BESAR",
+   "lat": -8.488,
+   "lon": 117.413,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 4,
+     "pga": 8.6387,
+     "km": 83.07
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 28.0907,
+     "km": 404.15
+    },
+    {
+     "quake": 32,
+     "mmi": 3,
+     "pga": 3.1713,
+     "km": 206.63
+    }
+   ]
+  },
+  "SUGO": {
+   "name": "STA GEOF GOA",
+   "lat": -5.218,
+   "lon": 119.47,
+   "readings": [
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0451,
+     "km": 343.71
+    },
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.4739,
+     "km": 380.03
+    }
+   ]
+  },
+  "SUHA": {
+   "name": "Stasiun Meteorologi Klas I Hasanuddin Makassar",
+   "lat": -5.07,
+   "lon": 119.55,
+   "readings": [
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.1009,
+     "km": 397.28
+    }
+   ]
+  },
+  "SUJU": {
+   "name": "STA MET SURABAYA",
+   "lat": -7.373,
+   "lon": 112.782,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.2803,
+     "km": 127.97
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.9184,
+     "km": 253.7
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 7.0736,
+     "km": 185.86
+    }
+   ]
+  },
+  "SUSM": {
+   "name": "Sekincau, Lampung Barat, Lampung",
+   "lat": -5.021,
+   "lon": 104.294,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 9.6657,
+     "km": 273.76
+    },
+    {
+     "quake": 36,
+     "mmi": 3,
+     "pga": 10.5193,
+     "km": 179.34
+    }
+   ]
+  },
+  "SYJI": {
+   "name": "Sleman, Yogyakarta",
+   "lat": -7.748,
+   "lon": 110.491,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0804,
+     "km": 328.94
+    }
+   ]
+  },
+  "TAGJI": {
+   "name": "Tanjungsari, Gunung Kidul",
+   "lat": -8.08,
+   "lon": 110.59,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.8702,
+     "km": 340.11
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 29.3167,
+     "km": 128.56
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 8.3241,
+     "km": 25.82
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.0088,
+     "km": 130.72
+    }
+   ]
+  },
+  "TAJN": {
+   "name": "BPBD TULUNG AGUNG",
+   "lat": -8.078,
+   "lon": 111.907,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.687,
+     "km": 457.76
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 25.6691,
+     "km": 136.71
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 2.7391,
+     "km": 261.17
+    }
+   ]
+  },
+  "TAPSI": {
+   "name": "Tapango, Polewali Mandar",
+   "lat": -3.332,
+   "lon": 119.249,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 1.9825,
+     "km": 269.18
+    }
+   ]
+  },
+  "TARAI": {
+   "name": "Station Tarakan, Kalimantan, Indonesia (JISNET)",
+   "lat": 3.327,
+   "lon": 117.57,
+   "readings": [
+    {
+     "quake": 24,
+     "mmi": 6,
+     "pga": 138.2349,
+     "km": 27.75
+    }
+   ]
+  },
+  "TASE": {
+   "name": "ORTN BRIN Serpong",
+   "lat": -6.352,
+   "lon": 106.663,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 2.6274,
+     "km": 161.67
+    }
+   ]
+  },
+  "TASSI": {
+   "name": "Tagulandang, Siau Tagulandang Biaro",
+   "lat": 2.347,
+   "lon": 125.386,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.2509,
+     "km": 172.27
+    },
+    {
+     "quake": 17,
+     "mmi": 5,
+     "pga": 27.147,
+     "km": 352.98
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 102.3483,
+     "km": 140.57
+    }
+   ]
+  },
+  "TBCM": {
+   "name": "Tonra, Bone, Sulawesi Selatan",
+   "lat": -4.912,
+   "lon": 120.283,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.0676,
+     "km": 442.14
+    }
+   ]
+  },
+  "TBJI": {
+   "name": "Tambak Boyo, Java",
+   "lat": -6.818,
+   "lon": 111.848,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3195,
+     "km": 148.18
+    },
+    {
+     "quake": 21,
+     "mmi": 2,
+     "pga": 1.079,
+     "km": 254.06
+    },
+    {
+     "quake": 22,
+     "mmi": 1,
+     "pga": 0.1313,
+     "km": 190.04
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 4.7628,
+     "km": 128.08
+    }
+   ]
+  },
+  "TBKI": {
+   "name": "Station Type A, Teluk Bayur, Berau, Kalimantan Timur",
+   "lat": 2.136,
+   "lon": 117.424,
+   "readings": [
+    {
+     "quake": 24,
+     "mmi": 3,
+     "pga": 2.2138,
+     "km": 139.86
+    }
+   ]
+  },
+  "TBMCM": {
+   "name": "Tutuyan, Bolaang Timur",
+   "lat": 0.714,
+   "lon": 124.59,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 2,
+     "pga": 0.8604,
+     "km": 190.16
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 43.6178,
+     "km": 174.12
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.4743,
+     "km": 402.14
+    }
+   ]
+  },
+  "TBMUI": {
+   "name": "Taliabu Barat, Pulau Taliabu",
+   "lat": -1.9,
+   "lon": 124.344,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 1.4925,
+     "km": 236.54
+    }
+   ]
+  },
+  "TCSN": {
+   "name": "BPBD Toli toli",
+   "lat": 1.05,
+   "lon": 120.817,
+   "readings": [
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": null,
+     "km": 248.25
+    }
+   ]
+  },
+  "TDNI": {
+   "name": "Teluk Dalam, Pulau Nias",
+   "lat": 0.574,
+   "lon": 97.82,
+   "readings": [
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.194,
+     "km": 266.73
+    }
+   ]
+  },
+  "TDSR": {
+   "name": "REIS Watulimo",
+   "lat": -8.272,
+   "lon": 111.716,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 35.8033,
+     "km": 110.09
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 2.7087,
+     "km": 142.18
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 2.842,
+     "km": 286.56
+    }
+   ]
+  },
+  "TEBBI": {
+   "name": "Tejakula, Buleleng",
+   "lat": -8.151,
+   "lon": 115.373,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.0431,
+     "km": 85.74
+    },
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.1372,
+     "km": 146.14
+    },
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.6017,
+     "km": 144.76
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.0588,
+     "km": 329.64
+    },
+    {
+     "quake": 34,
+     "mmi": 4,
+     "pga": 47.6554,
+     "km": 41.09
+    }
+   ]
+  },
+  "TGCM": {
+   "name": "Telaga, Gorontalo",
+   "lat": 0.52,
+   "lon": 123.078,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 3,
+     "pga": 3.8671,
+     "km": 75.77
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 2.1452,
+     "km": 254.37
+    }
+   ]
+  },
+  "TIKSI": {
+   "name": "Tinondo, Kolaka Timur",
+   "lat": -3.977,
+   "lon": 121.866,
+   "readings": [
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 0.5439,
+     "km": 462.46
+    }
+   ]
+  },
+  "TIPSI": {
+   "name": "Tinombo / Palasa, Parigi Moutong",
+   "lat": 0.489,
+   "lon": 120.419,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.1107,
+     "km": 308.88
+    },
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 3.9984,
+     "km": 163.27
+    }
+   ]
+  },
+  "TKJN": {
+   "name": "Stasiun Meteorologi Kulon Progo",
+   "lat": -7.903,
+   "lon": 110.066,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.8252,
+     "km": 378.15
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 37.4928,
+     "km": 176.87
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 7.4774,
+     "km": 46.84
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.3704,
+     "km": 343.29
+    }
+   ]
+  },
+  "TKSM": {
+   "name": "Tiganderket, Karo",
+   "lat": 3.137,
+   "lon": 98.324,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.7193,
+     "km": 350.68
+    }
+   ]
+  },
+  "TKUN": {
+   "name": "STASIUN METEOROLOGI TARAKAN",
+   "lat": 3.313,
+   "lon": 117.581,
+   "readings": [
+    {
+     "quake": 24,
+     "mmi": 6,
+     "pga": 125.3665,
+     "km": 26.6
+    }
+   ]
+  },
+  "TLCM": {
+   "name": "Tomoni, Luwu Timur",
+   "lat": -2.509,
+   "lon": 120.794,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.049,
+     "km": 367.54
+    },
+    {
+     "quake": 16,
+     "mmi": 5,
+     "pga": 18.0349,
+     "km": 166.94
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.097,
+     "km": 206.05
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 1.3328,
+     "km": 171.91
+    }
+   ]
+  },
+  "TMPI": {
+   "name": "Stasiun Meteorologi Klas III Timika",
+   "lat": -4.53,
+   "lon": 136.893,
+   "readings": [
+    {
+     "quake": 29,
+     "mmi": 3,
+     "pga": 11.7345,
+     "km": 190.47
+    }
+   ]
+  },
+  "TMSI": {
+   "name": "TMSI",
+   "lat": 1.295,
+   "lon": 124.926,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.1401,
+     "km": 280.09
+    },
+    {
+     "quake": 19,
+     "mmi": 6,
+     "pga": 133.0654,
+     "km": 129.47
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 1.568,
+     "km": 423.45
+    }
+   ]
+  },
+  "TMSM": {
+   "name": "Teramang Jaya, Mukomuko, Bengkulu",
+   "lat": -2.7,
+   "lon": 101.446,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 3,
+     "pga": 18.8709,
+     "km": 194.37
+    }
+   ]
+  },
+  "TMTN": {
+   "name": "BPBD Kota Ternate",
+   "lat": 0.77,
+   "lon": 127.372,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 48.3552,
+     "km": 116.24
+    },
+    {
+     "quake": 41,
+     "mmi": 2,
+     "pga": null,
+     "km": 466.75
+    }
+   ]
+  },
+  "TMUN": {
+   "name": "KANTOR BPBD TIDORE",
+   "lat": 0.665,
+   "lon": 127.446,
+   "readings": [
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 35.4476,
+     "km": 128.15
+    },
+    {
+     "quake": 41,
+     "mmi": 3,
+     "pga": 0.5949,
+     "km": 480.07
+    }
+   ]
+  },
+  "TNSJI": {
+   "name": "Tuntang, Semarang",
+   "lat": -7.298,
+   "lon": 110.467,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 2.3402,
+     "km": 206.93
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 0.9045,
+     "km": 63.63
+    }
+   ]
+  },
+  "TNSR": {
+   "name": "REIS Tuhemberua",
+   "lat": 1.469,
+   "lon": 97.442,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 2,
+     "pga": 1.4171,
+     "km": 143.33
+    }
+   ]
+  },
+  "TNTI": {
+   "name": "GEOFON Ternate",
+   "lat": 0.772,
+   "lon": 127.367,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.0294,
+     "km": 252.36
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 30.0419,
+     "km": 115.66
+    }
+   ]
+  },
+  "TNTN": {
+   "name": "Kantor BPBD Kab. TTU",
+   "lat": -9.46,
+   "lon": 124.47,
+   "readings": [
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.3126,
+     "km": 231.58
+    }
+   ]
+  },
+  "TOBSI": {
+   "name": "Toili, Banggai",
+   "lat": -1.446,
+   "lon": 122.25,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 2,
+     "pga": 1.2632,
+     "km": 172.64
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 11.7933,
+     "km": 221.02
+    }
+   ]
+  },
+  "TOCM": {
+   "name": "Towuti, Luwu Timur",
+   "lat": -2.647,
+   "lon": 121.408,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.1705,
+     "km": 335.73
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 9.947,
+     "km": 213.51
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 2.6088,
+     "km": 171.2
+    }
+   ]
+  },
+  "TOJI": {
+   "name": "Tomo, Sumedang, Jawa Barat",
+   "lat": -6.762,
+   "lon": 108.134,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 0.6664,
+     "km": 262.17
+    }
+   ]
+  },
+  "TOLI2": {
+   "name": "GEOFON Tolitoli, Sulawesi",
+   "lat": 1.111,
+   "lon": 120.782,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.0441,
+     "km": 295.9
+    },
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 0.9369,
+     "km": 238.92
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.4243,
+     "km": 255.83
+    }
+   ]
+  },
+  "TPCI": {
+   "name": "Taopa, Parigi Moutong",
+   "lat": 0.467,
+   "lon": 121.099,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.5272,
+     "km": 235.31
+    },
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 8.8347,
+     "km": 185.43
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 3.775,
+     "km": 177.68
+    }
+   ]
+  },
+  "TPJR": {
+   "name": "REIS Panimbang",
+   "lat": -6.499,
+   "lon": 105.792,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 2.0325,
+     "km": 213.52
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 0.882,
+     "km": 182.21
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 9.7853,
+     "km": 122.55
+    }
+   ]
+  },
+  "TRES": {
+   "name": "STA GEOF TRETES",
+   "lat": -7.664,
+   "lon": 112.689,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 2,
+     "pga": 1.374,
+     "km": 224.79
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": 2.6793,
+     "km": 215.05
+    }
+   ]
+  },
+  "TRSI": {
+   "name": "Tarutung, Sumatra",
+   "lat": 2.026,
+   "lon": 98.959,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.3655,
+     "km": 313.37
+    }
+   ]
+  },
+  "TSBJI": {
+   "name": "Tanjungsari",
+   "lat": -6.605,
+   "lon": 107.149,
+   "readings": [
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 0.1107,
+     "km": 64.86
+    }
+   ]
+  },
+  "TSJM": {
+   "name": "Tanjungsiang, Subang",
+   "lat": -6.732,
+   "lon": 107.811,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 1.6366,
+     "km": 185.94
+    },
+    {
+     "quake": 28,
+     "mmi": 1,
+     "pga": 4.1454,
+     "km": 135.95
+    },
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 3.1536,
+     "km": 230.65
+    }
+   ]
+  },
+  "TSJN": {
+   "name": "BPBD Tasikmalaya - VSAT",
+   "lat": -7.32,
+   "lon": 108.22,
+   "readings": [
+    {
+     "quake": 38,
+     "mmi": 3,
+     "pga": 1.7611,
+     "km": 256.11
+    }
+   ]
+  },
+  "TSJR": {
+   "name": "REIS Tegalbuleud",
+   "lat": -7.423,
+   "lon": 106.719,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 4,
+     "pga": 35.5309,
+     "km": 87.04
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 3.9112,
+     "km": 76.43
+    },
+    {
+     "quake": 38,
+     "mmi": 5,
+     "pga": 37.1979,
+     "km": 91.26
+    }
+   ]
+  },
+  "TSNI": {
+   "name": "Tarano, Nusa Tenggara Barat",
+   "lat": -8.71,
+   "lon": 118.28,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.1176,
+     "km": 180.15
+    },
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 2.5157,
+     "km": 181.12
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 1.861,
+     "km": 253.78
+    }
+   ]
+  },
+  "TTBR": {
+   "name": "REIS Tabanan",
+   "lat": -8.557,
+   "lon": 115.116,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 0.8536,
+     "km": 175.5
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.931,
+     "km": 340.75
+    },
+    {
+     "quake": 34,
+     "mmi": 4,
+     "pga": 29.3481,
+     "km": 26.06
+    }
+   ]
+  },
+  "TTJN": {
+   "name": "BPBD Magetan",
+   "lat": -7.66,
+   "lon": 111.33,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 25.6927,
+     "km": 154.64
+    }
+   ]
+  },
+  "TTPSI": {
+   "name": "Tondong Talasa, Pangkep",
+   "lat": -4.818,
+   "lon": 119.762,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.246,
+     "km": 385.01
+    },
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 3.8044,
+     "km": 404.61
+    },
+    {
+     "quake": 31,
+     "mmi": 2,
+     "pga": 0.8291,
+     "km": 242.2
+    }
+   ]
+  },
+  "TTSI": {
+   "name": "Tana Toraja, Sulawesi",
+   "lat": -3.045,
+   "lon": 119.819,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.0461,
+     "km": 487.35
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 5.1901,
+     "km": 219.55
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.0823,
+     "km": 248.11
+    }
+   ]
+  },
+  "TTSM": {
+   "name": "Tano Tombangan Angkola, Tapanuli Selatan",
+   "lat": 1.086,
+   "lon": 99.411,
+   "readings": [
+    {
+     "quake": 13,
+     "mmi": 1,
+     "pga": 0.2793,
+     "km": 320.54
+    },
+    {
+     "quake": 23,
+     "mmi": 1,
+     "pga": 0.2313,
+     "km": 159.26
+    }
+   ]
+  },
+  "TUBJI": {
+   "name": "Tambun Utara",
+   "lat": -6.188,
+   "lon": 107.05,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 0.834,
+     "km": 212.62
+    }
+   ]
+  },
+  "TUJI": {
+   "name": "Tumpakrejo, Jember",
+   "lat": -8.402,
+   "lon": 113.732,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 6.5444,
+     "km": 289.63
+    },
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 0.9653,
+     "km": 178.44
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.6037,
+     "km": 331.71
+    }
+   ]
+  },
+  "UCJN": {
+   "name": "BPBD Kudus",
+   "lat": -6.807,
+   "lon": 110.86,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1862,
+     "km": 251.02
+    },
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 3.0586,
+     "km": 247.01
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 1.1515,
+     "km": 125.05
+    },
+    {
+     "quake": 37,
+     "mmi": 3,
+     "pga": null,
+     "km": 197.55
+    }
+   ]
+  },
+  "UGM": {
+   "name": "GEOFON Wanagama",
+   "lat": -7.912,
+   "lon": 110.523,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2323,
+     "km": 335.53
+    },
+    {
+     "quake": 22,
+     "mmi": 3,
+     "pga": 17.1451,
+     "km": 5.96
+    },
+    {
+     "quake": 25,
+     "mmi": 1,
+     "pga": 0.0137,
+     "km": 111.27
+    }
+   ]
+  },
+  "UGMN": {
+   "name": "Gd. SGLC Fak. TeknikÃÂ UGM",
+   "lat": -7.765,
+   "lon": 110.372,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 0.441,
+     "km": 341.26
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 16.8785,
+     "km": 167.75
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 10.047,
+     "km": 17.45
+    }
+   ]
+  },
+  "UKCM": {
+   "name": "Station Unaaha, Sulawesi Tenggara",
+   "lat": -3.857,
+   "lon": 122.043,
+   "readings": [
+    {
+     "quake": 31,
+     "mmi": 4,
+     "pga": 10.0675,
+     "km": 34.32
+    }
+   ]
+  },
+  "ULMSI": {
+   "name": "Ulumanda, Majene",
+   "lat": -3.052,
+   "lon": 118.875,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 5.1822,
+     "km": 261.68
+    }
+   ]
+  },
+  "ULSM": {
+   "name": "Ulu Musi, Empat Lawang, Sumatera Selatan",
+   "lat": -3.759,
+   "lon": 102.794,
+   "readings": [
+    {
+     "quake": 30,
+     "mmi": 4,
+     "pga": 38.5199,
+     "km": 122.27
+    },
+    {
+     "quake": 36,
+     "mmi": 4,
+     "pga": 46.2021,
+     "km": 102.46
+    }
+   ]
+  },
+  "UMSSI": {
+   "name": "Umalulu, Sumba Timur",
+   "lat": -9.897,
+   "lon": 120.661,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.2528,
+     "km": 186.56
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.2675,
+     "km": 215.99
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0598,
+     "km": 203.16
+    },
+    {
+     "quake": 14,
+     "mmi": 4,
+     "pga": 7.7547,
+     "km": 186.02
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 21.1592,
+     "km": 151.69
+    }
+   ]
+  },
+  "UNSO": {
+   "name": "KOMPLEKS UNS SOLO",
+   "lat": -7.561,
+   "lon": 110.854,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.1088,
+     "km": 283.9
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 6.5523,
+     "km": 167.86
+    },
+    {
+     "quake": 22,
+     "mmi": 2,
+     "pga": 1.5837,
+     "km": 52.81
+    }
+   ]
+  },
+  "USFM": {
+   "name": "Utan, Nusa Tenggara Barat",
+   "lat": -8.412,
+   "lon": 117.141,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 3,
+     "pga": 5.0088,
+     "km": 52.43
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 2.6205,
+     "km": 434.07
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.5194,
+     "km": 235.32
+    }
+   ]
+  },
+  "USTI": {
+   "name": "Umbu Ratu Nggay, Sumba Tengah",
+   "lat": -9.654,
+   "lon": 119.788,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.2617,
+     "km": 373.03
+    },
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.345,
+     "km": 183.27
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.4596,
+     "km": 314.79
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0519,
+     "km": 201.06
+    },
+    {
+     "quake": 14,
+     "mmi": 4,
+     "pga": 18.5975,
+     "km": 179.15
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 41.0179,
+     "km": 191.05
+    },
+    {
+     "quake": 32,
+     "mmi": 2,
+     "pga": 1.0163,
+     "km": 170.38
+    }
+   ]
+  },
+  "UTSI": {
+   "name": "Station Type B Ulu Belu, Tanggamus, Lampung",
+   "lat": -5.313,
+   "lon": 104.551,
+   "readings": [
+    {
+     "quake": 27,
+     "mmi": 4,
+     "pga": 14.947,
+     "km": 18.08
+    },
+    {
+     "quake": 38,
+     "mmi": 2,
+     "pga": 0.541,
+     "km": 294.04
+    }
+   ]
+  },
+  "UTUSI": {
+   "name": "Una-Una, Tojo Una-Una",
+   "lat": -0.427,
+   "lon": 121.861,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.3881,
+     "km": 143.11
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 8.7328,
+     "km": 185.67
+    }
+   ]
+  },
+  "UWNPI": {
+   "name": "Uwapa, Nabire",
+   "lat": -3.479,
+   "lon": 135.587,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.0676,
+     "km": 289.86
+    },
+    {
+     "quake": 29,
+     "mmi": 10,
+     "pga": 735.2675,
+     "km": 21.69
+    }
+   ]
+  },
+  "WANPI": {
+   "name": "Wanggar, Nabire, Papua",
+   "lat": -3.421,
+   "lon": 135.376,
+   "readings": [
+    {
+     "quake": 29,
+     "mmi": 6,
+     "pga": 261.8178,
+     "km": 22.9
+    }
+   ]
+  },
+  "WBMI": {
+   "name": "Weda Barat, Halmahera Tengah",
+   "lat": 0.339,
+   "lon": 127.871,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.0265,
+     "km": 465.58
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 23.6004,
+     "km": 186.02
+    }
+   ]
+  },
+  "WBNI": {
+   "name": "Wera, Bima",
+   "lat": -8.303,
+   "lon": 118.887,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 3.0537,
+     "km": 240.96
+    },
+    {
+     "quake": 3,
+     "mmi": 3,
+     "pga": 4.3845,
+     "km": 189.82
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 1.4945,
+     "km": 464.17
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.7419,
+     "km": 197.94
+    },
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 4.4384,
+     "km": 181.34
+    },
+    {
+     "quake": 15,
+     "mmi": 6,
+     "pga": 380.9515,
+     "km": 242.41
+    }
+   ]
+  },
+  "WBSI": {
+   "name": "Waikabubak, Sumba (BMKG)",
+   "lat": -9.641,
+   "lon": 119.391,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.1617,
+     "km": 333.18
+    },
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.049,
+     "km": 207.12
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.0706,
+     "km": 357.24
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 2.5029,
+     "km": 201.82
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 10.7663,
+     "km": 225.59
+    }
+   ]
+  },
+  "WEFM": {
+   "name": "Wewaria, Ende",
+   "lat": -8.607,
+   "lon": 121.718,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.5204,
+     "km": 129.25
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.2734,
+     "km": 216.93
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.1999,
+     "km": 129.84
+    },
+    {
+     "quake": 14,
+     "mmi": 3,
+     "pga": 8.4496,
+     "km": 133.98
+    },
+    {
+     "quake": 18,
+     "mmi": 1,
+     "pga": 0.2969,
+     "km": 155.43
+    },
+    {
+     "quake": 32,
+     "mmi": 1,
+     "pga": 0.0725,
+     "km": 272.87
+    }
+   ]
+  },
+  "WFTFM": {
+   "name": "Staation Wulanggitang, Flores Timur",
+   "lat": -8.525,
+   "lon": 122.71,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.1989,
+     "km": 233.49
+    },
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 2.1697,
+     "km": 205.52
+    },
+    {
+     "quake": 14,
+     "mmi": 2,
+     "pga": 1.5288,
+     "km": 238.19
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 137.9654,
+     "km": 115.14
+    },
+    {
+     "quake": 18,
+     "mmi": 3,
+     "pga": 3.7377,
+     "km": 46.31
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 4.7177,
+     "km": 167.4
+    }
+   ]
+  },
+  "WGJM": {
+   "name": "Wringianom, Gresik",
+   "lat": -7.383,
+   "lon": 112.51,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 4.703,
+     "km": 233.32
+    },
+    {
+     "quake": 37,
+     "mmi": 4,
+     "pga": 5.9858,
+     "km": 181.2
+    }
+   ]
+  },
+  "WGJR": {
+   "name": "REIS Wonosari Gunung Kidul",
+   "lat": -7.967,
+   "lon": 110.604,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3205,
+     "km": 331.53
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 32.1901,
+     "km": 137.59
+    },
+    {
+     "quake": 22,
+     "mmi": 4,
+     "pga": 32.292,
+     "km": 16.55
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.4782,
+     "km": 309.01
+    }
+   ]
+  },
+  "WHMI": {
+   "name": "Wasile, Halmahera Timur",
+   "lat": 1.083,
+   "lon": 128.132,
+   "readings": [
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.0608,
+     "km": 422.83
+    },
+    {
+     "quake": 19,
+     "mmi": 4,
+     "pga": 7.7322,
+     "km": 191.11
+    },
+    {
+     "quake": 41,
+     "mmi": 1,
+     "pga": 0.0206,
+     "km": 462.31
+    }
+   ]
+  },
+  "WKCM": {
+   "name": "Wolo, Sulawesi Tenggara",
+   "lat": -3.826,
+   "lon": 121.299,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.0696,
+     "km": 494.5
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.1725,
+     "km": 477.02
+    },
+    {
+     "quake": 31,
+     "mmi": 3,
+     "pga": 8.1213,
+     "km": 62.38
+    },
+    {
+     "quake": 40,
+     "mmi": 1,
+     "pga": 0.243,
+     "km": 302.53
+    }
+   ]
+  },
+  "WLFM": {
+   "name": "Wulandoni, Lembata",
+   "lat": -8.531,
+   "lon": 123.45,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.0108,
+     "km": 314.33
+    },
+    {
+     "quake": 6,
+     "mmi": 2,
+     "pga": 0.7399,
+     "km": 225.8
+    },
+    {
+     "quake": 15,
+     "mmi": 4,
+     "pga": 14.9607,
+     "km": 194.16
+    },
+    {
+     "quake": 18,
+     "mmi": 3,
+     "pga": 7.5646,
+     "km": 37.99
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.3205,
+     "km": 247.94
+    }
+   ]
+  },
+  "WLJI": {
+   "name": "Wonosalam, Lebak",
+   "lat": -6.831,
+   "lon": 105.891,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 2,
+     "pga": 2.7038,
+     "km": 178.66
+    },
+    {
+     "quake": 28,
+     "mmi": 2,
+     "pga": 0.7879,
+     "km": 76.61
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 12.0932,
+     "km": 85.27
+    }
+   ]
+  },
+  "WLTFM": {
+   "name": "Wanasaba, Nusa Tenggara Barat",
+   "lat": -8.518,
+   "lon": 116.541,
+   "readings": [
+    {
+     "quake": 1,
+     "mmi": 3,
+     "pga": 3.7495,
+     "km": 27.46
+    },
+    {
+     "quake": 2,
+     "mmi": 4,
+     "pga": 39.0148,
+     "km": 33.73
+    },
+    {
+     "quake": 34,
+     "mmi": 2,
+     "pga": 2.0864,
+     "km": 130.97
+    }
+   ]
+  },
+  "WMCM": {
+   "name": "Wita Ponda, Morowali",
+   "lat": -2.216,
+   "lon": 121.622,
+   "readings": [
+    {
+     "quake": 4,
+     "mmi": 1,
+     "pga": 0.2666,
+     "km": 282.85
+    },
+    {
+     "quake": 16,
+     "mmi": 4,
+     "pga": 13.1134,
+     "km": 194.54
+    },
+    {
+     "quake": 40,
+     "mmi": 3,
+     "pga": 7.7489,
+     "km": 124.77
+    }
+   ]
+  },
+  "WOJI": {
+   "name": "Wonogiri, Java (BMKG)",
+   "lat": -7.837,
+   "lon": 110.924,
+   "readings": [
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.3891,
+     "km": 294.49
+    },
+    {
+     "quake": 21,
+     "mmi": 4,
+     "pga": 66.3587,
+     "km": 138.44
+    },
+    {
+     "quake": 37,
+     "mmi": 1,
+     "pga": 0.3479,
+     "km": 276.76
+    }
+   ]
+  },
+  "WRJI": {
+   "name": "Curahdami, Bondowoso",
+   "lat": -7.811,
+   "lon": 113.746,
+   "readings": [
+    {
+     "quake": 2,
+     "mmi": 1,
+     "pga": 0.1107,
+     "km": 327.08
+    },
+    {
+     "quake": 7,
+     "mmi": 1,
+     "pga": 0.2901,
+     "km": 188.1
+    },
+    {
+     "quake": 34,
+     "mmi": 1,
+     "pga": 0.5037,
+     "km": 193.34
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 0.8702,
+     "km": 276.22
+    }
+   ]
+  },
+  "WSHHI": {
+   "name": "Wasile Selatan, Halmahera Timur",
+   "lat": 0.764,
+   "lon": 127.813,
+   "readings": [
+    {
+     "quake": 10,
+     "mmi": 1,
+     "pga": 0.0245,
+     "km": 269.58
+    },
+    {
+     "quake": 11,
+     "mmi": 1,
+     "pga": 0.0441,
+     "km": 462.27
+    },
+    {
+     "quake": 19,
+     "mmi": 5,
+     "pga": 30.3085,
+     "km": 162.29
+    }
+   ]
+  },
+  "WSI": {
+   "name": "Waingapu, JISNET Indonesia",
+   "lat": -9.669,
+   "lon": 120.298,
+   "readings": [
+    {
+     "quake": 3,
+     "mmi": 1,
+     "pga": 0.1989,
+     "km": 164.72
+    },
+    {
+     "quake": 6,
+     "mmi": 1,
+     "pga": 0.4253,
+     "km": 260.85
+    },
+    {
+     "quake": 8,
+     "mmi": 1,
+     "pga": 0.0333,
+     "km": 182.43
+    },
+    {
+     "quake": 14,
+     "mmi": 4,
+     "pga": 13.7621,
+     "km": 162.64
+    },
+    {
+     "quake": 15,
+     "mmi": 5,
+     "pga": 45.4573,
+     "km": 152.3
+    },
+    {
+     "quake": 39,
+     "mmi": 3,
+     "pga": 4.1072,
+     "km": 184.04
+    }
+   ]
+  },
+  "WSJM": {
+   "name": "Warungkiara, Sukabumi",
+   "lat": -6.975,
+   "lon": 106.725,
+   "readings": [
+    {
+     "quake": 20,
+     "mmi": 3,
+     "pga": 7.0188,
+     "km": 129.59
+    },
+    {
+     "quake": 27,
+     "mmi": 1,
+     "pga": 1.5974,
+     "km": 296.55
+    },
+    {
+     "quake": 28,
+     "mmi": 3,
+     "pga": 5.2205,
+     "km": 29.68
+    },
+    {
+     "quake": 33,
+     "mmi": 1,
+     "pga": 0.7605,
+     "km": 46.94
+    },
+    {
+     "quake": 38,
+     "mmi": 4,
+     "pga": 12.4676,
+     "km": 113.7
+    }
+   ]
+  },
+  "WUPCM": {
+   "name": "Wara Utara, Sulawesi Selatan",
+   "lat": -3.006,
+   "lon": 120.193,
+   "readings": [
+    {
+     "quake": 16,
+     "mmi": 3,
+     "pga": 6.2514,
+     "km": 210.64
+    },
+    {
+     "quake": 40,
+     "mmi": 2,
+     "pga": 1.4524,
+     "km": 252.84
+    }
+   ]
+  },
+  "WWCI": {
+   "name": "Wangi-wangi, Wakatobi",
+   "lat": -5.272,
+   "lon": 123.525,
+   "readings": [
+    {
+     "quake": 14,
+     "mmi": 1,
+     "pga": 0.0745,
+     "km": 461.21
+    },
+    {
+     "quake": 15,
+     "mmi": 3,
+     "pga": 1.3073,
+     "km": 387.65
+    },
+    {
+     "quake": 31,
+     "mmi": 1,
+     "pga": 0.0206,
+     "km": 233.02
+    },
+    {
+     "quake": 39,
+     "mmi": 1,
+     "pga": 0.0421,
+     "km": 418.37
+    }
+   ]
+  },
+  "YBYPI": {
+   "name": "Yapen Barat, Kepulauan Yapen",
+   "lat": -1.831,
+   "lon": 136.063,
+   "readings": [
+    {
+     "quake": 5,
+     "mmi": 1,
+     "pga": 0.5233,
+     "km": 180.45
+    },
+    {
+     "quake": 29,
+     "mmi": 4,
+     "pga": 12.1177,
+     "km": 188.31
+    }
+   ]
+  },
+  "YLJR": {
+   "name": "REIS Lumajang",
+   "lat": -8.124,
+   "lon": 113.23,
+   "readings": [
+    {
+     "quake": 21,
+     "mmi": 3,
+     "pga": 6.3171,
+     "km": 247.5
+    },
+    {
+     "quake": 37,
+     "mmi": 2,
+     "pga": 1.272,
+     "km": 280.7
+    }
+   ]
+  },
+  "ZALN": {
+   "name": "STA MET ZAINUDIN ABDUL MASJID",
+   "lat": -8.766,
+   "lon": 116.279,
+   "readings": [
+    {
+     "quake": 0,
+     "mmi": 1,
+     "pga": 0.6556,
+     "km": 35.58
+    },
+    {
+     "quake": 1,
+     "mmi": 1,
+     "pga": 0.4479,
+     "km": 67.08
+    },
+    {
+     "quake": 2,
+     "mmi": 2,
+     "pga": 2.4314,
+     "km": 71.85
+    },
+    {
+     "quake": 7,
+     "mmi": 2,
+     "pga": 1.2426,
+     "km": 450.12
+    }
+   ]
+  }
+ }
+}

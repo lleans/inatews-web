@@ -1,0 +1,108 @@
+{
+ "state": "found",
+ "gfzId": "gfz2026yyvx",
+ "picks": [
+  {
+   "code": "MMRI",
+   "p": "2026-12-18T07:07:13.410Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "SOEI",
+   "p": "2026-12-18T07:07:33.770Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "PLAI",
+   "p": "2026-12-18T07:07:44.620Z",
+   "s": "2026-12-18T07:08:26.330Z",
+   "manual": false
+  },
+  {
+   "code": "JAGI",
+   "p": "2026-12-18T07:08:29.850Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "LUWI",
+   "p": "2026-12-18T07:08:52.460Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "BNDI",
+   "p": "2026-12-18T07:09:06.180Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "UGM",
+   "p": "2026-12-18T07:09:19.170Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "TOLI2",
+   "p": "2026-12-18T07:09:20.560Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "SMRI",
+   "p": "2026-12-18T07:09:24.420Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "TNTI",
+   "p": "2026-12-18T07:09:35.920Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "FAKI",
+   "p": "2026-12-18T07:09:41.550Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "BBJI",
+   "p": "2026-12-18T07:09:54.550Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "PMBI",
+   "p": "2026-12-18T07:10:50.290Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "MNAI",
+   "p": "2026-12-18T07:11:03.110Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "GENI",
+   "p": "2026-12-18T07:11:11.190Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "GSI",
+   "p": "2026-12-18T07:12:12.030Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "LHMI",
+   "p": "2026-12-18T07:12:33.680Z",
+   "s": null,
+   "manual": false
+  }
+ ]
+}

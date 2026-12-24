@@ -1,0 +1,2470 @@
+{
+ "stations": [
+  {
+   "code": "LTSM",
+   "name": "Lumut Sumatera Utara",
+   "lat": 1.5294,
+   "lon": 98.9305
+  },
+  {
+   "code": "PTSM",
+   "name": "Pangaribuan Sumatera Utara",
+   "lat": 2.0118,
+   "lon": 99.166
+  },
+  {
+   "code": "TTSM",
+   "name": "Tano Tombangan Angkola Sumut",
+   "lat": 1.0855,
+   "lon": 99.4106
+  },
+  {
+   "code": "RLSI",
+   "name": "Rantau Selatan Sumatera Utara",
+   "lat": 2.0686,
+   "lon": 99.8553
+  },
+  {
+   "code": "MTKI",
+   "name": "Muara Teweh Kalimantan Tengah",
+   "lat": -0.9418,
+   "lon": 114.8959
+  },
+  {
+   "code": "PBKI",
+   "name": "Pangkalan Bun Kalimantan Tengah",
+   "lat": -2.7047,
+   "lon": 111.6697
+  },
+  {
+   "code": "PKKI",
+   "name": "Palangkaraya Kalimantan Tengah",
+   "lat": -2.241,
+   "lon": 113.9721
+  },
+  {
+   "code": "SSKI",
+   "name": "Singkawang Kalimantan Barat",
+   "lat": 0.8178,
+   "lon": 108.96
+  },
+  {
+   "code": "STKI",
+   "name": "Sintang Kalimantan Barat",
+   "lat": 0.0656,
+   "lon": 111.4772
+  },
+  {
+   "code": "ACJM",
+   "name": "Astanajapura Jawa Barat",
+   "lat": -6.8033,
+   "lon": 108.6151
+  },
+  {
+   "code": "CIJM",
+   "name": "Cikedung Jawa Barat",
+   "lat": -6.493,
+   "lon": 108.185
+  },
+  {
+   "code": "CSJM",
+   "name": "Congeang Jawa Barat",
+   "lat": -6.741,
+   "lon": 108.01
+  },
+  {
+   "code": "PCJM",
+   "name": "Pabuaran Jawa Barat",
+   "lat": -6.913,
+   "lon": 108.7192
+  },
+  {
+   "code": "PKJM",
+   "name": "Pasawahan Jawa Barat",
+   "lat": -6.7988,
+   "lon": 108.445
+  },
+  {
+   "code": "SEJM",
+   "name": "Sedong Jawa Barat",
+   "lat": -6.8909,
+   "lon": 108.58
+  },
+  {
+   "code": "NKBI",
+   "name": "Nusa Penida Bali",
+   "lat": -8.7261,
+   "lon": 115.5259
+  },
+  {
+   "code": "KBBI",
+   "name": "Kintamani Bali",
+   "lat": -8.286,
+   "lon": 115.2547
+  },
+  {
+   "code": "KRSI",
+   "name": "Karossa Sulawesi Barat",
+   "lat": -1.8903,
+   "lon": 119.5627
+  },
+  {
+   "code": "MSCM",
+   "name": "Masamba Sulawesi Selatan",
+   "lat": -2.534,
+   "lon": 120.332
+  },
+  {
+   "code": "MTCM",
+   "name": "Malili Sulawesi Selatan",
+   "lat": -2.61,
+   "lon": 121.118
+  },
+  {
+   "code": "TLCM",
+   "name": "Tomoni Sulawesi Selatan",
+   "lat": -2.495,
+   "lon": 120.772
+  },
+  {
+   "code": "TOCM",
+   "name": "Towuti Sulawesi Selatan",
+   "lat": -2.648,
+   "lon": 121.399
+  },
+  {
+   "code": "MMCI",
+   "name": "Mamasa Sulawesi Barat",
+   "lat": -2.9556,
+   "lon": 119.3628
+  },
+  {
+   "code": "PMCI",
+   "name": "Pasangkayu Sulawesi Barat",
+   "lat": -1.1748,
+   "lon": 119.398
+  },
+  {
+   "code": "BNSI",
+   "name": "Bone Sulawesi Selatan",
+   "lat": -4.4005,
+   "lon": 120.1065
+  },
+  {
+   "code": "PMSI",
+   "name": "Paralitang Majene Sulawesi Barat",
+   "lat": -3.5008,
+   "lon": 118.9149
+  },
+  {
+   "code": "PSSI",
+   "name": "Pulau Siau Sulawesi Selatan",
+   "lat": 2.7353,
+   "lon": 125.4045
+  },
+  {
+   "code": "SPSI",
+   "name": "Sidrap Palu Sulawesi Selatan",
+   "lat": -3.9646,
+   "lon": 119.7691
+  },
+  {
+   "code": "SRSI",
+   "name": "Sorowako Sulawesi Selatan",
+   "lat": -2.5315,
+   "lon": 120.87
+  },
+  {
+   "code": "TTSI",
+   "name": "Tana Toraja Sulawesi Selatan",
+   "lat": -3.0451,
+   "lon": 119.819
+  },
+  {
+   "code": "MMSI",
+   "name": "Mamuju Sulawesi Barat",
+   "lat": -2.6892,
+   "lon": 118.909
+  },
+  {
+   "code": "DYPI",
+   "name": "Dekai Papua Barat",
+   "lat": -4.8521,
+   "lon": 139.4991
+  },
+  {
+   "code": "WWPI",
+   "name": "Waropen Bawah Papua Barat",
+   "lat": -2.313,
+   "lon": 136.3773
+  },
+  {
+   "code": "ERPI",
+   "name": "Enaratoli Papua",
+   "lat": -3.9269,
+   "lon": 136.38
+  },
+  {
+   "code": "NBPI",
+   "name": "Nabire Papua",
+   "lat": -3.3656,
+   "lon": 135.4972
+  },
+  {
+   "code": "SMPI",
+   "name": "Sarmi Papua",
+   "lat": -1.99,
+   "lon": 138.71
+  },
+  {
+   "code": "SRPI",
+   "name": "Serui Papua",
+   "lat": -1.8755,
+   "lon": 136.24
+  },
+  {
+   "code": "TRPI",
+   "name": "Tanah Merah Papua",
+   "lat": -6.0989,
+   "lon": 140.3001
+  },
+  {
+   "code": "WAMI",
+   "name": "Wamena Papua",
+   "lat": -4.0959,
+   "lon": 138.95
+  },
+  {
+   "code": "ALTI",
+   "name": "Alor Timur Nusa Tenggara Timur",
+   "lat": -8.2904,
+   "lon": 125.1262
+  },
+  {
+   "code": "IBTI",
+   "name": "Ile Boleng Nusa Tenggara Timur",
+   "lat": -8.3853,
+   "lon": 123.2583
+  },
+  {
+   "code": "AAII",
+   "name": "Ambon Maluku",
+   "lat": -3.6871,
+   "lon": 128.194
+  },
+  {
+   "code": "SANI",
+   "name": "Sanana Maluku Utara",
+   "lat": -2.0497,
+   "lon": 125.9881
+  },
+  {
+   "code": "SEMI",
+   "name": "Seram Utara Timur Seti Maluku",
+   "lat": -2.917,
+   "lon": 129.8209
+  },
+  {
+   "code": "SRMI",
+   "name": "Seram Utara Maluku",
+   "lat": -2.9415,
+   "lon": 129.1818
+  },
+  {
+   "code": "SSMI",
+   "name": "Siritaun Wida Timur Maluku",
+   "lat": -3.7367,
+   "lon": 130.8287
+  },
+  {
+   "code": "TAMI",
+   "name": "Teluk Ambon Maluku",
+   "lat": -3.6764,
+   "lon": 128.1108
+  },
+  {
+   "code": "AAI",
+   "name": "Ambon Maluku",
+   "lat": -3.6871,
+   "lon": 128.1943
+  },
+  {
+   "code": "BSMI",
+   "name": "Bula Seram Maluku",
+   "lat": -3.1075,
+   "lon": 130.4939
+  },
+  {
+   "code": "KRAI",
+   "name": "Kai Ratu Maluku",
+   "lat": -3.3184,
+   "lon": 128.3947
+  },
+  {
+   "code": "MSAI",
+   "name": "Masohi Maluku",
+   "lat": -3.3462,
+   "lon": 128.9285
+  },
+  {
+   "code": "NLAI",
+   "name": "Namlea Maluku",
+   "lat": -3.239,
+   "lon": 127.0998
+  },
+  {
+   "code": "JAY",
+   "name": "Jayapura Papua",
+   "lat": -2.5145,
+   "lon": 140.7043
+  },
+  {
+   "code": "GENI",
+   "name": "Genyem Jayapura Papua",
+   "lat": -2.5927,
+   "lon": 140.1678
+  },
+  {
+   "code": "ARPI",
+   "name": "Arso Papua Barat",
+   "lat": -2.9014,
+   "lon": 140.7561
+  },
+  {
+   "code": "LJPI",
+   "name": "Lereh Papua Barat",
+   "lat": -3.1271,
+   "lon": 139.945
+  },
+  {
+   "code": "MMPI",
+   "name": "Merauke Papua",
+   "lat": -8.5181,
+   "lon": 140.4141
+  },
+  {
+   "code": "BKB",
+   "name": "Balikpapan Kalimantan Timur",
+   "lat": -1.1073,
+   "lon": 116.9048
+  },
+  {
+   "code": "DBKI",
+   "name": "Dusun Selatan Kalimantan Tengah",
+   "lat": -1.679,
+   "lon": 114.9083
+  },
+  {
+   "code": "KKKI",
+   "name": "Kendawangan Kalimantan Barat",
+   "lat": -2.515,
+   "lon": 110.1956
+  },
+  {
+   "code": "NKKI",
+   "name": "Nangan Tayap Kalimantan Barat",
+   "lat": -1.56,
+   "lon": 110.5666
+  },
+  {
+   "code": "TBKI",
+   "name": "Teluk Bayur Kalimantan Timur",
+   "lat": 2.136,
+   "lon": 117.4242
+  },
+  {
+   "code": "BBKI",
+   "name": "Kota Banjarbaru Kalimantan Selatan",
+   "lat": -3.4625,
+   "lon": 114.8411
+  },
+  {
+   "code": "KBKI",
+   "name": "Kotabaru Kalimantan Selatan",
+   "lat": -3.2995,
+   "lon": 116.1668
+  },
+  {
+   "code": "SGKI",
+   "name": "Sangata Kalimantan Timur",
+   "lat": 0.5302,
+   "lon": 117.6043
+  },
+  {
+   "code": "SMKI",
+   "name": "Samarinda Kalimantan Timur",
+   "lat": -0.4461,
+   "lon": 117.2085
+  },
+  {
+   "code": "TARAI",
+   "name": "Tarakan Kalimantan Timur",
+   "lat": 3.3271,
+   "lon": 117.5704
+  },
+  {
+   "code": "LHMI",
+   "name": "Lhokseumawe Aceh",
+   "lat": 5.2286,
+   "lon": 96.9469
+  },
+  {
+   "code": "BESM",
+   "name": "Beutong Aceh",
+   "lat": 4.152,
+   "lon": 96.325
+  },
+  {
+   "code": "GESM",
+   "name": "Geumpang Aceh",
+   "lat": 4.842,
+   "lon": 96.128
+  },
+  {
+   "code": "GPSM",
+   "name": "Geumpang Aceh",
+   "lat": 4.9523,
+   "lon": 96.2515
+  },
+  {
+   "code": "MASM",
+   "name": "Masjid Raya Aceh",
+   "lat": 5.4996,
+   "lon": 95.5186
+  },
+  {
+   "code": "SASM",
+   "name": "Sampoiniet Aceh",
+   "lat": 5.1272,
+   "lon": 95.6091
+  },
+  {
+   "code": "SISM",
+   "name": "Silih Nara Aceh",
+   "lat": 4.608,
+   "lon": 96.729
+  },
+  {
+   "code": "BESI",
+   "name": "Bukit Aceh",
+   "lat": 4.6355,
+   "lon": 96.8396
+  },
+  {
+   "code": "BUSI",
+   "name": "Bandar Baru Aceh",
+   "lat": 5.2909,
+   "lon": 96.0667
+  },
+  {
+   "code": "SKSI",
+   "name": "Sukakarya Aceh",
+   "lat": 5.8241,
+   "lon": 95.3023
+  },
+  {
+   "code": "TPSI",
+   "name": "Tangse Aceh",
+   "lat": 4.9908,
+   "lon": 95.9487
+  },
+  {
+   "code": "LASI",
+   "name": "Langsa Aceh",
+   "lat": 4.4573,
+   "lon": 97.9704
+  },
+  {
+   "code": "MLSI",
+   "name": "Melaboh Nanggro Aceh Darussalam",
+   "lat": 4.2669,
+   "lon": 96.404
+  },
+  {
+   "code": "SNSI",
+   "name": "Sinabang NAD",
+   "lat": 2.4089,
+   "lon": 96.3267
+  },
+  {
+   "code": "KCSI",
+   "name": "Kutacane Aceh Tenggara Aceh",
+   "lat": 3.5222,
+   "lon": 97.7716
+  },
+  {
+   "code": "BSI",
+   "name": "Banda Aceh Nanggro Aceh Darusalam",
+   "lat": 5.4964,
+   "lon": 95.2962
+  },
+  {
+   "code": "CASI",
+   "name": "Calang Aceh",
+   "lat": 4.6288,
+   "lon": 95.576
+  },
+  {
+   "code": "LEM",
+   "name": "Lembang-Bandung Jawa Barat",
+   "lat": -6.8266,
+   "lon": 107.6175
+  },
+  {
+   "code": "BBJI",
+   "name": "Bungbulang Garut Jawa barat",
+   "lat": -7.4626,
+   "lon": 107.65
+  },
+  {
+   "code": "CBJM",
+   "name": "Cipongkor Jawa Barat",
+   "lat": -6.9353,
+   "lon": 107.355
+  },
+  {
+   "code": "CCJM",
+   "name": "Campaka Jawa Barat",
+   "lat": -7.0168,
+   "lon": 107.1401
+  },
+  {
+   "code": "CWJM",
+   "name": "Cikalong Wetan Jawa Barat",
+   "lat": -6.7424,
+   "lon": 107.4448
+  },
+  {
+   "code": "JTJM",
+   "name": "Jampang Tengah Jawa Barat",
+   "lat": -7.0573,
+   "lon": 106.8015
+  },
+  {
+   "code": "PSJM",
+   "name": "Pelabuhan Ratu Jawa Barat",
+   "lat": -6.9853,
+   "lon": 106.5604
+  },
+  {
+   "code": "SCJM",
+   "name": "Sukaluyu Jawa Barat",
+   "lat": -6.8437,
+   "lon": 107.2221
+  },
+  {
+   "code": "SSJM",
+   "name": "Sukaraja Jawa Barat",
+   "lat": -6.8872,
+   "lon": 106.9626
+  },
+  {
+   "code": "TSJM",
+   "name": "Tanjungsiang Jawa Barat",
+   "lat": -6.7319,
+   "lon": 107.8109
+  },
+  {
+   "code": "WSJM",
+   "name": "Warungkiara Jawa Barat",
+   "lat": -6.9748,
+   "lon": 106.7249
+  },
+  {
+   "code": "BKJI",
+   "name": "Banjar Jawa Barat",
+   "lat": -7.3633,
+   "lon": 108.5322
+  },
+  {
+   "code": "CIJI",
+   "name": "Cipedes Jawa Barat",
+   "lat": -7.3174,
+   "lon": 108.1958
+  },
+  {
+   "code": "PBJI",
+   "name": "Pasirjambu Jawa Barat",
+   "lat": -7.0874,
+   "lon": 107.4757
+  },
+  {
+   "code": "TOJI",
+   "name": "Tomo Jawa Barat",
+   "lat": -6.7621,
+   "lon": 108.1344
+  },
+  {
+   "code": "JPJI",
+   "name": "Jatiluhur Jawa Barat",
+   "lat": -6.5306,
+   "lon": 107.4175
+  },
+  {
+   "code": "CSJI",
+   "name": "Ciracap Jawa Barat",
+   "lat": -7.3301,
+   "lon": 106.521
+  },
+  {
+   "code": "JBJI",
+   "name": "Jasinga Jawa Barat",
+   "lat": -6.4837,
+   "lon": 106.4698
+  },
+  {
+   "code": "CBJI",
+   "name": "Citeko Bogor Jawa Barat",
+   "lat": -6.6981,
+   "lon": 106.935
+  },
+  {
+   "code": "DBJI",
+   "name": "Dermaga Jawabarat",
+   "lat": -6.5538,
+   "lon": 106.7497
+  },
+  {
+   "code": "CMJI",
+   "name": "Cimerak Jawa Barat",
+   "lat": -7.7837,
+   "lon": 108.4485
+  },
+  {
+   "code": "CNJI",
+   "name": "Cianjur Jawa Barat",
+   "lat": -7.309,
+   "lon": 107.13
+  },
+  {
+   "code": "JCJI",
+   "name": "Jatiwangi Cirebon Jawa Barat",
+   "lat": -6.7344,
+   "lon": 108.2631
+  },
+  {
+   "code": "SKJI",
+   "name": "Sukabumi Jawa Barat",
+   "lat": -7.0053,
+   "lon": 106.5563
+  },
+  {
+   "code": "SMRI",
+   "name": "Semarang Jawa Tengah",
+   "lat": -7.0491,
+   "lon": 110.4408
+  },
+  {
+   "code": "GGJM",
+   "name": "Gabus Jawa Tengah",
+   "lat": -7.1717,
+   "lon": 111.2037
+  },
+  {
+   "code": "GUJM",
+   "name": "Gubug Jawa Tengah",
+   "lat": -7.172,
+   "lon": 111.203
+  },
+  {
+   "code": "JBJM",
+   "name": "Jepon Jawa Tengah",
+   "lat": -6.9729,
+   "lon": 111.4587
+  },
+  {
+   "code": "JWJM",
+   "name": "Juwangi Jawa Tengah",
+   "lat": -7.2062,
+   "lon": 110.7527
+  },
+  {
+   "code": "KBJM",
+   "name": "Kunduran Jawa Tengah",
+   "lat": -7.0505,
+   "lon": 111.2329
+  },
+  {
+   "code": "MKJM",
+   "name": "Manisrenggo Jawa Tengah",
+   "lat": -7.6629,
+   "lon": 110.4834
+  },
+  {
+   "code": "BUJI",
+   "name": "Buayan Jawa Tengah",
+   "lat": -7.756,
+   "lon": 109.4613
+  },
+  {
+   "code": "BOJI",
+   "name": "Sawit Jawa Tengah",
+   "lat": -7.5681,
+   "lon": 110.6893
+  },
+  {
+   "code": "RITA",
+   "name": "Temanggung Jawa Tengah",
+   "lat": -7.1638,
+   "lon": 110.1841
+  },
+  {
+   "code": "BTJI",
+   "name": "Bumi Jawa Jawa Tengah",
+   "lat": -7.1972,
+   "lon": 109.1641
+  },
+  {
+   "code": "KWJI",
+   "name": "Kertek Jawa Tengah",
+   "lat": -7.3837,
+   "lon": 109.9691
+  },
+  {
+   "code": "PKJI",
+   "name": "Paninggaran Jawa Tengah",
+   "lat": -7.1678,
+   "lon": 109.5798
+  },
+  {
+   "code": "BMBNG",
+   "name": "Kudus Jawa Tengah",
+   "lat": -6.6634,
+   "lon": 110.884
+  },
+  {
+   "code": "GBJI",
+   "name": "Gringsing Jawa Tengah",
+   "lat": -6.9533,
+   "lon": 109.9762
+  },
+  {
+   "code": "PRJI",
+   "name": "Pracimantoro Jawa Tengah",
+   "lat": -8.0721,
+   "lon": 110.7917
+  },
+  {
+   "code": "CTJI",
+   "name": "Cacaban Tegal Jawa Tengah",
+   "lat": -7.0075,
+   "lon": 109.1836
+  },
+  {
+   "code": "KPJI",
+   "name": "Karang Pucung Cilacap.Jawa Tengah",
+   "lat": -7.3332,
+   "lon": 108.9312
+  },
+  {
+   "code": "SCJI",
+   "name": "Srandil Cilacap Jawa Tengah",
+   "lat": -7.681,
+   "lon": 109.1689
+  },
+  {
+   "code": "UWJI",
+   "name": "Ujung Watu Jawa Tengah",
+   "lat": -6.4191,
+   "lon": 110.9474
+  },
+  {
+   "code": "MBJI",
+   "name": "Majelengka Banjarnegara JaTeng",
+   "lat": -7.4488,
+   "lon": 109.6322
+  },
+  {
+   "code": "GSI",
+   "name": "Gunung Sitoli Nias Sumatera Utara",
+   "lat": 1.3036,
+   "lon": 97.5754
+  },
+  {
+   "code": "SNBI",
+   "name": "Sirombu Sumatera Utara",
+   "lat": 0.932,
+   "lon": 97.4651
+  },
+  {
+   "code": "PBSI",
+   "name": "Pulau Batu Sumatera Utara",
+   "lat": -0.0547,
+   "lon": 98.28
+  },
+  {
+   "code": "TDNI",
+   "name": "Teluk Dalam Nias Sumatera Utara",
+   "lat": 0.5792,
+   "lon": 97.815
+  },
+  {
+   "code": "GTOI",
+   "name": "Gorontalo Sulawesi",
+   "lat": 0.7628,
+   "lon": 122.87
+  },
+  {
+   "code": "KGCM",
+   "name": "Kwandang Gorontalo",
+   "lat": 0.64,
+   "lon": 122.852
+  },
+  {
+   "code": "TGCM",
+   "name": "Telaga Gorontalo",
+   "lat": 0.5199,
+   "lon": 123.0772
+  },
+  {
+   "code": "MRSI",
+   "name": "Marissa Gorontalo",
+   "lat": 0.4771,
+   "lon": 121.9406
+  },
+  {
+   "code": "SMSI",
+   "name": "Sumalata Gorontalo",
+   "lat": 0.9885,
+   "lon": 122.3654
+  },
+  {
+   "code": "KAPI",
+   "name": "Kappang Sulawesi Selatan",
+   "lat": -5.0142,
+   "lon": 119.7517
+  },
+  {
+   "code": "BBCM",
+   "name": "Bontocani Sulawesi Selatan",
+   "lat": -5.0392,
+   "lon": 120.058
+  },
+  {
+   "code": "LPCM",
+   "name": "Lembang Sulawesi Selatan",
+   "lat": -3.501,
+   "lon": 119.538
+  },
+  {
+   "code": "LSCM",
+   "name": "Lalabati Rilau Sulawesi Selatan",
+   "lat": -4.365,
+   "lon": 119.8987
+  },
+  {
+   "code": "PPCM",
+   "name": "Patampanua Sulawesi Selatan",
+   "lat": -3.727,
+   "lon": 119.7269
+  },
+  {
+   "code": "SWCM",
+   "name": "Sabbang Paru Sulawesi Selatan",
+   "lat": -4.2145,
+   "lon": 120.0109
+  },
+  {
+   "code": "TBCM",
+   "name": "Tonra Sulawesi Selatan",
+   "lat": -4.9118,
+   "lon": 120.2824
+  },
+  {
+   "code": "BKSI",
+   "name": "Kab Bulukumba Sulawesi Selatan",
+   "lat": -5.3218,
+   "lon": 120.1224
+  },
+  {
+   "code": "BSSI",
+   "name": "Benteng P Selayar Sulawesi Selatan",
+   "lat": -6.1428,
+   "lon": 120.4904
+  },
+  {
+   "code": "MKS",
+   "name": "Gowa makassar Sulawesi Selatan",
+   "lat": -5.2178,
+   "lon": 119.4696
+  },
+  {
+   "code": "JAGI",
+   "name": "Jajag Banyuwangi Jawa Timur",
+   "lat": -8.4703,
+   "lon": 114.152
+  },
+  {
+   "code": "GEJI",
+   "name": "Gedangan Jawa Timur",
+   "lat": -8.4101,
+   "lon": 112.645
+  },
+  {
+   "code": "PLJI",
+   "name": "Plosoklaten Jawa Timur",
+   "lat": -7.8616,
+   "lon": 112.1548
+  },
+  {
+   "code": "TUJI",
+   "name": "Tumpakrejo Jawa Timur",
+   "lat": -8.4018,
+   "lon": 113.7322
+  },
+  {
+   "code": "WRJI",
+   "name": "Curahdami Jawa Timur",
+   "lat": -7.8112,
+   "lon": 113.7456
+  },
+  {
+   "code": "KLJI",
+   "name": "Klakah Jawa Timur",
+   "lat": -7.996,
+   "lon": 113.2517
+  },
+  {
+   "code": "GMJI",
+   "name": "Gumukmas Jawa Timur",
+   "lat": -8.2732,
+   "lon": 113.4441
+  },
+  {
+   "code": "MLJI",
+   "name": "Malang Karangkates Jawa Timur",
+   "lat": -8.1575,
+   "lon": 112.4467
+  },
+  {
+   "code": "LKCI",
+   "name": "Pakue Sulawesi Tenggara",
+   "lat": -3.492,
+   "lon": 120.8858
+  },
+  {
+   "code": "PKCI",
+   "name": "Lainea Sulawesi Tenggara",
+   "lat": -4.351,
+   "lon": 122.344
+  },
+  {
+   "code": "WWCI",
+   "name": "Wangi-wangi Sulawesi Tenggara",
+   "lat": -5.2724,
+   "lon": 123.5251
+  },
+  {
+   "code": "BBSI",
+   "name": "Bau Bau Sulawesi Tenggara",
+   "lat": -5.4885,
+   "lon": 122.5695
+  },
+  {
+   "code": "KKSI",
+   "name": "Kolaka Sulawesi Tenggara",
+   "lat": -4.1717,
+   "lon": 121.6513
+  },
+  {
+   "code": "KDI",
+   "name": "Kendari Sulawesi Tenggara",
+   "lat": -3.9574,
+   "lon": 122.6193
+  },
+  {
+   "code": "JMBI",
+   "name": "Jambi",
+   "lat": -1.6764,
+   "lon": 103.576
+  },
+  {
+   "code": "MNAI",
+   "name": "Manna Bengkulu",
+   "lat": -4.3605,
+   "lon": 102.9557
+  },
+  {
+   "code": "PMBI",
+   "name": "Palembang Sumatera Selatan",
+   "lat": -2.9024,
+   "lon": 104.6993
+  },
+  {
+   "code": "ABSM",
+   "name": "Argamakmur Bengkulu",
+   "lat": -3.4254,
+   "lon": 102.262
+  },
+  {
+   "code": "BLSM",
+   "name": "Batukuning Lakitan Ulu SumSel",
+   "lat": -3.14,
+   "lon": 102.807
+  },
+  {
+   "code": "BOSM",
+   "name": "Banding Agung Sumatera Selatan",
+   "lat": -4.859,
+   "lon": 104.021
+  },
+  {
+   "code": "LHSM",
+   "name": "Semendo Sumatera Selatan",
+   "lat": -4.178,
+   "lon": 103.574
+  },
+  {
+   "code": "MBSM",
+   "name": "Marga Sakti Seblat Bengkulu",
+   "lat": -3.1344,
+   "lon": 101.8744
+  },
+  {
+   "code": "MKSM",
+   "name": "Muara Sahung Bengkulu",
+   "lat": -4.5288,
+   "lon": 103.3605
+  },
+  {
+   "code": "MTSM",
+   "name": "Muara Dua Sumatera Selatan",
+   "lat": -4.479,
+   "lon": 103.506
+  },
+  {
+   "code": "RMSM",
+   "name": "Rawas Hulu Sumatera Selatan",
+   "lat": -2.623,
+   "lon": 102.762
+  },
+  {
+   "code": "SKSM",
+   "name": "Siulak Mukai Jambi",
+   "lat": -1.9461,
+   "lon": 101.35
+  },
+  {
+   "code": "TMSM",
+   "name": "Teramang Jaya Bengkulu",
+   "lat": -2.7,
+   "lon": 101.446
+  },
+  {
+   "code": "ULSM",
+   "name": "Ulu Musi Sumatera Selatan",
+   "lat": -3.7596,
+   "lon": 102.7985
+  },
+  {
+   "code": "UTSM",
+   "name": "Ulu Talo Bengkulu",
+   "lat": -4.0847,
+   "lon": 102.7463
+  },
+  {
+   "code": "JMSI",
+   "name": "Jangkat Jambi",
+   "lat": -2.6371,
+   "lon": 101.8874
+  },
+  {
+   "code": "LLSI",
+   "name": "Lubuk Linggau Barat SumSel",
+   "lat": -3.2784,
+   "lon": 102.9139
+  },
+  {
+   "code": "PKSI",
+   "name": "Pagar Alam Utara Sumatera Selatan",
+   "lat": -4.0428,
+   "lon": 103.2639
+  },
+  {
+   "code": "BMSI",
+   "name": "Bangko Jambi",
+   "lat": -2.0664,
+   "lon": 102.3154
+  },
+  {
+   "code": "MBBI",
+   "name": "Muara Bungo Jambi",
+   "lat": -1.5406,
+   "lon": 102.0984
+  },
+  {
+   "code": "EGSI",
+   "name": "Enggano Bengkulu",
+   "lat": -5.3524,
+   "lon": 102.2763
+  },
+  {
+   "code": "KRJI",
+   "name": "Kerinci Jambi",
+   "lat": -2.0912,
+   "lon": 101.4619
+  },
+  {
+   "code": "MASI",
+   "name": "Muara Aman Bengkulu",
+   "lat": -3.1415,
+   "lon": 102.2396
+  },
+  {
+   "code": "MKBI",
+   "name": "Muko-Muko Bengkulu Indonesia",
+   "lat": -2.4474,
+   "lon": 101.2396
+  },
+  {
+   "code": "SLSI",
+   "name": "Sarolangun Jambi",
+   "lat": -2.3924,
+   "lon": 102.5927
+  },
+  {
+   "code": "UBSI",
+   "name": "UniB Bengkulu Bengkulu",
+   "lat": -3.7611,
+   "lon": 102.2714
+  },
+  {
+   "code": "LHSI",
+   "name": "Lahat Sumatera Selatan",
+   "lat": -3.8266,
+   "lon": 103.5233
+  },
+  {
+   "code": "MDSI",
+   "name": "Muara Dua Sumatera Selatan",
+   "lat": -4.486,
+   "lon": 104.1782
+  },
+  {
+   "code": "KSI",
+   "name": "Kepahiyang Bengkulu Sumatera",
+   "lat": -3.651,
+   "lon": 102.5929
+  },
+  {
+   "code": "TPI",
+   "name": "Tanjung Pandan Bangka Belitung",
+   "lat": -2.7564,
+   "lon": 107.6534
+  },
+  {
+   "code": "KLSI",
+   "name": "Kotabumi Lampung",
+   "lat": -4.6871,
+   "lon": 104.7317
+  },
+  {
+   "code": "LESM",
+   "name": "Lemong Lampung",
+   "lat": -4.9616,
+   "lon": 103.7124
+  },
+  {
+   "code": "LLSM",
+   "name": "Limau Lampung",
+   "lat": -5.6,
+   "lon": 104.809
+  },
+  {
+   "code": "PPSM",
+   "name": "Pesisir Selatan Lampung",
+   "lat": -5.3181,
+   "lon": 104.0153
+  },
+  {
+   "code": "PSSM",
+   "name": "Pematang Sawah Lampung",
+   "lat": -5.8643,
+   "lon": 104.6954
+  },
+  {
+   "code": "SUSM",
+   "name": "Sekincau Lampung",
+   "lat": -5.0212,
+   "lon": 104.2945
+  },
+  {
+   "code": "PPLI",
+   "name": "Punduh Pedada Lampung",
+   "lat": -5.741,
+   "lon": 105.1448
+  },
+  {
+   "code": "UTSI",
+   "name": "Ulu Belu Lampung",
+   "lat": -5.3125,
+   "lon": 104.5509
+  },
+  {
+   "code": "PSLI",
+   "name": "Rajabasa P Sibesi Lampung",
+   "lat": -5.9373,
+   "lon": 105.51
+  },
+  {
+   "code": "BLSI",
+   "name": "Bandar Lampung Lampung",
+   "lat": -5.3675,
+   "lon": 105.2452
+  },
+  {
+   "code": "KASI",
+   "name": "Kota Agung Lampung",
+   "lat": -5.5236,
+   "lon": 104.496
+  },
+  {
+   "code": "KLI",
+   "name": "Kotabumi Lampung Utara Lampung",
+   "lat": -4.8363,
+   "lon": 104.8705
+  },
+  {
+   "code": "LWLI",
+   "name": "Liwa Lampung Barat Lampung",
+   "lat": -5.0175,
+   "lon": 104.0589
+  },
+  {
+   "code": "LBFI",
+   "name": "Labuhan Bajo Nusa Tenggara Timur",
+   "lat": -8.48,
+   "lon": 119.8921
+  },
+  {
+   "code": "LMNI",
+   "name": "Lembata Nusa Tenggara Timur",
+   "lat": -8.4658,
+   "lon": 123.479
+  },
+  {
+   "code": "RONI",
+   "name": "Rote Nusa Tenggara Timur",
+   "lat": -10.765,
+   "lon": 123.0732
+  },
+  {
+   "code": "BATI",
+   "name": "Baumata Kupang Nusa Tenggara Timur",
+   "lat": -10.206,
+   "lon": 123.6633
+  },
+  {
+   "code": "MMRI",
+   "name": "Maumere Nusa Tengagara Timur",
+   "lat": -8.6357,
+   "lon": 122.2376
+  },
+  {
+   "code": "SOEI",
+   "name": "Soei Nusa Tenggara Timur",
+   "lat": -9.7553,
+   "lon": 124.2672
+  },
+  {
+   "code": "KTTI",
+   "name": "Kolbano Nusa Tenggara Timur",
+   "lat": -10.036,
+   "lon": 124.5163
+  },
+  {
+   "code": "ALKI",
+   "name": "Alor Nusa Tenggara Timur",
+   "lat": -8.1445,
+   "lon": 124.5903
+  },
+  {
+   "code": "ATNI",
+   "name": "Atambua Kab Belu NTT",
+   "lat": -9.0835,
+   "lon": 124.8644
+  },
+  {
+   "code": "EDFI",
+   "name": "Ende Flores Nusa Tenggara Timur",
+   "lat": -8.7497,
+   "lon": 121.6903
+  },
+  {
+   "code": "LRTI",
+   "name": "Larantuka Nusa Tenggara Timur",
+   "lat": -8.2752,
+   "lon": 123
+  },
+  {
+   "code": "SBNI",
+   "name": "Sabu Nusa Tenggara Timur Indonesia",
+   "lat": -10.491,
+   "lon": 121.8457
+  },
+  {
+   "code": "PBCI",
+   "name": "Poigar Sulawesi Utara",
+   "lat": 0.383,
+   "lon": 124.0396
+  },
+  {
+   "code": "KMSI",
+   "name": "Kotamubago Sulawesi Utara",
+   "lat": 0.5745,
+   "lon": 123.8907
+  },
+  {
+   "code": "MGAI",
+   "name": "Melonguane Talud Sulawesi Utara",
+   "lat": 4.0079,
+   "lon": 126.67
+  },
+  {
+   "code": "SGSI",
+   "name": "Sangihe Sulawesi Utara",
+   "lat": 3.686,
+   "lon": 125.5286
+  },
+  {
+   "code": "TMSI",
+   "name": "Tondano Sulawesi Utara",
+   "lat": 1.2948,
+   "lon": 124.92
+  },
+  {
+   "code": "MNI",
+   "name": "Manado Sulawesi Utara Indonesia",
+   "lat": 1.444,
+   "lon": 124.84
+  },
+  {
+   "code": "PLAI",
+   "name": "Plampang Nusa Tenggara Barat",
+   "lat": -8.8275,
+   "lon": 117.7765
+  },
+  {
+   "code": "BYLI",
+   "name": "Bayan Nusa Tenggara Barat",
+   "lat": -8.2273,
+   "lon": 116.4201
+  },
+  {
+   "code": "PBLI",
+   "name": "Pujut Nusa Tenggara Barat",
+   "lat": -8.8218,
+   "lon": 116.2778
+  },
+  {
+   "code": "PDLI",
+   "name": "Pekat Nusa Tenggara Barat",
+   "lat": -8.1037,
+   "lon": 117.8729
+  },
+  {
+   "code": "DBNI",
+   "name": "Dompu Bima Nusa Tenggara Barat",
+   "lat": -8.5019,
+   "lon": 118.3121
+  },
+  {
+   "code": "KLNI",
+   "name": "Mataram Nusa Tenggara Barat",
+   "lat": -8.4219,
+   "lon": 116.0949
+  },
+  {
+   "code": "TWSI",
+   "name": "Taliwang Nusa Tenggara Barat",
+   "lat": -8.7381,
+   "lon": 116.8821
+  },
+  {
+   "code": "IWPI",
+   "name": "Rasiei Papua Barat",
+   "lat": -2.8278,
+   "lon": 134.5357
+  },
+  {
+   "code": "MIPI",
+   "name": "Mimika Baru Papua",
+   "lat": -4.5301,
+   "lon": 136.8935
+  },
+  {
+   "code": "BAKI",
+   "name": "Biak Papua",
+   "lat": -1.1915,
+   "lon": 136.107
+  },
+  {
+   "code": "BKNI",
+   "name": "Bangkinang Riau",
+   "lat": 0.3264,
+   "lon": 101.0396
+  },
+  {
+   "code": "BPSM",
+   "name": "Bayang Sumatera Barat",
+   "lat": -1.1894,
+   "lon": 100.5899
+  },
+  {
+   "code": "LKSM",
+   "name": "Suliki Sumatera Barat",
+   "lat": 0.1847,
+   "lon": 100.6
+  },
+  {
+   "code": "LPSM",
+   "name": "Lengayang Sumatera Barat",
+   "lat": -1.708,
+   "lon": 100.72
+  },
+  {
+   "code": "MPSM",
+   "name": "Mapat Tunggul Sumatera Barat",
+   "lat": 0.5892,
+   "lon": 100.1384
+  },
+  {
+   "code": "RASM",
+   "name": "Ranah Ampek Hulu Tapan SumBar",
+   "lat": -2.1652,
+   "lon": 101.0705
+  },
+  {
+   "code": "SBSM",
+   "name": "Sungai Beremas Sumatera Barat",
+   "lat": 0.1979,
+   "lon": 99.3773
+  },
+  {
+   "code": "SLSM",
+   "name": "Sungai Lasi Sumatera Barat",
+   "lat": -0.831,
+   "lon": 100.653
+  },
+  {
+   "code": "SMSM",
+   "name": "Simpati Sumatera Barat",
+   "lat": 0.0064,
+   "lon": 100.1707
+  },
+  {
+   "code": "SSSM",
+   "name": "Sangir Sumatera Barat",
+   "lat": -1.5642,
+   "lon": 101.2375
+  },
+  {
+   "code": "DDSI",
+   "name": "Dumai Timur Riau",
+   "lat": 1.6677,
+   "lon": 101.4598
+  },
+  {
+   "code": "GTSI",
+   "name": "Gunung Toar Riau",
+   "lat": -0.598,
+   "lon": 101.4887
+  },
+  {
+   "code": "PABI",
+   "name": "Pasaman Sumatera Barat",
+   "lat": 0.1241,
+   "lon": 99.8719
+  },
+  {
+   "code": "RRSI",
+   "name": "Rambah Riau",
+   "lat": 0.841,
+   "lon": 100.346
+  },
+  {
+   "code": "TASI",
+   "name": "Tanjung Raya Sumatera Barat",
+   "lat": -0.2991,
+   "lon": 100.2246
+  },
+  {
+   "code": "JPSI",
+   "name": "Jurai Sumatera Barat",
+   "lat": -1.3416,
+   "lon": 100.5864
+  },
+  {
+   "code": "JASI",
+   "name": "Sangir Balai Janggo Sumatera Barat",
+   "lat": -1.4145,
+   "lon": 101.4583
+  },
+  {
+   "code": "PLSI",
+   "name": "Pangkalan Koto Baru Sumatera Barat",
+   "lat": 0.23729,
+   "lon": 100.5539
+  },
+  {
+   "code": "STSI",
+   "name": "Silaut Pesisir Selatan SumBar",
+   "lat": -2.3887,
+   "lon": 101.0478
+  },
+  {
+   "code": "PDSI",
+   "name": "Unand Padang Sumatera Barat",
+   "lat": -0.9118,
+   "lon": 100.4617
+  },
+  {
+   "code": "PPSI",
+   "name": "Pulau Pagai Sumatera Barat",
+   "lat": -2.766,
+   "lon": 100.01
+  },
+  {
+   "code": "RGRI",
+   "name": "Rengat Riau",
+   "lat": -0.3491,
+   "lon": 102.3338
+  },
+  {
+   "code": "SDSI",
+   "name": "Sungai Dareh Sumatera Barat",
+   "lat": -0.9325,
+   "lon": 101.428
+  },
+  {
+   "code": "SISI",
+   "name": "Pulau Saibi Sumatera Barat",
+   "lat": -1.3265,
+   "lon": 99.0895
+  },
+  {
+   "code": "DSRI",
+   "name": "Dabo Singkep Kepulauan Riau",
+   "lat": -0.4793,
+   "lon": 104.5778
+  },
+  {
+   "code": "PPBI",
+   "name": "Pangkal Pinang Bangka Belitung",
+   "lat": -2.1616,
+   "lon": 106.1364
+  },
+  {
+   "code": "TPRI",
+   "name": "Tanjung Pinang Kepulauan Riau",
+   "lat": 0.92,
+   "lon": 104.32
+  },
+  {
+   "code": "PPI",
+   "name": "Kota Padangpanjang Sumatera Barat",
+   "lat": -0.455,
+   "lon": 100.3968
+  },
+  {
+   "code": "SASI",
+   "name": "Simpang Empat SumBar",
+   "lat": 0.1241,
+   "lon": 99.8754
+  },
+  {
+   "code": "LUWI",
+   "name": "Luwuk Sulawesi Tengah",
+   "lat": -1.0418,
+   "lon": 122.7716
+  },
+  {
+   "code": "TOLI2",
+   "name": "Toli-Toli Sulawesi Tengah",
+   "lat": 1.1214,
+   "lon": 120.7945
+  },
+  {
+   "code": "BDCM",
+   "name": "Banawa Selatan Sulawesi Tengah",
+   "lat": -0.873,
+   "lon": 119.5867
+  },
+  {
+   "code": "BGCM",
+   "name": "Balaesang Sulawesi Tengah",
+   "lat": -0.0804,
+   "lon": 119.858
+  },
+  {
+   "code": "BHCM",
+   "name": "Bahodopi Sulawesi Tengah",
+   "lat": -2.7965,
+   "lon": 122.1259
+  },
+  {
+   "code": "BLCM",
+   "name": "Balaesang Tanjung Sulawesi Tengah",
+   "lat": -0.123,
+   "lon": 119.687
+  },
+  {
+   "code": "BTCM",
+   "name": "Bungku Tengah Sulawesi Tengah",
+   "lat": -2.4768,
+   "lon": 121.9241
+  },
+  {
+   "code": "DOCM",
+   "name": "Donggala Sulawesi Tengah",
+   "lat": -0.6758,
+   "lon": 119.7489
+  },
+  {
+   "code": "LOCM",
+   "name": "Lore Tengah Sulawesi Tengah",
+   "lat": -1.6502,
+   "lon": 120.1825
+  },
+  {
+   "code": "LUCM",
+   "name": "Lore Utara Sulawesi Tengah",
+   "lat": -1.4262,
+   "lon": 120.3225
+  },
+  {
+   "code": "PICM",
+   "name": "Parigi Utara Sulawesi Tengah",
+   "lat": -0.711,
+   "lon": 120.0887
+  },
+  {
+   "code": "RDCM",
+   "name": "Rio Pakava Sulawesi Tengah",
+   "lat": -1.2955,
+   "lon": 119.5524
+  },
+  {
+   "code": "WMCM",
+   "name": "Wita Ponda Sulawesi Tengah",
+   "lat": -2.2162,
+   "lon": 121.622
+  },
+  {
+   "code": "BBCI",
+   "name": "Biau Sulawesi Tengah",
+   "lat": 1.158,
+   "lon": 121.436
+  },
+  {
+   "code": "BGCI",
+   "name": "Balantak Sulawesi Tengah",
+   "lat": -0.8816,
+   "lon": 123.3911
+  },
+  {
+   "code": "POCI",
+   "name": "Poso Pesisir Sulawesi Tengah",
+   "lat": -1.42,
+   "lon": 120.657
+  },
+  {
+   "code": "SDCI",
+   "name": "Sindue Sulawesi Tengah",
+   "lat": -0.4084,
+   "lon": 119.777
+  },
+  {
+   "code": "TPCI",
+   "name": "Taopa Sulawesi Tengah",
+   "lat": 0.4674,
+   "lon": 121.0993
+  },
+  {
+   "code": "APSI",
+   "name": "Ampana Sulawesi Tengah",
+   "lat": -0.9108,
+   "lon": 121.6487
+  },
+  {
+   "code": "MPSI",
+   "name": "Mapaga Donggola Sulawesi Tengah",
+   "lat": 0.3374,
+   "lon": 119.898
+  },
+  {
+   "code": "PCI",
+   "name": "Palu Sulawesi Tengah",
+   "lat": -0.9055,
+   "lon": 119.8367
+  },
+  {
+   "code": "IGBI",
+   "name": "Ingas Denpasar Bali",
+   "lat": -8.818,
+   "lon": 115.146
+  },
+  {
+   "code": "RTBI",
+   "name": "Rangdo Tabanan Negara Bali",
+   "lat": -8.4597,
+   "lon": 114.942
+  },
+  {
+   "code": "DNP",
+   "name": "Denpasar Bali",
+   "lat": -8.6774,
+   "lon": 115.2097
+  },
+  {
+   "code": "SRBI",
+   "name": "Singaraja Bali",
+   "lat": -8.0848,
+   "lon": 115.2126
+  },
+  {
+   "code": "KHK",
+   "name": "Kahang-kahang Karang Asem Bali",
+   "lat": -8.364,
+   "lon": 115.6096
+  },
+  {
+   "code": "BNDI",
+   "name": "Bandaneira P Banda Maluku",
+   "lat": -4.5224,
+   "lon": 129.9045
+  },
+  {
+   "code": "SAUI",
+   "name": "Saumlaki Maluku",
+   "lat": -7.9826,
+   "lon": 131.2988
+  },
+  {
+   "code": "ARMI",
+   "name": "Aru Maluku",
+   "lat": -5.775,
+   "lon": 134.219
+  },
+  {
+   "code": "KKMI",
+   "name": "Kei Kecil Maluku",
+   "lat": -5.693,
+   "lon": 132.7179
+  },
+  {
+   "code": "KTMI",
+   "name": "Kormomolin Maluku",
+   "lat": -7.66,
+   "lon": 131.58
+  },
+  {
+   "code": "NBMI",
+   "name": "Namrole Maluku",
+   "lat": -3.851,
+   "lon": 126.7
+  },
+  {
+   "code": "TLE2",
+   "name": "Tual2 Maluku",
+   "lat": -5.6994,
+   "lon": 132.7395
+  },
+  {
+   "code": "BBJM",
+   "name": "Bubulan Jawa Timur",
+   "lat": -7.326,
+   "lon": 111.8099
+  },
+  {
+   "code": "KPJM",
+   "name": "Kapas Jawa Timur",
+   "lat": -7.1883,
+   "lon": 111.9281
+  },
+  {
+   "code": "SEJI",
+   "name": "Senori Jawa Timur",
+   "lat": -7.0051,
+   "lon": 111.7288
+  },
+  {
+   "code": "NGJI",
+   "name": "Ngawi Jawa Timur",
+   "lat": -7.3676,
+   "lon": 111.4612
+  },
+  {
+   "code": "PCJI",
+   "name": "Pacitan Jawa Timur",
+   "lat": -8.1947,
+   "lon": 111.1771
+  },
+  {
+   "code": "PWJI",
+   "name": "Pagerwojo Jawa Timur",
+   "lat": -8.022,
+   "lon": 111.804
+  },
+  {
+   "code": "SWJI",
+   "name": "Sawahan Jawa Timur",
+   "lat": -7.7349,
+   "lon": 111.7669
+  },
+  {
+   "code": "SNJI",
+   "name": "Sawahan Nganjuk Jawa Timur",
+   "lat": -7.7808,
+   "lon": 111.7591
+  },
+  {
+   "code": "MWPI",
+   "name": "Manokwari Papua Barat",
+   "lat": -0.9258,
+   "lon": 134.0431
+  },
+  {
+   "code": "SIJI",
+   "name": "Sorong Papua Barat",
+   "lat": -0.8691,
+   "lon": 131.2661
+  },
+  {
+   "code": "FAKI",
+   "name": "Fak-Fak Papua Barat",
+   "lat": -2.9192,
+   "lon": 132.265
+  },
+  {
+   "code": "MBPI",
+   "name": "Manimeri Papua Barat",
+   "lat": -2.035,
+   "lon": 133.7322
+  },
+  {
+   "code": "STPI",
+   "name": "Sausapor Papua Barat",
+   "lat": -0.4977,
+   "lon": 132.09
+  },
+  {
+   "code": "TSPI",
+   "name": "Teminabuan Papua Barat",
+   "lat": -1.4733,
+   "lon": 132.0898
+  },
+  {
+   "code": "KMPI",
+   "name": "Kaimana Kaimana Papua Barat",
+   "lat": -3.6617,
+   "lon": 133.7044
+  },
+  {
+   "code": "RAPI",
+   "name": "Raja Ampat Papua Barat",
+   "lat": -0.4102,
+   "lon": 130.8211
+  },
+  {
+   "code": "RKPI",
+   "name": "Ransiki Papua Barat",
+   "lat": -1.5107,
+   "lon": 134.1773
+  },
+  {
+   "code": "SWI",
+   "name": "Sorong Papua Barat",
+   "lat": -0.8628,
+   "lon": 131.2592
+  },
+  {
+   "code": "TNGI",
+   "name": "Tangerang Banten",
+   "lat": -6.172,
+   "lon": 106.647
+  },
+  {
+   "code": "PTJI",
+   "name": "Pondok Aren Banten",
+   "lat": -6.2555,
+   "lon": 106.7488
+  },
+  {
+   "code": "WLJI",
+   "name": "Wonosalam Banten",
+   "lat": -6.831,
+   "lon": 105.8909
+  },
+  {
+   "code": "CGJI",
+   "name": "Cigeulis Pandeglang Banten",
+   "lat": -6.7344,
+   "lon": 108.263
+  },
+  {
+   "code": "SBJI",
+   "name": "Serang Banten",
+   "lat": -6.1117,
+   "lon": 106.1318
+  },
+  {
+   "code": "SADLY",
+   "name": "Tangerang Banten",
+   "lat": -6.5737,
+   "lon": 106.0741
+  },
+  {
+   "code": "TPTI",
+   "name": "Tapaktuan Aceh",
+   "lat": 3.2618,
+   "lon": 97.1774
+  },
+  {
+   "code": "KLSM",
+   "name": "Kluet Utara Aceh",
+   "lat": 3.6579,
+   "lon": 97.37439
+  },
+  {
+   "code": "LISM",
+   "name": "Lingge Isaq Aceh",
+   "lat": 4.479,
+   "lon": 96.787
+  },
+  {
+   "code": "KUSI",
+   "name": "Kluet Utara Aceh",
+   "lat": 3.2211,
+   "lon": 97.3158
+  },
+  {
+   "code": "SSSI",
+   "name": "Subulussalam Aceh",
+   "lat": 2.6748,
+   "lon": 97.9707
+  },
+  {
+   "code": "TNTI",
+   "name": "Ternate Maluku Utara",
+   "lat": 0.7721,
+   "lon": 127.3669
+  },
+  {
+   "code": "GHMI",
+   "name": "Gane Barat Maluku Utara",
+   "lat": -0.356,
+   "lon": 127.88
+  },
+  {
+   "code": "IHMI",
+   "name": "Ibu Maluku Utara",
+   "lat": 1.5075,
+   "lon": 127.55
+  },
+  {
+   "code": "JHMI",
+   "name": "Jailolo Maluku Utara",
+   "lat": 1.0756,
+   "lon": 127.478
+  },
+  {
+   "code": "PMMI",
+   "name": "Pulau Makian Maluku Utara",
+   "lat": 0.372,
+   "lon": 127.4158
+  },
+  {
+   "code": "WBMI",
+   "name": "Weda Barat Maluku Utara",
+   "lat": 0.3275,
+   "lon": 127.854
+  },
+  {
+   "code": "WHMI",
+   "name": "Wasile Maluku Utara",
+   "lat": 1.0825,
+   "lon": 128.132
+  },
+  {
+   "code": "GLMI",
+   "name": "Galela Maluku Utara",
+   "lat": 1.8381,
+   "lon": 127.7879
+  },
+  {
+   "code": "LBMI",
+   "name": "Labuha Maluku Utara",
+   "lat": -0.6379,
+   "lon": 127.5008
+  },
+  {
+   "code": "OBMI",
+   "name": "Pulau OBI Maluku Utara",
+   "lat": -1.3414,
+   "lon": 127.6444
+  },
+  {
+   "code": "MTAI",
+   "name": "Morotai Maluku utara",
+   "lat": 2.198,
+   "lon": 128.2758
+  },
+  {
+   "code": "BYJI",
+   "name": "Banyuwangi Jawa Timur",
+   "lat": -8.214,
+   "lon": 114.3557
+  },
+  {
+   "code": "TBJI",
+   "name": "Tambakboyo Jawa Timur",
+   "lat": -6.8179,
+   "lon": 111.8481
+  },
+  {
+   "code": "MLJM",
+   "name": "Mantup Jawa Timur",
+   "lat": -7.2483,
+   "lon": 112.3379
+  },
+  {
+   "code": "SIJM",
+   "name": "Sidoarjo Jawa Timur",
+   "lat": -7.41,
+   "lon": 112.761
+  },
+  {
+   "code": "WGJM",
+   "name": "Wringianom Jawa Timur",
+   "lat": -7.3833,
+   "lon": 112.5098
+  },
+  {
+   "code": "BAJI",
+   "name": "Socah Jawa Timur",
+   "lat": -7.0905,
+   "lon": 112.7085
+  },
+  {
+   "code": "LUJI",
+   "name": "Lumbang Jawa Timur",
+   "lat": -7.826,
+   "lon": 113.0107
+  },
+  {
+   "code": "ABJI",
+   "name": "Asem Bagus Situbondo Jawa Timur",
+   "lat": -7.7956,
+   "lon": 114.234
+  },
+  {
+   "code": "BLJI",
+   "name": "Banyuglugur Jawa Timur",
+   "lat": -7.7454,
+   "lon": 113.595
+  },
+  {
+   "code": "BWJI",
+   "name": "Bawean Jawa Timur",
+   "lat": -5.8511,
+   "lon": 112.6578
+  },
+  {
+   "code": "GRJI",
+   "name": "Gresik Jawa Timur",
+   "lat": -6.9144,
+   "lon": 112.4794
+  },
+  {
+   "code": "KMMI",
+   "name": "Kalianget Jawa Timur",
+   "lat": -7.0412,
+   "lon": 113.9157
+  },
+  {
+   "code": "PPJI",
+   "name": "Prigen Pasuruan Jawa Timur",
+   "lat": -7.7054,
+   "lon": 112.635
+  },
+  {
+   "code": "PSI",
+   "name": "Parapat Sumatera Utara",
+   "lat": 2.6952,
+   "lon": 98.924
+  },
+  {
+   "code": "ONSM",
+   "name": "Onan Ganjang Sumatera Utara",
+   "lat": 2.1598,
+   "lon": 98.63
+  },
+  {
+   "code": "PLSM",
+   "name": "Sosa Sumatera Utara",
+   "lat": 1.54,
+   "lon": 99.646
+  },
+  {
+   "code": "RSSM",
+   "name": "Ronggurnihuta Sumatera Utara",
+   "lat": 2.5981,
+   "lon": 98.7832
+  },
+  {
+   "code": "SDSM",
+   "name": "Sidikalang Sumatera Utara",
+   "lat": 2.7545,
+   "lon": 98.295
+  },
+  {
+   "code": "SPSM",
+   "name": "Sitellu Tali Urang Julu SumUt",
+   "lat": 2.516,
+   "lon": 98.3737
+  },
+  {
+   "code": "TKSM",
+   "name": "Tiganderket Sumatera Utara",
+   "lat": 3.1374,
+   "lon": 98.3244
+  },
+  {
+   "code": "MTSI",
+   "name": "Manduamas Sumatera Utara",
+   "lat": 2.1527,
+   "lon": 98.2527
+  },
+  {
+   "code": "LDSI",
+   "name": "Laurambong Sumatera Utara",
+   "lat": 2.88948,
+   "lon": 98.160522
+  },
+  {
+   "code": "MNSI",
+   "name": "Mandailing Natal Sumatera Utara",
+   "lat": 0.7955,
+   "lon": 99.5796
+  },
+  {
+   "code": "SBSI",
+   "name": "Sibolga Sumatera Utara",
+   "lat": 1.3988,
+   "lon": 99.431
+  },
+  {
+   "code": "TRSI",
+   "name": "Tarutung Sumatera Utara",
+   "lat": 2.0256,
+   "lon": 98.9594
+  },
+  {
+   "code": "TSI",
+   "name": "Tuntungan Sumatera Utara",
+   "lat": 3.5012,
+   "lon": 98.5645
+  },
+  {
+   "code": "BNTI",
+   "name": "Bajawa Nusa Tenggara Timur",
+   "lat": -8.7881,
+   "lon": 120.9768
+  },
+  {
+   "code": "LMTI",
+   "name": "Langke Rembong Nusa Tenggara Timur",
+   "lat": -8.6011,
+   "lon": 120.4771
+  },
+  {
+   "code": "USTI",
+   "name": "Umbu Ratu Nggay Nusa Tenggara Timur",
+   "lat": -9.6543,
+   "lon": 119.7878
+  },
+  {
+   "code": "BASI",
+   "name": "Baing Waingapu NTT",
+   "lat": -10.218,
+   "lon": 120.5777
+  },
+  {
+   "code": "WBSI",
+   "name": "Waikabubak Nusa Tenggara Timur",
+   "lat": -9.6411,
+   "lon": 119.3911
+  },
+  {
+   "code": "WSI",
+   "name": "Waingapu Nusa Tenggara Timur",
+   "lat": -9.669,
+   "lon": 120.2977
+  },
+  {
+   "code": "YOGI",
+   "name": "Yogyakarta",
+   "lat": -7.8166,
+   "lon": 110.295
+  },
+  {
+   "code": "UGM",
+   "name": "Wanagama Yogyakarta",
+   "lat": -7.9125,
+   "lon": 110.5219
+  },
+  {
+   "code": "GKJM",
+   "name": "Gedangsari Yogyakarta",
+   "lat": -7.8411,
+   "lon": 110.5922
+  },
+  {
+   "code": "SBJM",
+   "name": "Sanden Yogyakarta",
+   "lat": -7.9682,
+   "lon": 110.2661
+  },
+  {
+   "code": "WOJI",
+   "name": "Wonogiri Yogyakarta",
+   "lat": -7.8372,
+   "lon": 110.9236
+  },
+  {
+   "code": "SPSJM",
+   "name": "Serang Panjang Subang Jawa Barat",
+   "lat": -6.6667,
+   "lon": 107.6137
+  },
+  {
+   "code": "BPMJM",
+   "name": "Batumarmar Pamekasan Jawa Timur",
+   "lat": -6.9505,
+   "lon": 113.4922
+  },
+  {
+   "code": "DWIKO",
+   "name": "Panggang Gunung Kidul DIY",
+   "lat": -8.0102,
+   "lon": 110.4142
+  },
+  {
+   "code": "IATSM",
+   "name": "Idi Aceh Timur Aceh",
+   "lat": 4.9241,
+   "lon": 97.7846
+  },
+  {
+   "code": "PSJCM",
+   "name": "Pasimansunggu Selayar SulSel",
+   "lat": -7.06,
+   "lon": 120.6202
+  },
+  {
+   "code": "TBMCM",
+   "name": "Bolaang Mongondow Sulawesi Utara",
+   "lat": 0.714,
+   "lon": 124.59
+  },
+  {
+   "code": "TRIYO",
+   "name": "Sipora Selatan Sumatera Barat",
+   "lat": -2.0602,
+   "lon": 99.5831
+  },
+  {
+   "code": "WUPCM",
+   "name": "Wara Utara Kota Palopo SulSel",
+   "lat": -3.0065,
+   "lon": 120.193
+  },
+  {
+   "code": "PWCM",
+   "name": "Pitumpanua Kab Wajo SulSel",
+   "lat": -3.6739,
+   "lon": 120.4014
+  },
+  {
+   "code": "BBBCM",
+   "name": "Bonto Bahari Bulukumba SulSel",
+   "lat": -5.5772,
+   "lon": 120.4481
+  },
+  {
+   "code": "KJCM",
+   "name": "Kelara Kab Jeneponto SulSel",
+   "lat": -5.5664,
+   "lon": 119.8025
+  },
+  {
+   "code": "RKCM",
+   "name": "Rauta Konawe Sulawesi Tenggara",
+   "lat": -2.94,
+   "lon": 121.581
+  },
+  {
+   "code": "WKCM",
+   "name": "Wolo Kolaka Sulawesi Tenggara",
+   "lat": -3.826,
+   "lon": 121.299
+  },
+  {
+   "code": "UKCM",
+   "name": "Unaaha Konawe Sulawesi Tenggara",
+   "lat": -3.857,
+   "lon": 122.043
+  },
+  {
+   "code": "LKUCM",
+   "name": "Langgikima Konawe Utara SulTenggara",
+   "lat": -3.302,
+   "lon": 122.192
+  },
+  {
+   "code": "TMTMM",
+   "name": "Tehoru Maluku Tengah Maluku",
+   "lat": -3.298,
+   "lon": 129.5305
+  },
+  {
+   "code": "NSBMM",
+   "name": "Seram Barat Maluku",
+   "lat": -3.0828,
+   "lon": 128.2096
+  },
+  {
+   "code": "WSTMM",
+   "name": "Werinama Seram Bagian Timur Maluku",
+   "lat": -3.453,
+   "lon": 129.995
+  },
+  {
+   "code": "NJBM",
+   "name": "Negara Jembrana Bali",
+   "lat": -8.3099,
+   "lon": 114.6171
+  },
+  {
+   "code": "SBBM",
+   "name": "Seririt Buleleng Bali",
+   "lat": -8.2031,
+   "lon": 114.9179
+  },
+  {
+   "code": "SLBFM",
+   "name": "Sekotong Tengah Lombok Barat NTB",
+   "lat": -8.7956,
+   "lon": 115.9336
+  },
+  {
+   "code": "WLTFM",
+   "name": "Wanasaba Lombok Timur NTB",
+   "lat": -8.5182,
+   "lon": 116.5408
+  },
+  {
+   "code": "USFM",
+   "name": "Utan Sumbawa Nusa Tenggara Barat",
+   "lat": -8.412,
+   "lon": 117.1411
+  },
+  {
+   "code": "DBNFM",
+   "name": "Donggo Bima Nusa Tenggara Barat",
+   "lat": -8.424,
+   "lon": 118.595
+  },
+  {
+   "code": "LBNFM",
+   "name": "Lambu Bima Nusa Tenggara Barat",
+   "lat": -8.6018,
+   "lon": 119.0121
+  },
+  {
+   "code": "JSBFM",
+   "name": "Jereweh Sumbawa Barat NTB",
+   "lat": -8.8717,
+   "lon": 116.8164
+  },
+  {
+   "code": "AAFM",
+   "name": "Alor Selatan Alor NTT",
+   "lat": -8.2734,
+   "lon": 124.7237
+  },
+  {
+   "code": "WEFM",
+   "name": "Wewaria Ende Nusa Tenggara Timur",
+   "lat": -8.607,
+   "lon": 121.7179
+  },
+  {
+   "code": "RNFM",
+   "name": "Riung Ngada Nusa Tenggara Timur",
+   "lat": -8.4294,
+   "lon": 121.0262
+  },
+  {
+   "code": "WLFM",
+   "name": "Omesuri Lembata NTT",
+   "lat": -8.5311,
+   "lon": 123.45
+  },
+  {
+   "code": "KMBFM",
+   "name": "Kuwus Manggarai Barat NTT",
+   "lat": -8.5654,
+   "lon": 120.3131
+  },
+  {
+   "code": "PAFM",
+   "name": "Pantar tengah Alor NTT",
+   "lat": -8.3832,
+   "lon": 124.1283
+  },
+  {
+   "code": "WFTFM",
+   "name": "Wulnggitang Flores Timur NTT",
+   "lat": -8.5247,
+   "lon": 122.7104
+  },
+  {
+   "code": "OMBFM",
+   "name": "Golomori Manggarai Barat NTT",
+   "lat": -8.691,
+   "lon": 119.8247
+  },
+  {
+   "code": "SJPM",
+   "name": "Sentani Jayapura Papua",
+   "lat": -2.5698,
+   "lon": 140.5029
+  },
+  {
+   "code": "SKPM",
+   "name": "Senggi Keerom Papua",
+   "lat": -3.4485,
+   "lon": 140.7256
+  },
+  {
+   "code": "AMPM",
+   "name": "Aifat Maybrat Papua Barat",
+   "lat": -1.2675,
+   "lon": 132.4918
+  },
+  {
+   "code": "FKMPM",
+   "name": "Kurik Merauke Papua",
+   "lat": -8.2532,
+   "lon": 140.2665
+  },
+  {
+   "code": "SWPM",
+   "name": "Sidey Manokwari Papua Barat",
+   "lat": -0.8036,
+   "lon": 133.5948
+  }
+ ]
+}

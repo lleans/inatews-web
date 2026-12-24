@@ -1,0 +1,36 @@
+{
+ "state": "found",
+ "gfzId": "gfz2026yfxp",
+ "picks": [
+  {
+   "code": "PLAI",
+   "p": "2026-12-08T01:04:09.060Z",
+   "s": "2026-12-08T01:04:26.360Z",
+   "manual": false
+  },
+  {
+   "code": "UGM",
+   "p": "2026-12-08T01:05:17.490Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "SOEI",
+   "p": "2026-12-08T01:05:38.660Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "BBJI",
+   "p": "2026-12-08T01:05:57.660Z",
+   "s": null,
+   "manual": false
+  },
+  {
+   "code": "LHMI",
+   "p": "2026-12-08T01:09:01.170Z",
+   "s": null,
+   "manual": false
+  }
+ ]
+}

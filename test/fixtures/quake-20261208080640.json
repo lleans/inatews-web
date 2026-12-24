@@ -1,0 +1,936 @@
+{
+ "quake": {
+  "id": "bmg2026xzcq",
+  "bmgId": "bmg2026xzcq",
+  "wibIds": [
+   "20261208080640",
+   "20261208080346"
+  ],
+  "time": "2026-12-08T01:03:46.313Z",
+  "lat": -8.283,
+  "lon": 116.688,
+  "depth": 9.3,
+  "mag": 5,
+  "place": "Sumbawa Region, Indonesia",
+  "placeLang": "en",
+  "reviewed": true,
+  "phases": 144,
+  "felt": "III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima",
+  "tsunami": null,
+  "firstSeen": "2026-12-08T01:06:16.313Z",
+  "updatedAt": "2026-12-08T01:08:46.000Z"
+ },
+ "alerts": [
+  {
+   "wibId": "20261208080640",
+   "subject": "Gempa M>5",
+   "headline": "Info Gempa Mag:5.3, 08-Des-26 08:03:46 WIB, Lok:8.26 LS, 116.69 BT (31 km BaratLaut PULAUPANJANG-NTB), Kedlmn:10 Km ::BMKG",
+   "description": "Telah terjadi gempabumi dengan kekuatan:5.3, lokasi: 31 km BaratLaut PULAUPANJANG-NTB, waktu:08-Des-26 08:03:46 WIB, Gempa ini tidak berpotensi TSUNAMI",
+   "instructions": [
+    "Hati-hati terhadap gempabumi susulan yang mungkin terjadi"
+   ],
+   "area": "31 km BaratLaut PULAUPANJANG-NTB",
+   "potential": "tidak berpotensi TSUNAMI",
+   "felt": null,
+   "sentAt": "2026-12-08T01:06:40.000Z"
+  },
+  {
+   "wibId": "20261208080346",
+   "subject": "Warning Gempa dirasakan",
+   "headline": "Info Gempa dirasakan Mag:5.3, 08-Des-26 08:03:46 WIB, Lok:8.26 LS, 116.69 BT (Pusat gempa berada di laut 31 km barat laut Pulau Panjang), Kedlmn:10 Km ::BMKG",
+   "description": "Telah terjadi gempabumi mag:5.3, lokasi:Pusat gempa berada di laut 31 km barat laut Pulau Panjang, waktu:08-Des-26 08:03:46 WIB, kedlmn:10 Km, gempa ini dirasakan(MMI):III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima",
+   "instructions": [
+    "Hati-hati terhadap gempabumi susulan yang mungkin terjadi"
+   ],
+   "area": "Pusat gempa berada di laut 31 km barat laut Pulau Panjang",
+   "potential": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+   "felt": "III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima",
+   "sentAt": "2026-12-08T01:08:46.000Z"
+  }
+ ],
+ "revisions": [
+  {
+   "at": "2026-12-08T01:05:13.000Z",
+   "minutesAfter": 1.43,
+   "lat": -8.3,
+   "lon": 116.66,
+   "depth": 10,
+   "phases": 18,
+   "magType": null,
+   "mag": null,
+   "magCount": null,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:13.000Z",
+   "minutesAfter": 1.43,
+   "lat": -8.3,
+   "lon": 116.66,
+   "depth": 10,
+   "phases": 18,
+   "magType": "M",
+   "mag": 5.15,
+   "magCount": 14,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:17.000Z",
+   "minutesAfter": 1.5,
+   "lat": -8.3,
+   "lon": 116.66,
+   "depth": 10,
+   "phases": 18,
+   "magType": "M",
+   "mag": 5.17,
+   "magCount": 14,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:22.000Z",
+   "minutesAfter": 1.58,
+   "lat": -8.3,
+   "lon": 116.66,
+   "depth": 10,
+   "phases": 18,
+   "magType": "M",
+   "mag": 5.18,
+   "magCount": 14,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:22.000Z",
+   "minutesAfter": 1.6,
+   "lat": -8.29,
+   "lon": 116.68,
+   "depth": 10,
+   "phases": 25,
+   "magType": "M",
+   "mag": 5.26,
+   "magCount": 19,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:27.000Z",
+   "minutesAfter": 1.66,
+   "lat": -8.29,
+   "lon": 116.68,
+   "depth": 10,
+   "phases": 25,
+   "magType": "M",
+   "mag": 5.26,
+   "magCount": 19,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:32.000Z",
+   "minutesAfter": 1.75,
+   "lat": -8.29,
+   "lon": 116.68,
+   "depth": 10,
+   "phases": 25,
+   "magType": "M",
+   "mag": 5.26,
+   "magCount": 19,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:35.000Z",
+   "minutesAfter": 1.81,
+   "lat": -8.29,
+   "lon": 116.68,
+   "depth": 10,
+   "phases": 25,
+   "magType": "M",
+   "mag": 5.27,
+   "magCount": 19,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:35.000Z",
+   "minutesAfter": 1.81,
+   "lat": -8.27,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 34,
+   "magType": "M",
+   "mag": 5.34,
+   "magCount": 26,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:36.000Z",
+   "minutesAfter": 1.83,
+   "lat": -8.27,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 34,
+   "magType": "M",
+   "mag": 5.34,
+   "magCount": 26,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:42.000Z",
+   "minutesAfter": 1.91,
+   "lat": -8.27,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 34,
+   "magType": "M",
+   "mag": 5.36,
+   "magCount": 26,
+   "manual": false
+  },
+  {
+   "at": "2026-12-08T01:05:45.000Z",
+   "minutesAfter": 1.98,
+   "lat": -8.28,
+   "lon": 116.67,
+   "depth": 10,
+   "phases": 28,
+   "magType": "MLv",
+   "mag": 5.17,
+   "magCount": 17,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:05:47.000Z",
+   "minutesAfter": 2,
+   "lat": -8.28,
+   "lon": 116.67,
+   "depth": 10,
+   "phases": 28,
+   "magType": "M",
+   "mag": 5.24,
+   "magCount": 17,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:05.000Z",
+   "minutesAfter": 2.31,
+   "lat": -8.28,
+   "lon": 116.67,
+   "depth": 10,
+   "phases": 28,
+   "magType": "M",
+   "mag": 5.24,
+   "magCount": 17,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:24.000Z",
+   "minutesAfter": 2.63,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "MLv",
+   "mag": 5.3,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:26.000Z",
+   "minutesAfter": 2.66,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.36,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:29.000Z",
+   "minutesAfter": 2.71,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.32,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:33.000Z",
+   "minutesAfter": 2.78,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.32,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:35.000Z",
+   "minutesAfter": 2.81,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.32,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:38.000Z",
+   "minutesAfter": 2.86,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.33,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:06:47.000Z",
+   "minutesAfter": 3.01,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.33,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:07:04.000Z",
+   "minutesAfter": 3.3,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.34,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:07:11.000Z",
+   "minutesAfter": 3.41,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.35,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:07:14.000Z",
+   "minutesAfter": 3.46,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.35,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:07:23.000Z",
+   "minutesAfter": 3.61,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.35,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:07:33.000Z",
+   "minutesAfter": 3.76,
+   "lat": -8.26,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 59,
+   "magType": "M",
+   "mag": 5.35,
+   "magCount": 37,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:08:44.000Z",
+   "minutesAfter": 4.96,
+   "lat": -8.28,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 121,
+   "magType": "Mw(mB)",
+   "mag": 5.04,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:10:01.000Z",
+   "minutesAfter": 6.23,
+   "lat": -8.28,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 121,
+   "magType": "Mw(mB)",
+   "mag": 5.04,
+   "magCount": 44,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:10:25.000Z",
+   "minutesAfter": 6.63,
+   "lat": -8.28,
+   "lon": 116.69,
+   "depth": 10,
+   "phases": 121,
+   "magType": "mb",
+   "mag": 5.29,
+   "magCount": 48,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:11:29.000Z",
+   "minutesAfter": 7.71,
+   "lat": -8.31,
+   "lon": 116.71,
+   "depth": 10,
+   "phases": 178,
+   "magType": "mb",
+   "mag": 5.2,
+   "magCount": 90,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:13:32.000Z",
+   "minutesAfter": 9.75,
+   "lat": -8.32,
+   "lon": 116.71,
+   "depth": 10,
+   "phases": 178,
+   "magType": "mb",
+   "mag": 5.19,
+   "magCount": 89,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:18:16.000Z",
+   "minutesAfter": 14.5,
+   "lat": -8.32,
+   "lon": 116.71,
+   "depth": 10,
+   "phases": 178,
+   "magType": "mb",
+   "mag": 5.19,
+   "magCount": 89,
+   "manual": true
+  },
+  {
+   "at": "2026-12-08T01:24:20.000Z",
+   "minutesAfter": 20.55,
+   "lat": -8.32,
+   "lon": 116.7,
+   "depth": 10,
+   "phases": 200,
+   "magType": "mb",
+   "mag": 5.22,
+   "magCount": 108,
+   "manual": true
+  }
+ ],
+ "felt": [
+  {
+   "lo": 3,
+   "hi": 3,
+   "places": [
+    "Kab. Lombok Utara",
+    "Kab. Lombok Timur",
+    "Kota Mataram",
+    "Kab. Lombok Barat",
+    "Kab. Sumbawa Barat",
+    "Kab. Sumbawa"
+   ]
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "places": [
+    "Kab. Lombok Tengah",
+    "Bima"
+   ]
+  }
+ ],
+ "shaking": [
+  {
+   "code": "WLTFM",
+   "name": "Wanasaba, Nusa Tenggara Barat",
+   "lat": -8.518,
+   "lon": 116.541,
+   "km": 33.73,
+   "mmi": 4,
+   "pgaEw": 35.5103,
+   "pgaNs": 39.0148,
+   "pgaUd": 13.9091,
+   "site": "D"
+  },
+  {
+   "code": "JSBFM",
+   "name": "Jereweh, Nusa Tenggara Barat",
+   "lat": -8.872,
+   "lon": 116.816,
+   "km": 69.14,
+   "mmi": 3,
+   "pgaEw": 28.4043,
+   "pgaNs": 24.1305,
+   "pgaUd": 3.773,
+   "site": null
+  },
+  {
+   "code": "BYLI",
+   "name": "Bayan, Lombok Utara",
+   "lat": -8.227,
+   "lon": 116.42,
+   "km": 30.79,
+   "mmi": 3,
+   "pgaEw": 9.4972,
+   "pgaNs": 11.2955,
+   "pgaUd": 5.44,
+   "site": "C"
+  },
+  {
+   "code": "LSNI",
+   "name": "Lunyuk, Sumbawa",
+   "lat": -8.96,
+   "lon": 117.18,
+   "km": 94.17,
+   "mmi": 4,
+   "pgaEw": 10.0391,
+   "pgaNs": 10.1763,
+   "pgaUd": 4.7177,
+   "site": null
+  },
+  {
+   "code": "PBLI",
+   "name": "Pujut, Lombok Tengah",
+   "lat": -8.822,
+   "lon": 116.278,
+   "km": 76.82,
+   "mmi": 3,
+   "pgaEw": 5.4978,
+   "pgaNs": 9.4776,
+   "pgaUd": 1.961,
+   "site": "C"
+  },
+  {
+   "code": "SUBE",
+   "name": "STA MET SUMBAWA BESAR",
+   "lat": -8.488,
+   "lon": 117.413,
+   "km": 83.07,
+   "mmi": 4,
+   "pgaEw": 7.3324,
+   "pgaNs": 8.6387,
+   "pgaUd": 4.6726,
+   "site": "D"
+  },
+  {
+   "code": "USFM",
+   "name": "Utan, Nusa Tenggara Barat",
+   "lat": -8.412,
+   "lon": 117.141,
+   "km": 52.43,
+   "mmi": 3,
+   "pgaEw": 4.8177,
+   "pgaNs": 5.0088,
+   "pgaUd": 2.5813,
+   "site": null
+  },
+  {
+   "code": "SLBFM",
+   "name": "Sekotong Tengah, Nusa Tenggara Barat",
+   "lat": -8.796,
+   "lon": 115.934,
+   "km": 101.77,
+   "mmi": 3,
+   "pgaEw": 4.2728,
+   "pgaNs": 4.9333,
+   "pgaUd": 2.3461,
+   "site": "D"
+  },
+  {
+   "code": "CNLN",
+   "name": "ITDC Mandalika",
+   "lat": -8.89,
+   "lon": 116.283,
+   "km": 82.72,
+   "mmi": 2,
+   "pgaEw": 4.2738,
+   "pgaNs": 4.3345,
+   "pgaUd": 2.3108,
+   "site": "C"
+  },
+  {
+   "code": "KBBI",
+   "name": "Kintamani, Bangli",
+   "lat": -8.286,
+   "lon": 115.255,
+   "km": 157.21,
+   "mmi": 3,
+   "pgaEw": 3.4202,
+   "pgaNs": 2.4608,
+   "pgaUd": 1.1544,
+   "site": null
+  },
+  {
+   "code": "KHK",
+   "name": "Kahang-Kahang, Bali",
+   "lat": -8.364,
+   "lon": 115.61,
+   "km": 118.78,
+   "mmi": 2,
+   "pgaEw": 3.2938,
+   "pgaNs": 2.6391,
+   "pgaUd": 1.0114,
+   "site": "C"
+  },
+  {
+   "code": "WBNI",
+   "name": "Wera, Bima",
+   "lat": -8.303,
+   "lon": 118.887,
+   "km": 240.96,
+   "mmi": 2,
+   "pgaEw": 2.0276,
+   "pgaNs": 3.0537,
+   "pgaUd": 1.0182,
+   "site": null
+  },
+  {
+   "code": "MAKBI",
+   "name": "Manggis, Karangasem",
+   "lat": -8.487,
+   "lon": 115.505,
+   "km": 132.12,
+   "mmi": 2,
+   "pgaEw": 2.9723,
+   "pgaNs": 1.8816,
+   "pgaUd": 1.0398,
+   "site": "D"
+  },
+  {
+   "code": "TSNI",
+   "name": "Tarano, Nusa Tenggara Barat",
+   "lat": -8.71,
+   "lon": 118.28,
+   "km": 181.12,
+   "mmi": 3,
+   "pgaEw": 2.2961,
+   "pgaNs": 2.5157,
+   "pgaUd": 0.7889,
+   "site": null
+  },
+  {
+   "code": "RSNI",
+   "name": "Ropang, Sumbawa",
+   "lat": -8.91,
+   "lon": 117.56,
+   "km": 119.28,
+   "mmi": 2,
+   "pgaEw": 1.3808,
+   "pgaNs": 2.4471,
+   "pgaUd": 0.684,
+   "site": null
+  },
+  {
+   "code": "ZALN",
+   "name": "STA MET ZAINUDIN ABDUL MASJID",
+   "lat": -8.766,
+   "lon": 116.279,
+   "km": 71.85,
+   "mmi": 2,
+   "pgaEw": 2.3265,
+   "pgaNs": 2.4314,
+   "pgaUd": 1.3485,
+   "site": null
+  },
+  {
+   "code": "BMNI",
+   "name": "STA MET BIMA",
+   "lat": -8.543,
+   "lon": 118.693,
+   "km": 221.75,
+   "mmi": 3,
+   "pgaEw": 1.8277,
+   "pgaNs": 1.7434,
+   "pgaUd": 1.1172,
+   "site": "E"
+  },
+  {
+   "code": "NKBI",
+   "name": "Nusa Penida, Klungkung",
+   "lat": -8.726,
+   "lon": 115.526,
+   "km": 137.43,
+   "mmi": 2,
+   "pgaEw": 1.4455,
+   "pgaNs": 1.2466,
+   "pgaUd": 0.6556,
+   "site": "A"
+  },
+  {
+   "code": "ESNI",
+   "name": "Empang, Sumbawa",
+   "lat": -8.85,
+   "lon": 117.96,
+   "km": 153.57,
+   "mmi": 2,
+   "pgaEw": 0.8732,
+   "pgaNs": 1.3759,
+   "pgaUd": 0.5713,
+   "site": null
+  },
+  {
+   "code": "TTBR",
+   "name": "REIS Tabanan",
+   "lat": -8.557,
+   "lon": 115.116,
+   "km": 175.5,
+   "mmi": 2,
+   "pgaEw": 0.7203,
+   "pgaNs": 0.8536,
+   "pgaUd": 0.7213,
+   "site": "C"
+  },
+  {
+   "code": "DEMO",
+   "name": "Stasiun Meteorologi Klas I Ngurah Rai Denpasar",
+   "lat": -8.75,
+   "lon": 115.177,
+   "km": 174.32,
+   "mmi": 2,
+   "pgaEw": 0.8457,
+   "pgaNs": 0.7017,
+   "pgaUd": 0.342,
+   "site": null
+  },
+  {
+   "code": "LTNI",
+   "name": "Lombok Timur, Nusa Tenggara Barat",
+   "lat": -8.75,
+   "lon": 116.48,
+   "km": 59.06,
+   "mmi": 2,
+   "pgaEw": 0.7232,
+   "pgaNs": 0.6184,
+   "pgaUd": 0.3753,
+   "site": "B"
+  },
+  {
+   "code": "TEBBI",
+   "name": "Tejakula, Buleleng",
+   "lat": -8.151,
+   "lon": 115.373,
+   "km": 144.76,
+   "mmi": 1,
+   "pgaEw": 0.5615,
+   "pgaNs": 0.6017,
+   "pgaUd": 0.247,
+   "site": null
+  },
+  {
+   "code": "GEBBI",
+   "name": "Gerokgak, Buleleng",
+   "lat": -8.164,
+   "lon": 114.714,
+   "km": 216.92,
+   "mmi": 1,
+   "pgaEw": 0.3861,
+   "pgaNs": 0.4675,
+   "pgaUd": 0.2734,
+   "site": "C"
+  },
+  {
+   "code": "USTI",
+   "name": "Umbu Ratu Nggay, Sumba Tengah",
+   "lat": -9.654,
+   "lon": 119.788,
+   "km": 373.03,
+   "mmi": 1,
+   "pgaEw": 0.2538,
+   "pgaNs": 0.2617,
+   "pgaUd": 0.1098,
+   "site": "C"
+  },
+  {
+   "code": "WBSI",
+   "name": "Waikabubak, Sumba (BMKG)",
+   "lat": -9.641,
+   "lon": 119.391,
+   "km": 333.18,
+   "mmi": 1,
+   "pgaEw": 0.1617,
+   "pgaNs": 0.1333,
+   "pgaUd": 0.1147,
+   "site": "C"
+  },
+  {
+   "code": "PSJCM",
+   "name": "Pasimassungu, Kep. Selayar",
+   "lat": -7.06,
+   "lon": 120.62,
+   "km": 452.27,
+   "mmi": 1,
+   "pgaEw": 0.1254,
+   "pgaNs": 0.1372,
+   "pgaUd": 0.0833,
+   "site": null
+  },
+  {
+   "code": "RTBI",
+   "name": "Rangdo, Negare",
+   "lat": -8.46,
+   "lon": 114.942,
+   "km": 192.8,
+   "mmi": 1,
+   "pgaEw": 0.1245,
+   "pgaNs": 0.0941,
+   "pgaUd": 0.1215,
+   "site": "B"
+  },
+  {
+   "code": "JAGI",
+   "name": "GEOFON Jajag, Java",
+   "lat": -8.47,
+   "lon": 114.152,
+   "km": 279.33,
+   "mmi": 1,
+   "pgaEw": 0.1225,
+   "pgaNs": 0.1235,
+   "pgaUd": 0.0676,
+   "site": "D"
+  },
+  {
+   "code": "KHSSI",
+   "name": "Katala Hamu Lingu, Sumba Timur",
+   "lat": -9.801,
+   "lon": 119.945,
+   "km": 395.49,
+   "mmi": 1,
+   "pgaEw": 0.1225,
+   "pgaNs": 0.0764,
+   "pgaUd": 0.0549,
+   "site": "C"
+  },
+  {
+   "code": "WRJI",
+   "name": "Curahdami, Bondowoso",
+   "lat": -7.811,
+   "lon": 113.746,
+   "km": 327.08,
+   "mmi": 1,
+   "pgaEw": 0.0804,
+   "pgaNs": 0.1107,
+   "pgaUd": 0.0568,
+   "site": "D"
+  },
+  {
+   "code": "BSSI",
+   "name": "Benteng, P.Selayar (BMKG)",
+   "lat": -6.143,
+   "lon": 120.49,
+   "km": 479.85,
+   "mmi": 1,
+   "pgaEw": 0.0461,
+   "pgaNs": 0.0343,
+   "pgaUd": 0.0333,
+   "site": null
+  },
+  {
+   "code": "PPJI",
+   "name": "Tretes, Jawa",
+   "lat": -7.704,
+   "lon": 112.635,
+   "km": 449.87,
+   "mmi": 1,
+   "pgaEw": 0.0206,
+   "pgaNs": 0.0216,
+   "pgaUd": 0.0137,
+   "site": null
+  }
+ ],
+ "focal": {
+  "np1": {
+   "strike": 119.5935005424503,
+   "dip": 22.490279438817524,
+   "rake": 110.43148037298543
+  },
+  "np2": {
+   "strike": 277.6348579522471,
+   "dip": 68.99422426968138,
+   "rake": 81.77614746642621
+  },
+  "mw": 5.05,
+  "depth": 11
+ },
+ "tensor": {
+  "np1": {
+   "strike": 109.3,
+   "dip": 22.9,
+   "rake": 98.9
+  },
+  "np2": {
+   "strike": 279.7,
+   "dip": 67.4,
+   "rake": 86.3
+  },
+  "mw": 5,
+  "depth": 10,
+  "stations": 56,
+  "exponent": 16,
+  "mrr": 2.74,
+  "mtt": -2.5,
+  "mpp": -0.23,
+  "mrt": -2.66,
+  "mrp": 0.35,
+  "mtp": 0.64
+ },
+ "images": [
+  {
+   "kind": "shakemap",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261208080640.mmi.jpg"
+  },
+  {
+   "kind": "shakemap-print",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261208080640_rev/intensity_logo.jpg"
+  },
+  {
+   "kind": "impact",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261208080640_rev/impact_list.jpg"
+  },
+  {
+   "kind": "station-map",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261208080640_rev/loc_map.png"
+  },
+  {
+   "kind": "station-list",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261208080640_rev/stationlist_MMI.jpg"
+  },
+  {
+   "kind": "report",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20261208080640_rev/reports-1.jpg"
+  },
+  {
+   "kind": "tensor",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/mt.bmg2026xzcq.png"
+  }
+ ],
+ "narrativeHtml": "<p><strong>GEMPABUMI TEKTONIK M5,3 DI PULAUPANJANG, NUSA TENGGARA BARAT</strong><br><strong>TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p><br><br>Hari Selasa, 8 Desember 2026, pukul 08:03:46 WIB wilayah Pulau Panjang - Nusa Tenggara Barat diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter update dengan magnitudo <strong>M5,2</strong> pada kedalaman <strong>10 km</strong>. Episenter gempa bumi terletak pada koordinat 8,32° LS; 116,71° BT, atau tepatnya berlokasi di <strong>laut</strong> pada jarak 7 km utara SAMBELIA. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI</strong>.<br><br>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas sesar aktif. Hasil analisis mekanisme sumber menunjukkan bahwa gempabumi memiliki mekanisme sesar naik (<em>thrust fault</em>).<br><br>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:</p>\n<ol>\n<li>III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Kab. Lombok Utara, Kab. Lombok Timur, Kota Mataram, Kab.Lombok Barat, Kab. Sumbawa Barat dan Kab. Sumbawa</li>\n<li>II-III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Lombok Tengah dan Bima</li>\n</ol>\n<p><br>Hingga pukul 08:35 WIB, hasil monitoring BMKG menunjukkan tidak adanya aktivitas gempa bumi susulan (<em>aftershock</em>).<br><br>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat.<br><br>Himbauan kepada masyarakat:<br>1. Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.<br>2. Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.<br><br>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi seperti media sosial @infoBMKG, website www.bmkg.go.id atau https://inatews.bmkg.go.id/, dan Mobile Apps infobmkg atau wrs-bmkg.<br><br>Jakarta, 8 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG<br><br>Dr. WIJAYANTO, S.T., M.Sc.</p>"
+}

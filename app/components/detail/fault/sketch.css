@@ -1,0 +1,6 @@
+/* The two drawings of a movement. */
+.sketch text { font-size: 12px; }
+.sketch .rock { fill: var(--muted); stroke: var(--muted-foreground); stroke-width: 1.2; }
+.sketch .layer { fill: color-mix(in oklab, var(--foreground) 30%, var(--muted)); }
+.sketch .side { fill: var(--foreground); stroke: var(--muted); stroke-width: 3px; paint-order: stroke; font-weight: 700; font-size: 13px; }
+.sketch .moved { transform: translate(var(--dx), var(--dy)); }

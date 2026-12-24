@@ -1,0 +1,41 @@
+/* A gauge on the map: a chip with its height, and water in it as high as the gauge measured; on request a second
+   chip with its name and time. Every colour is in the first rule. */
+.gauge-mark {
+  --paper: #fff;
+  --ink: #0b0f14;
+  --water: #8fc1f5;
+  --edge: light-dark(rgb(11 15 20 / 0.5), rgb(11 15 20 / 0.25));
+  --strong: light-dark(#0b0f14, #8fc1f5);
+  --shadow: 0 1px 5px rgb(11 15 20 / 0.32);
+  width: 0; height: 0; pointer-events: none;
+}
+/* The marks' own order counts among themselves, not against the panels over the map. */
+.maplibregl-canvas-container:has(> .gauge-mark) { isolation: isolate; }
+.quake-map[data-gauge] .maplibregl-canvas { cursor: pointer !important; }
+
+.gauge-mark > * { position: absolute; transition: opacity 0.2s, scale 0.2s var(--ease-entrance, ease-out); }
+.gauge-chip, .gauge-name { height: 21px; display: flex; align-items: center; padding: 0 7px; border-radius: 99px; overflow: hidden; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--edge), var(--shadow); font: 650 12px/1 var(--font-sans, system-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gauge-chip { left: var(--shift); translate: -50% 0; }
+.gauge-chip i { position: absolute; inset: auto 0 0; height: var(--part); background: var(--water); transition: height 0.7s var(--ease-entrance, ease-out); }
+.gauge-chip span { position: relative; }
+.gauge-mark[data-chosen='true'] .gauge-chip { box-shadow: 0 0 0 1.5px var(--strong), var(--shadow); }
+.gauge-tip { left: -4px; width: 8px; height: 6px; background: var(--water); }
+
+.gauge-mark[data-side='above'] .gauge-chip { bottom: 6px; transform-origin: 50% 100%; }
+.gauge-mark[data-side='above'] .gauge-tip { clip-path: polygon(0 0, 100% 0, 50% 100%); bottom: 0.5px; }
+.gauge-mark[data-side='below'] .gauge-chip { top: 6px; transform-origin: 50% 0; }
+.gauge-mark[data-side='below'] .gauge-tip { clip-path: polygon(0 100%, 100% 100%, 50% 0); top: 0.5px; background: var(--paper); }
+.gauge-mark:is([data-side='right'], [data-side='left']) .gauge-chip { top: -10.5px; }
+.gauge-mark:is([data-side='right'], [data-side='left']) .gauge-tip { opacity: 0; }
+
+.gauge-dot { left: -4.5px; top: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px var(--edge), var(--shadow); opacity: 0; }
+.gauge-mark:is([data-as='dot'], [data-as='waiting'], [data-side='right'], [data-side='left']) .gauge-dot { opacity: 1; }
+.gauge-mark[data-as='waiting']:not([data-named='true']) .gauge-dot { opacity: 0.45; }
+/* only a recording: a ring, unlike the dot of a gauge that waits for room */
+.gauge-mark[data-as='recording'] .gauge-dot { opacity: 1; background: var(--ink); box-shadow: inset 0 0 0 2px var(--paper), 0 0 0 1px var(--edge), var(--shadow); left: -5.5px; top: -5.5px; width: 11px; height: 11px; }
+.gauge-mark:not([data-as='chip']) :is(.gauge-chip, .gauge-tip) { opacity: 0; scale: 0.5; }
+.gauge-mark[data-as='hidden'] { visibility: hidden; }
+/* the name lies over other chips: hence the deeper shadow */
+.gauge-name { left: var(--name-x); top: var(--name-y); padding: 0 9px; box-shadow: 0 0 0 1px var(--edge), 0 3px 12px rgb(11 15 20 / 0.45); opacity: 0; translate: 0 4px; transition: opacity 0.16s, translate 0.16s var(--ease-entrance, ease-out); }
+.gauge-mark[data-named='true'] .gauge-name { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .gauge-mark *, .gauge-chip i { transition: none !important; } }

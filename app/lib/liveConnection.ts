@@ -1,0 +1,83 @@
+/* One WebSocket that keeps itself open: reconnects with backoff and jitter, and notices when a
+   connection has gone quiet without closing (common on phones that change network). */
+
+import type { LiveMessage } from '~/types/api'
+
+const FIRST_WAIT = 1000
+const LONGEST_WAIT = 30e3
+/** A socket that is refused again and again, as when the feed is full, is asked for less often. */
+const LONGEST_RECONNECT = 60e3
+const PING_EVERY = 25e3
+const PONG_WITHIN = 10e3
+
+/** Wait before attempt n (0, 1, 2…): doubles up to `longest`, and half of it is random so that
+    thousands of pages do not all come back in the same second. */
+export function backoff(attempt: number, random = Math.random(), longest = LONGEST_WAIT): number {
+  const wait = Math.min(longest, FIRST_WAIT * 2 ** attempt)
+  return wait / 2 + (wait / 2) * random
+}
+
+interface Handlers {
+  onMessage: (message: LiveMessage) => void
+  /** true once the socket is open, false as soon as it is lost. */
+  onOpen: (open: boolean) => void
+}
+
+export function connectLive(url: string, { onMessage, onOpen }: Handlers) {
+  let socket: WebSocket | null = null
+  let attempt = 0
+  let retry: ReturnType<typeof setTimeout> | undefined
+  let ping: ReturnType<typeof setInterval> | undefined
+  let pong: ReturnType<typeof setTimeout> | undefined
+  let closed = false
+
+  function drop() {
+    clearTimeout(retry)
+    clearInterval(ping)
+    clearTimeout(pong)
+    const old = socket
+    socket = null
+    old?.close()
+  }
+
+  function lost() {
+    drop()
+    onOpen(false)
+    if (!closed) retry = setTimeout(open, backoff(attempt++, Math.random(), LONGEST_RECONNECT))
+  }
+
+  function open() {
+    drop()
+    const mine = socket = new WebSocket(url)
+    const current = (fn: () => void) => () => { if (socket === mine) fn() }
+    mine.onopen = current(() => {
+      attempt = 0
+      onOpen(true)
+      ping = setInterval(() => {
+        mine.send('ping')
+        clearTimeout(pong)
+        pong = setTimeout(lost, PONG_WITHIN)
+      }, PING_EVERY)
+    })
+    mine.onclose = current(lost)
+    mine.onmessage = (event: MessageEvent<string>) => {
+      if (socket !== mine) return
+      clearTimeout(pong)
+      if (event.data !== 'pong') onMessage(JSON.parse(event.data) as LiveMessage)
+    }
+  }
+
+  open()
+  return {
+    /** The network or the tab came back: do not sit out the rest of a long wait. */
+    wake() {
+      if (closed || socket?.readyState === WebSocket.OPEN) return
+      attempt = 0
+      open()
+    },
+    close() {
+      closed = true
+      drop()
+    },
+  }
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+/* The panel stands beside the map on wide screens and on a phone held sideways, as in lib/layout.ts.
+   Otherwise the two are stacked. */
+@custom-variant side {
+  @media (width >= 64rem), (orientation: landscape) and (height < 32rem) { @slot; }
+}
+@custom-variant stacked {
+  @media not ((width >= 64rem) or ((orientation: landscape) and (height < 32rem))) { @slot; }
+}
+
+/* Tokens follow the owner's radar app, plus the meanings an earthquake page needs. */
+@theme inline {
+  --radius-lg: var(--round-small);
+  --radius-xl: var(--round-card);
+  --radius-2xl: var(--round-panel);
+  --radius-3xl: var(--round-panel);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+
+  /* Red is for danger only: a tsunami warning, damaging shaking, no connection. What is merely strong
+     or changed wears the amber of the depth steps (lib/depth.ts). `-solid` carries its `-ink`. */
+  --color-hot: var(--hot);
+  --color-hot-solid: var(--hot-solid);
+  --color-warm: var(--warm);
+  --color-warm-solid: var(--warm-solid);
+  --color-ok: var(--ok);
+  /* The station the first wave reached first, and nothing else (lib/map/style.ts). */
+  --color-first: var(--first);
+
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-sheet='min'] { --low-sheet: max(30dvh, 160px); }
+:root {
+  --low-sheet: max(40dvh, 208px); /* what the sheet covers on a phone; the same as lowSheet() in lib/layout.ts */
+  color-scheme: light;
+  /* Corners, all set here: rows and small buttons, cards and notes, panels and the phone sheet, and square boxes. */
+  --round-small: 12px;
+  --round-card: 18px;
+  --round-panel: 26px;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.96 0.001 286.375);
+  --muted-foreground: oklch(0.48 0.012 286.415);
+  --border: oklch(0.9 0.002 286.375);
+  --ring: oklch(0.45 0.05 265);
+  --hot: oklch(0.52 0.21 27.3);
+  --hot-solid: oklch(0.55 0.22 27.3);
+  --warm: #863e02;
+  --warm-solid: #d37812;
+  --ok: oklch(0.48 0.12 152);
+  --first: #8b3ff0;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --muted: oklch(0.2 0 0);
+  --first: #a970ff;
+  --muted-foreground: oklch(0.72 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --ring: oklch(0.75 0 0);
+  --hot: oklch(0.72 0.19 24);
+  --hot-solid: oklch(0.57 0.22 27.3);
+  --warm: #ffcb70;
+  --warm-solid: #c38323;
+  --ok: oklch(0.78 0.15 152);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html, body { height: 100%; overflow: hidden; background: var(--background); overscroll-behavior: none; }
+  body { color: var(--foreground); -webkit-tap-highlight-color: transparent; }
+  button, a, summary, [role='button'] { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+/* Where the browser can draw them, those corners are squircles, which need about twice the radius to
+   look as round. `rounded-full` and the smallest corners keep their ordinary shape. */
+@utility squircle { corner-shape: squircle; }
+@supports (corner-shape: squircle) {
+  :root {
+    --round-small: 20px;
+    --round-card: 32px;
+    --round-panel: 46px;
+  }
+  :is([class*='rounded-lg'], [class*='rounded-xl'], [class*='rounded-l-xl'], [class*='rounded-r-xl'], [class*='rounded-2xl'], [class*='rounded-t-3xl']) { corner-shape: squircle; }
+}
+
+/* The floating surface everything over the map sits on. */
+@utility surface {
+  @apply border border-border bg-card text-card-foreground shadow-xl lg:bg-card/90 lg:backdrop-blur-xl;
+}
+
+/* The only text sizes inside a quake's tabs. Muted belongs to captions. */
+@utility t-figure { @apply text-[22px] font-semibold leading-tight tracking-tight tabular-nums lg:text-[28px]; }
+@utility t-body { @apply text-[15px] leading-normal; }
+@utility t-caption { @apply text-[13px] leading-snug text-muted-foreground; }
+
+@layer components {
+  .eyebrow { @apply text-[11px] font-medium text-muted-foreground; }
+  /* Names where a block of facts comes from. */
+  .source { @apply text-[11px] leading-relaxed text-muted-foreground; }
+}
+
+/* A reader who asked for less motion gets the end state at once. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

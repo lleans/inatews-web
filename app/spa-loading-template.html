@@ -1,0 +1,9 @@
+<style>
+  .boot { position: fixed; inset: 0; background: #fbfbfa; color: #52525b; font: 13px ui-sans-serif, system-ui, sans-serif; }
+  .boot div { position: absolute; right: 16px; top: 16px; bottom: 16px; width: 420px; border-radius: 26px; background: #fff; border: 1px solid #e4e4e7; padding: 24px; box-sizing: border-box; }
+  .dark .boot { background: #1f2124; color: #a1a1aa; }
+  .dark .boot div { background: #000; border-color: #ffffff24; }
+  @media (width < 1024px) { .boot div { inset: 50dvh 0 0; width: auto; border-radius: 26px 26px 0 0; } }
+  @supports (corner-shape: squircle) { .boot div { corner-shape: squircle; border-radius: 46px; } @media (width < 1024px) { .boot div { border-radius: 46px 46px 0 0; } } }
+</style>
+<div class="boot"><div role="status">Loading the latest earthquakes…</div></div>

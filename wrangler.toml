@@ -1,0 +1,8 @@
+# Cloudflare Pages, static files only.
+# Build command: npm run build    Output: .output/public
+name = "inatews-web"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = ".output/public"
+
+[vars]
+NODE_VERSION = "22"

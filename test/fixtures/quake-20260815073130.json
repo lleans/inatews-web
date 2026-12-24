@@ -1,0 +1,1086 @@
+{
+ "quake": {
+  "id": "20260815073130",
+  "bmgId": "bmg2026pwtr",
+  "wibIds": [
+   "20260815073130",
+   "20260815070532",
+   "20260815064918",
+   "20260815062839",
+   "20260815054948",
+   "20260815050954",
+   "20260815050037"
+  ],
+  "time": "2026-08-14T21:58:24.000Z",
+  "lat": -8.41,
+  "lon": 121.39,
+  "depth": 15.0,
+  "mag": 7.7,
+  "place": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+  "placeLang": "id",
+  "reviewed": null,
+  "phases": null,
+  "felt": null,
+  "tsunami": {
+   "subject": "Warning Tsunami PD-4",
+   "headline": "Peringatan Dini TSUNAMI yang disebabkan oleh gempa Mag:7.7, 15-Agu-26 04:58:24 WIB, dinyatakan telah berakhir::BMKG",
+   "ended": true
+  },
+  "firstSeen": "2026-08-14T22:00:54.000Z",
+  "updatedAt": "2026-08-15T00:31:30.000Z"
+ },
+ "alerts": [
+  {
+   "wibId": "20260815073130",
+   "subject": "Warning Tsunami PD-4",
+   "headline": "Peringatan Dini TSUNAMI yang disebabkan oleh gempa Mag:7.7, 15-Agu-26 04:58:24 WIB, dinyatakan telah berakhir::BMKG",
+   "description": "Peringatan Dini TSUNAMI yang disebabkan oleh gempa Mag:7.7, lokasi: 30 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:24 WIB, dinyatakan telah berakhir, demikian informasi terakhir disampaikan oleh Sistem Peringatan Dini Tsunami Indonesia,kecuali ada informasi baru",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-15T00:31:30.000Z"
+  },
+  {
+   "wibId": "20260815070532",
+   "subject": "Warning Tsunami PD-3.4",
+   "headline": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa Mag:7.7 (30 km TimurLaut MBAY-NAGEKEO-NTT), telah terdeteksi di  BAKALANG-ALOR(05:41WIB)0.14m, BAUBAU(05:47WIB)0.30m, BULUKUMBA(05:58WIB)0.54m, DOMPU(05:29WIB)0.17m, FLORESTIMUR(05:24WIB)0.25m, KOLAKA(06:27WIB)0.23m, LABUANBAJO(05:26WIB)0.36m, MAUROLE-ENDE(05:27WIB)0.94m, PELABUHANKEWAPANTE-SIKKA(05:16WIB)0.38m, SIKKA(05:03WIB)0.19m::BMKG",
+   "description": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa dengan kekuatan:7.7, lokasi: 30 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:24 WIB, telah terdeteksi di  BAKALANG-ALOR(05:41WIB)0.14m, BAUBAU(05:47WIB)0.30m, BULUKUMBA(05:58WIB)0.54m, DOMPU(05:29WIB)0.17m, FLORESTIMUR(05:24WIB)0.25m, KOLAKA(06:27WIB)0.23m, LABUANBAJO(05:26WIB)0.36m, MAUROLE-ENDE(05:27WIB)0.94m, PELABUHANKEWAPANTE-SIKKA(05:16WIB)0.38m, SIKKA(05:03WIB)0.19m",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-15T00:05:32.000Z"
+  },
+  {
+   "wibId": "20260815064918",
+   "subject": "Warning Tsunami PD-3.3",
+   "headline": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa Mag:7.7 (30 km TimurLaut MBAY-NAGEKEO-NTT), telah terdeteksi di  BAKALANG-ALOR(05:41WIB)0.14m, BAUBAU(05:47WIB)0.30m, BULUKUMBA(05:58WIB)0.54m, DOMPU(05:29WIB)0.17m, FLORESTIMUR(05:24WIB)0.25m, LABUANBAJO(05:26WIB)0.36m, MAUROLE-ENDE(05:27WIB)0.94m, PELABUHANKEWAPANTE-SIKKA(05:16WIB)0.38m, SIKKA(05:03WIB)0.19m::BMKG",
+   "description": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa dengan kekuatan:7.7, lokasi: 30 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:24 WIB, telah terdeteksi di  BAKALANG-ALOR(05:41WIB)0.14m, BAUBAU(05:47WIB)0.30m, BULUKUMBA(05:58WIB)0.54m, DOMPU(05:29WIB)0.17m, FLORESTIMUR(05:24WIB)0.25m, LABUANBAJO(05:26WIB)0.36m, MAUROLE-ENDE(05:27WIB)0.94m, PELABUHANKEWAPANTE-SIKKA(05:16WIB)0.38m, SIKKA(05:03WIB)0.19m",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-14T23:49:18.000Z"
+  },
+  {
+   "wibId": "20260815062839",
+   "subject": "Warning Tsunami PD-3.2",
+   "headline": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa Mag:7.7 (30 km TimurLaut MBAY-NAGEKEO-NTT), telah terdeteksi di  BAKALANG-ALOR(05:41WIB)0.14m, DOMPU(05:29WIB)0.17m, FLORESTIMUR(05:24WIB)0.25m, LABUANBAJO(05:26WIB)0.36m, MAUROLE-ENDE(05:27WIB)0.94m, PELABUHANKEWAPANTE-SIKKA(05:16WIB)0.38m, SIKKA(05:03WIB)0.19m::BMKG",
+   "description": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa dengan kekuatan:7.7, lokasi: 30 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:24 WIB, telah terdeteksi di  BAKALANG-ALOR(05:41WIB)0.14m, DOMPU(05:29WIB)0.17m, FLORESTIMUR(05:24WIB)0.25m, LABUANBAJO(05:26WIB)0.36m, MAUROLE-ENDE(05:27WIB)0.94m, PELABUHANKEWAPANTE-SIKKA(05:16WIB)0.38m, SIKKA(05:03WIB)0.19m",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-14T23:28:39.000Z"
+  },
+  {
+   "wibId": "20260815054948",
+   "subject": "Warning Tsunami PD-3.1",
+   "headline": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa Mag:7.7 (30 km TimurLaut MBAY-NAGEKEO-NTT), telah terdeteksi di  DOMPU(05:29WIB)0.17m, LABUANBAJO(05:26WIB)0.36m, SIKKA(05:03WIB)0.19m::BMKG",
+   "description": "Pemutakhiran Peringatan Dini, Tsunami akibat gempa dengan kekuatan:7.7, lokasi: 30 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:24 WIB, telah terdeteksi di  DOMPU(05:29WIB)0.17m, LABUANBAJO(05:26WIB)0.36m, SIKKA(05:03WIB)0.19m",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-14T22:49:48.000Z"
+  },
+  {
+   "wibId": "20260815050954",
+   "subject": "Warning Tsunami PD-2",
+   "headline": "Pemutakhiran Peringatan Dini Tsunami untuk wilayah: NTB, NTT, SULSEL, SULTRA, Gempa Mag:7.7, 15-Agu-26 04:58:24 WIB, Lok:8.41 LS, 121.39 BT (30 km TimurLaut MBAY-NAGEKEO-NTT), Kedlmn:15 Km ::BMKG",
+   "description": "Pemutakhiran Peringatan Dini Tsunami, telah terjadi gempabumi dengan kekuatan:7.7, lokasi: 30 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:24 WIB,  berpotensi Tsunami di wilayah: NTB, NTT, SULSEL, SULTRA",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "30 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-14T22:09:54.000Z"
+  },
+  {
+   "wibId": "20260815050037",
+   "subject": "Warning Tsunami PD-1",
+   "headline": "Peringatan Dini Tsunami untuk wilayah: NTT, Gempa Mag:7.0, 15-Agu-26 04:58:23 WIB, Lok:8.33 LS, 121.32 BT (38 km TimurLaut MBAY-NAGEKEO-NTT), Kedlmn:10 Km ::BMKG",
+   "description": "Peringatan Dini Tsunami, telah terjadi gempabumi dengan kekuatan:7.0, lokasi: 38 km TimurLaut MBAY-NAGEKEO-NTT, waktu:15-Agu-26 04:58:23 WIB,  berpotensi Tsunami di wilayah: NTT",
+   "instructions": [
+    "Ikuti arahan peringatan dini TSUNAMI dari BPBD, BNPB dan BMKG",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Awas\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi menyeluruh",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Siaga\" diharap memperhatikan dan segera mengarahkan masyarakat untuk melakukan evakuasi",
+    "Pemerintah Propinsi/Kab/Kota yang berada pada status \"Waspada\" diharap memperhatikan dan segera mengarahkan masyarakat untuk menjauhi pantai dan tepian sungai"
+   ],
+   "area": "38 km TimurLaut MBAY-NAGEKEO-NTT",
+   "potential": "Potensi TSUNAMI untuk diteruskan pada masyarakat",
+   "felt": null,
+   "sentAt": "2026-08-14T22:00:37.000Z"
+  }
+ ],
+ "revisions": [
+  {
+   "at": "2026-08-14T22:01:42.000Z",
+   "minutesAfter": 3.3,
+   "lat": -8.35,
+   "lon": 121.37,
+   "depth": 10.0,
+   "phases": 91,
+   "magType": null,
+   "mag": null,
+   "magCount": null,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:01:42.000Z",
+   "minutesAfter": 3.3,
+   "lat": -8.35,
+   "lon": 121.37,
+   "depth": 10.0,
+   "phases": 91,
+   "magType": "M",
+   "mag": 7.7,
+   "magCount": 67,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:01:45.000Z",
+   "minutesAfter": 3.35,
+   "lat": -8.35,
+   "lon": 121.37,
+   "depth": 10.0,
+   "phases": 91,
+   "magType": "M",
+   "mag": 7.71,
+   "magCount": 67,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:01:50.000Z",
+   "minutesAfter": 3.43,
+   "lat": -8.35,
+   "lon": 121.37,
+   "depth": 10.0,
+   "phases": 91,
+   "magType": "M",
+   "mag": 7.73,
+   "magCount": 68,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:02:52.000Z",
+   "minutesAfter": 4.45,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "MLv",
+   "mag": 7.25,
+   "magCount": 62,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:02:56.000Z",
+   "minutesAfter": 4.51,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "MLv",
+   "mag": 7.25,
+   "magCount": 62,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:02:57.000Z",
+   "minutesAfter": 4.53,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "M",
+   "mag": 7.75,
+   "magCount": 100,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:02:57.000Z",
+   "minutesAfter": 4.53,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "M",
+   "mag": 7.75,
+   "magCount": 100,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:03:58.000Z",
+   "minutesAfter": 5.56,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "M",
+   "mag": 7.74,
+   "magCount": 100,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:04:15.000Z",
+   "minutesAfter": 5.83,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "M",
+   "mag": 7.74,
+   "magCount": 100,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:05:16.000Z",
+   "minutesAfter": 6.86,
+   "lat": -8.36,
+   "lon": 121.38,
+   "depth": 10.0,
+   "phases": 134,
+   "magType": "M",
+   "mag": 7.74,
+   "magCount": 100,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:05:55.000Z",
+   "minutesAfter": 7.5,
+   "lat": -8.41,
+   "lon": 121.39,
+   "depth": 15.0,
+   "phases": 238,
+   "magType": "MLv",
+   "mag": 7.27,
+   "magCount": 62,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:05:55.000Z",
+   "minutesAfter": 7.51,
+   "lat": -8.41,
+   "lon": 121.39,
+   "depth": 15.0,
+   "phases": 238,
+   "magType": "M",
+   "mag": 7.63,
+   "magCount": 153,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:06:27.000Z",
+   "minutesAfter": 8.03,
+   "lat": -8.41,
+   "lon": 121.39,
+   "depth": 15.0,
+   "phases": 238,
+   "magType": "M",
+   "mag": 7.63,
+   "magCount": 153,
+   "manual": true
+  },
+  {
+   "at": "2026-08-14T22:24:46.000Z",
+   "minutesAfter": 26.35,
+   "lat": -8.41,
+   "lon": 121.39,
+   "depth": 15.0,
+   "phases": 238,
+   "magType": "M",
+   "mag": 7.63,
+   "magCount": 153,
+   "manual": true
+  }
+ ],
+ "felt": [],
+ "shaking": [
+  {
+   "code": "KMBFM",
+   "name": "Kuwus, Manggarai Barat",
+   "lat": -8.565,
+   "lon": 120.313,
+   "km": 90.8,
+   "mmi": 7,
+   "pgaEw": 506.2014,
+   "pgaNs": 622.7998,
+   "pgaUd": 239.0357,
+   "site": null
+  },
+  {
+   "code": "RMNN",
+   "name": "STASIUN METEOROLOGI RUTENG",
+   "lat": -8.598,
+   "lon": 120.478,
+   "km": 75.23,
+   "mmi": 8,
+   "pgaEw": 549.6595,
+   "pgaNs": 417.4418,
+   "pgaUd": 479.5179,
+   "site": null
+  },
+  {
+   "code": "LMTI",
+   "name": "Langke Rembong, Manggarai",
+   "lat": -8.601,
+   "lon": 120.477,
+   "km": 75.39,
+   "mmi": 8,
+   "pgaEw": 432.6308,
+   "pgaNs": 486.2299,
+   "pgaUd": 344.0956,
+   "site": null
+  },
+  {
+   "code": "WBNI",
+   "name": "Wera, Bima",
+   "lat": -8.303,
+   "lon": 118.887,
+   "km": 242.41,
+   "mmi": 6,
+   "pgaEw": 263.521,
+   "pgaNs": 380.9515,
+   "pgaUd": 85.0238,
+   "site": null
+  },
+  {
+   "code": "RNFM",
+   "name": "Riung, Ngada",
+   "lat": -8.429,
+   "lon": 121.026,
+   "km": 26.51,
+   "mmi": 6,
+   "pgaEw": 265.9945,
+   "pgaNs": 340.8822,
+   "pgaUd": 239.2494,
+   "site": null
+  },
+  {
+   "code": "NANFI",
+   "name": "Nangaroro, Nagekeo",
+   "lat": -8.761,
+   "lon": 121.302,
+   "km": 26.58,
+   "mmi": 6,
+   "pgaEw": 183.7647,
+   "pgaNs": 175.8169,
+   "pgaUd": 107.7735,
+   "site": null
+  },
+  {
+   "code": "KOMFI",
+   "name": "Komodo, Manggarai Barat",
+   "lat": -8.536,
+   "lon": 119.547,
+   "km": 170.74,
+   "mmi": 6,
+   "pgaEw": 160.3251,
+   "pgaNs": 180.4641,
+   "pgaUd": 85.6481,
+   "site": null
+  },
+  {
+   "code": "LEMFI",
+   "name": "Lembor, Manggarai Barat",
+   "lat": -8.707,
+   "lon": 120.172,
+   "km": 107.77,
+   "mmi": 6,
+   "pgaEw": 155.8866,
+   "pgaNs": 95.8175,
+   "pgaUd": 110.9193,
+   "site": null
+  },
+  {
+   "code": "PBNI",
+   "name": "Parado, Bima",
+   "lat": -8.79,
+   "lon": 118.57,
+   "km": 279.55,
+   "mmi": 7,
+   "pgaEw": 74.0586,
+   "pgaNs": 142.4303,
+   "pgaUd": 47.6888,
+   "site": null
+  },
+  {
+   "code": "WFTFM",
+   "name": "Staation Wulanggitang, Flores Timur",
+   "lat": -8.525,
+   "lon": 122.71,
+   "km": 115.14,
+   "mmi": 5,
+   "pgaEw": 97.0749,
+   "pgaNs": 137.9654,
+   "pgaUd": 65.1827,
+   "site": null
+  },
+  {
+   "code": "MMRI",
+   "name": "GEOFON Maumere, Flores",
+   "lat": -8.636,
+   "lon": 122.238,
+   "km": 70.06,
+   "mmi": 6,
+   "pgaEw": 134.7363,
+   "pgaNs": 100.0796,
+   "pgaUd": 49.4381,
+   "site": null
+  },
+  {
+   "code": "BNTI",
+   "name": "Bajawa, Ngada",
+   "lat": -8.788,
+   "lon": 120.977,
+   "km": 41.66,
+   "mmi": 6,
+   "pgaEw": 132.9546,
+   "pgaNs": 127.9449,
+   "pgaUd": 48.4345,
+   "site": null
+  },
+  {
+   "code": "LBNFM",
+   "name": "Lambu, Nusa Tenggara Barat",
+   "lat": -8.602,
+   "lon": 119.012,
+   "km": 229.24,
+   "mmi": 5,
+   "pgaEw": 99.6895,
+   "pgaNs": 84.5544,
+   "pgaUd": 42.4928,
+   "site": null
+  },
+  {
+   "code": "LBFI",
+   "name": "Labuhan Bajo China",
+   "lat": -8.48,
+   "lon": 119.892,
+   "km": 133.52,
+   "mmi": 6,
+   "pgaEw": 67.4318,
+   "pgaNs": 75.4629,
+   "pgaUd": 48.2699,
+   "site": null
+  },
+  {
+   "code": "BNSN",
+   "name": "BPBD KOTA BIMA",
+   "lat": -8.466,
+   "lon": 118.76,
+   "km": 256.06,
+   "mmi": 5,
+   "pgaEw": 66.0687,
+   "pgaNs": 74.0919,
+   "pgaUd": 15.7221,
+   "site": null
+  },
+  {
+   "code": "WSI",
+   "name": "Waingapu, JISNET Indonesia",
+   "lat": -9.669,
+   "lon": 120.298,
+   "km": 152.3,
+   "mmi": 5,
+   "pgaEw": 45.4573,
+   "pgaNs": 41.1159,
+   "pgaUd": 19.1071,
+   "site": null
+  },
+  {
+   "code": "BMNI",
+   "name": "STA MET BIMA",
+   "lat": -8.543,
+   "lon": 118.693,
+   "km": 263.67,
+   "mmi": 5,
+   "pgaEw": 42.3742,
+   "pgaNs": 34.791,
+   "pgaUd": 21.461,
+   "site": "E"
+  },
+  {
+   "code": "USTI",
+   "name": "Umbu Ratu Nggay, Sumba Tengah",
+   "lat": -9.654,
+   "lon": 119.788,
+   "km": 191.05,
+   "mmi": 5,
+   "pgaEw": 37.2635,
+   "pgaNs": 41.0179,
+   "pgaUd": 17.7155,
+   "site": "C"
+  },
+  {
+   "code": "LSNI",
+   "name": "Lunyuk, Sumbawa",
+   "lat": -8.96,
+   "lon": 117.18,
+   "km": 433.46,
+   "mmi": 5,
+   "pgaEw": 24.6588,
+   "pgaNs": 32.5889,
+   "pgaUd": 12.2049,
+   "site": null
+  },
+  {
+   "code": "SUBE",
+   "name": "STA MET SUMBAWA BESAR",
+   "lat": -8.488,
+   "lon": 117.413,
+   "km": 404.15,
+   "mmi": 5,
+   "pgaEw": 25.233,
+   "pgaNs": 28.0907,
+   "pgaUd": 10.0519,
+   "site": "D"
+  },
+  {
+   "code": "DBNFM",
+   "name": "Donggo, Nusa Tenggara Barat",
+   "lat": -8.424,
+   "lon": 118.595,
+   "km": 274.1,
+   "mmi": 4,
+   "pgaEw": 25.4222,
+   "pgaNs": 18.8062,
+   "pgaUd": 2.6186,
+   "site": null
+  },
+  {
+   "code": "UMSSI",
+   "name": "Umalulu, Sumba Timur",
+   "lat": -9.897,
+   "lon": 120.661,
+   "km": 151.69,
+   "mmi": 5,
+   "pgaEw": 17.543,
+   "pgaNs": 21.1592,
+   "pgaUd": 12.3274,
+   "site": "B"
+  },
+  {
+   "code": "LRTI",
+   "name": "LRTI",
+   "lat": -8.275,
+   "lon": 123.0,
+   "km": 145.92,
+   "mmi": 4,
+   "pgaEw": 20.6388,
+   "pgaNs": 19.8558,
+   "pgaUd": 7.7263,
+   "site": null
+  },
+  {
+   "code": "LFTI",
+   "name": "STA MET LARANTUKA FLORES",
+   "lat": -8.275,
+   "lon": 123.001,
+   "km": 146.02,
+   "mmi": 4,
+   "pgaEw": 15.2341,
+   "pgaNs": 16.6923,
+   "pgaUd": 8.9327,
+   "site": null
+  },
+  {
+   "code": "WLFM",
+   "name": "Wulandoni, Lembata",
+   "lat": -8.531,
+   "lon": 123.45,
+   "km": 194.16,
+   "mmi": 4,
+   "pgaEw": 14.9607,
+   "pgaNs": 11.759,
+   "pgaUd": 9.2659,
+   "site": null
+  },
+  {
+   "code": "KHSSI",
+   "name": "Katala Hamu Lingu, Sumba Timur",
+   "lat": -9.801,
+   "lon": 119.945,
+   "km": 188.83,
+   "mmi": 4,
+   "pgaEw": 11.906,
+   "pgaNs": 9.7236,
+   "pgaUd": 6.7365,
+   "site": "C"
+  },
+  {
+   "code": "WBSI",
+   "name": "Waikabubak, Sumba (BMKG)",
+   "lat": -9.641,
+   "lon": 119.391,
+   "km": 225.59,
+   "mmi": 4,
+   "pgaEw": 9.7334,
+   "pgaNs": 10.0303,
+   "pgaUd": 10.7663,
+   "site": "C"
+  },
+  {
+   "code": "KBSSI",
+   "name": "Kodi Bangedo, Sumba Barat Daya",
+   "lat": -9.593,
+   "lon": 118.993,
+   "km": 260.98,
+   "mmi": 4,
+   "pgaEw": 10.2057,
+   "pgaNs": 9.4345,
+   "pgaUd": 3.6505,
+   "site": "C"
+  },
+  {
+   "code": "ROTTI",
+   "name": "Rote Barat Daya, Rote Ndao",
+   "lat": -10.806,
+   "lon": 123.013,
+   "km": 287.0,
+   "mmi": 4,
+   "pgaEw": 6.4719,
+   "pgaNs": 6.0946,
+   "pgaUd": 4.8069,
+   "site": null
+  },
+  {
+   "code": "SBNI",
+   "name": "Sabu, Nusa Tenggara Timur",
+   "lat": -10.492,
+   "lon": 121.846,
+   "km": 203.96,
+   "mmi": 4,
+   "pgaEw": 3.8504,
+   "pgaNs": 5.5125,
+   "pgaUd": 3.0458,
+   "site": null
+  },
+  {
+   "code": "ASTTI",
+   "name": "Amanuban Selatan, Timor Tengah Selatan",
+   "lat": -10.068,
+   "lon": 124.299,
+   "km": 335.25,
+   "mmi": 4,
+   "pgaEw": 3.9925,
+   "pgaNs": 4.7785,
+   "pgaUd": 2.0854,
+   "site": null
+  },
+  {
+   "code": "BBBCM",
+   "name": "Sulawesi Bonto Bahari, Selatan",
+   "lat": -5.577,
+   "lon": 120.448,
+   "km": 298.33,
+   "mmi": 4,
+   "pgaEw": 3.2644,
+   "pgaNs": 4.5835,
+   "pgaUd": 2.6676,
+   "site": "B"
+  },
+  {
+   "code": "BSSI",
+   "name": "Benteng, P.Selayar (BMKG)",
+   "lat": -6.143,
+   "lon": 120.49,
+   "km": 237.75,
+   "mmi": 3,
+   "pgaEw": 4.4727,
+   "pgaNs": 4.5139,
+   "pgaUd": 4.3767,
+   "site": null
+  },
+  {
+   "code": "KUGE",
+   "name": "STA GEOF KUPANG",
+   "lat": -10.164,
+   "lon": 123.589,
+   "km": 276.9,
+   "mmi": 4,
+   "pgaEw": 4.3718,
+   "pgaNs": 4.3659,
+   "pgaUd": 2.8792,
+   "site": "B"
+  },
+  {
+   "code": "TTPSI",
+   "name": "Tondong Talasa, Pangkep",
+   "lat": -4.818,
+   "lon": 119.762,
+   "km": 404.61,
+   "mmi": 3,
+   "pgaEw": 3.8044,
+   "pgaNs": 3.7289,
+   "pgaUd": 1.3426,
+   "site": "D"
+  },
+  {
+   "code": "KJCM",
+   "name": "Kelara, Sulawesi Selatan",
+   "lat": -5.565,
+   "lon": 119.803,
+   "km": 328.22,
+   "mmi": 3,
+   "pgaEw": 3.5839,
+   "pgaNs": 2.793,
+   "pgaUd": 2.5558,
+   "site": "C"
+  },
+  {
+   "code": "KUEL",
+   "name": "STASIUN METEOROLOGI KUPANG",
+   "lat": -10.168,
+   "lon": 123.671,
+   "km": 284.22,
+   "mmi": 4,
+   "pgaEw": 3.1409,
+   "pgaNs": 2.4618,
+   "pgaUd": 2.1991,
+   "site": "C"
+  },
+  {
+   "code": "USFM",
+   "name": "Utan, Nusa Tenggara Barat",
+   "lat": -8.412,
+   "lon": 117.141,
+   "km": 434.07,
+   "mmi": 4,
+   "pgaEw": 2.6029,
+   "pgaNs": 2.6205,
+   "pgaUd": 1.5396,
+   "site": null
+  },
+  {
+   "code": "MTMTI",
+   "name": "Malaka Tengah, Malaka",
+   "lat": -9.58,
+   "lon": 124.88,
+   "km": 371.37,
+   "mmi": 4,
+   "pgaEw": 2.4422,
+   "pgaNs": 2.3275,
+   "pgaUd": 1.5631,
+   "site": "C"
+  },
+  {
+   "code": "ATKTI",
+   "name": "Amfoang Timur, Kupang",
+   "lat": -9.425,
+   "lon": 124.09,
+   "km": 283.98,
+   "mmi": 4,
+   "pgaEw": 1.9943,
+   "pgaNs": 2.4167,
+   "pgaUd": 1.4661,
+   "site": "C"
+  },
+  {
+   "code": "ANAN",
+   "name": "BPBD Kab Alor",
+   "lat": -8.216,
+   "lon": 124.518,
+   "km": 311.43,
+   "mmi": 4,
+   "pgaEw": 2.3079,
+   "pgaNs": 1.766,
+   "pgaUd": 1.2221,
+   "site": null
+  },
+  {
+   "code": "BBSI",
+   "name": "Bau Bau, Buton",
+   "lat": -5.488,
+   "lon": 122.571,
+   "km": 316.68,
+   "mmi": 4,
+   "pgaEw": 1.9237,
+   "pgaNs": 1.6591,
+   "pgaUd": 0.9869,
+   "site": null
+  },
+  {
+   "code": "BKSI",
+   "name": "Bulukumba, Sulawesi",
+   "lat": -5.322,
+   "lon": 120.122,
+   "km": 337.4,
+   "mmi": 3,
+   "pgaEw": 1.911,
+   "pgaNs": 1.4925,
+   "pgaUd": 1.1917,
+   "site": "A"
+  },
+  {
+   "code": "RSNI",
+   "name": "Ropang, Sumbawa",
+   "lat": -8.91,
+   "lon": 117.56,
+   "km": 391.3,
+   "mmi": 3,
+   "pgaEw": 1.2132,
+   "pgaNs": 1.6366,
+   "pgaUd": 0.4988,
+   "site": null
+  },
+  {
+   "code": "SUBA",
+   "name": "BALAI BESAR WILAYAH IV MAKASAR",
+   "lat": -5.143,
+   "lon": 119.452,
+   "km": 388.26,
+   "mmi": 3,
+   "pgaEw": 1.5768,
+   "pgaNs": 1.3397,
+   "pgaUd": 0.88,
+   "site": "C"
+  },
+  {
+   "code": "SUGO",
+   "name": "STA GEOF GOA",
+   "lat": -5.218,
+   "lon": 119.47,
+   "km": 380.03,
+   "mmi": 3,
+   "pgaEw": 1.4102,
+   "pgaNs": 1.4739,
+   "pgaUd": 0.8604,
+   "site": "B"
+  },
+  {
+   "code": "BBCM",
+   "name": "Bontocani, Bone",
+   "lat": -5.039,
+   "lon": 120.058,
+   "km": 369.24,
+   "mmi": 3,
+   "pgaEw": 1.4298,
+   "pgaNs": 1.2181,
+   "pgaUd": 1.1652,
+   "site": "A"
+  },
+  {
+   "code": "WWCI",
+   "name": "Wangi-wangi, Wakatobi",
+   "lat": -5.272,
+   "lon": 123.525,
+   "km": 387.65,
+   "mmi": 3,
+   "pgaEw": 1.3073,
+   "pgaNs": 0.6782,
+   "pgaUd": 0.6987,
+   "site": null
+  },
+  {
+   "code": "LSCM",
+   "name": "Lalabati Rilau, Soppeng",
+   "lat": -4.365,
+   "lon": 119.899,
+   "km": 445.7,
+   "mmi": 3,
+   "pgaEw": 1.223,
+   "pgaNs": 0.8644,
+   "pgaUd": 0.7076,
+   "site": "B"
+  },
+  {
+   "code": "BNSI",
+   "name": "Bone, Sulawesi",
+   "lat": -4.401,
+   "lon": 120.106,
+   "km": 434.53,
+   "mmi": 4,
+   "pgaEw": 1.0927,
+   "pgaNs": 1.0721,
+   "pgaUd": 1.0182,
+   "site": "B"
+  },
+  {
+   "code": "LOMSI",
+   "name": "Lohia, Muna",
+   "lat": -4.911,
+   "lon": 122.742,
+   "km": 383.35,
+   "mmi": 3,
+   "pgaEw": 0.8516,
+   "pgaNs": 1.0329,
+   "pgaUd": 0.7899,
+   "site": null
+  },
+  {
+   "code": "KTTI",
+   "name": "Kolbano, Timor Tengah Selatan",
+   "lat": -10.014,
+   "lon": 124.534,
+   "km": 355.02,
+   "mmi": 4,
+   "pgaEw": 0.8791,
+   "pgaNs": 0.8791,
+   "pgaUd": 0.7252,
+   "site": "C"
+  },
+  {
+   "code": "ATNI",
+   "name": "Atambua, BMG",
+   "lat": -9.084,
+   "lon": 124.864,
+   "km": 355.66,
+   "mmi": 3,
+   "pgaEw": 0.8565,
+   "pgaNs": 0.8546,
+   "pgaUd": 0.5615,
+   "site": "C"
+  },
+  {
+   "code": "KUBSI",
+   "name": "Kulisusu, Buton Utara",
+   "lat": -4.781,
+   "lon": 123.187,
+   "km": 416.32,
+   "mmi": 3,
+   "pgaEw": 0.7076,
+   "pgaNs": 0.6938,
+   "pgaUd": 0.4116,
+   "site": null
+  },
+  {
+   "code": "POBSI",
+   "name": "Poleang, Bombana",
+   "lat": -4.74,
+   "lon": 122.002,
+   "km": 380.27,
+   "mmi": 3,
+   "pgaEw": 0.5596,
+   "pgaNs": 0.4841,
+   "pgaUd": 0.5125,
+   "site": null
+  },
+  {
+   "code": "TIKSI",
+   "name": "Tinondo, Kolaka Timur",
+   "lat": -3.977,
+   "lon": 121.866,
+   "km": 462.46,
+   "mmi": 3,
+   "pgaEw": 0.4645,
+   "pgaNs": 0.4635,
+   "pgaUd": 0.5439,
+   "site": null
+  }
+ ],
+ "focal": {
+  "np1": {
+   "strike": 83.52225960898848,
+   "dip": 34.01917738472747,
+   "rake": 70.61591856823142
+  },
+  "np2": {
+   "strike": 286.52326884785043,
+   "dip": 58.14598906611054,
+   "rake": 102.62749606970618
+  },
+  "mw": 7.73,
+  "depth": 16.0
+ },
+ "tensor": {
+  "np1": {
+   "strike": 83.5,
+   "dip": 34.0,
+   "rake": 70.6
+  },
+  "np2": {
+   "strike": 286.5,
+   "dip": 58.1,
+   "rake": 102.6
+  },
+  "mw": 7.7,
+  "depth": 16.0,
+  "stations": 229,
+  "exponent": 20,
+  "mrr": 3.68,
+  "mtt": -3.69,
+  "mpp": 0.0,
+  "mrt": -1.57,
+  "mrp": 1.0,
+  "mtp": 0.31
+ },
+ "images": [
+  {
+   "kind": "shakemap",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815073130.mmi.jpg"
+  },
+  {
+   "kind": "shakemap-print",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815064918_rev/intensity_logo.jpg"
+  },
+  {
+   "kind": "impact",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815064918_rev/impact_list.jpg"
+  },
+  {
+   "kind": "station-map",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815064918_rev/loc_map.png"
+  },
+  {
+   "kind": "station-list",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815064918_rev/stationlist_MMI.jpg"
+  },
+  {
+   "kind": "report",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815064918_rev/reports-1.jpg"
+  },
+  {
+   "kind": "focal",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815073130_focal.png"
+  },
+  {
+   "kind": "tsunami-warning",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815073130.wz.png"
+  },
+  {
+   "kind": "tsunami-arrival",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815073130.tt.png"
+  },
+  {
+   "kind": "tsunami-height",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/20260815073130.ssh.png"
+  },
+  {
+   "kind": "tensor",
+   "url": "https://bmkg-content-inatews.storage.googleapis.com/mt.bmg2026pwtr.png"
+  }
+ ],
+ "narrativeHtml": "<p></p>\n<p><strong>PEMUTAKHIRAN PRESS RELEASE</strong></p>\n<p><strong>GEMPABUMI TEKTONIK M7.7 DI FLORES, NUSA TENGGARA TIMUR</strong></p>\n<p><strong>PERINGATAN DINI TSUNAMI TELAH BERAKHIR</strong></p>\n<p>&nbsp;</p>\n<p>Hari Sabtu, 15 Agustus 2026, pukul 04:58:23 WIB wilayah Flores, Nusa Tenggara timur diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter <em>update</em> dengan magnitudo <strong>M7.7</strong> pada kedalaman <strong>15 km</strong>. Episenter gempa bumi terletak pada koordinat 8,41&deg; LS; 121,39&deg; BT, atau tepatnya berlokasi di <strong>laut</strong> pada jarak 30 Km arah timur laut Nagekeo, Nusa Tenggara Timur.</p>\n<p>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas <em>Flores Back-Arc Thrust</em>. Hasil analisis mekanisme sumber menunjukkan bahwa gempa bumi memiliki mekanisme pergerakan naik (<em>thrust fault</em>).</p>\n<p>PERINGATAN DINI TSUNAMI BMKG menunjukkan bahwa gempa bumi ini <strong>BERPOTENSI TSUNAMI</strong> dengan tingkat status ancaman: </p>\n<ol>\n<li><strong>SIAGA</strong> (0.5 - 3 meter) terjadi di wilayah: Manggarai Bagian Utara, Ngada Bagian Utara, Ende, Flores Timur, Jeneponto.</li>\n<li><strong>WASPADA</strong> (&lt;0.5 meter) terjadi di wilayah: Flores Timur, Bima, Dompu, Wajo.</li>\n</ol>\n<p>Hasil observasi tinggi muka laut, telah tercatat di:</p>\n<ol>\n<li>SIKKA, NTT pada pukul 05:03 WIB dengan ketinggian 0.2 meter</li>\n<li>POTA, MANGGARAI TIMUR, NTT pada pukul 05.03 WIB dengan ketinggian <strong>1.605</strong> meter</li>\n<li>PELABUHAN KEWAPANTE, SIKKA, NTT pada pukul 05:16 WIB dengan ketinggian 0.38 meter</li>\n<li>MARAPOKOT, NAGEKEO, NTT pada pukul 05.17 WIB dengan ketinggian 0.61 meter</li>\n<li>REO, MANGGARAI, NTT pada pukul 05.19 WIB dengan ketinggian <strong>1.61</strong> meter</li>\n<li>FLORES TIMUR, NTT pada pukul 05:24 WIB dengan ketinggian 0.25 meter</li>\n<li>LABUAN BAJO, MANGGARAI BARAT, NTT pada pukul 05:26 WIB dengan ketinggian 0.36 meter</li>\n<li>MAUROLE, ENDE, NTT pada pukul 05:27 WIB dengan ketinggian 0.94 meter</li>\n<li>DOMPU, NTT pada pukul 05:29 WIB dengan ketinggian 0.17 meter</li>\n<li>JAMPEA, KEP. SELAYAR, SULSEL pada pukul 05.30 WIB dengan ketinggian 0.40 meter</li>\n<li>BAKALANG, ALOR, NTT pada pukul 05:41 WIB dengan ketinggian 0.14 meter</li>\n<li>BAUBAU, SULTRA pada pukul 05:47 WIB dengan ketinggian 0.30 meter</li>\n<li>BULUKUMBA, SULSEL pada pukul 05:58 WIB dengan ketinggian 0.54 meter</li>\n<li>MAUMERE, NTT&nbsp; pada pukul 06.02 WIB dengan ketinggian 0.32 meter</li>\n<li>SAPE, BIMA, NTB pada pukul 06.25 WIB dengan ketinggian 0.56 meter</li>\n<li>KOLAKA, SULTRA pada pukul 06.27 WIB dengan ketinggian 0.23 meter</li>\n</ol>\n<p>Berdasarkan SOP yang berlaku, BMKG telah menyampaikan peringatan dini tsunami kepada <em>stakeholder </em>dan masyarakat.&nbsp;</p>\n<ol>\n<li><strong>Peringatan Dini 1</strong> telah diterbitkan pada pukul 05:00:39 WIB atau 2 menit 16 detik setelah gempa bumi.</li>\n<li><strong>Peringatan Dini 2</strong> telah diterbitkan pada pukul 05:09:56 WIB atau 11 menit 33 detik setelah gempa bumi.</li>\n<li><strong>Peringatan Dini 3</strong> berisi update parameter dan hasil observasi <em>tide gauge</em> (waktu tiba dan ketinggian tsunami) dirilis 4 (empat) kali pada:\n<ul>\n<li><strong>Peringatan Dini 3.1</strong> pukul 05:55:45 WIB atau 51 menit 27 detik setelah gempa bumi.</li>\n<li><strong>Peringatan Dini 3.2</strong> pukul 06:28:42 WIB atau 1 jam 30 menit 19 detik setelah gempa bumi.</li>\n<li><strong>Peringatan Dini 3.3</strong> pukul 06:49:19 WIB atau 1 jam 50 menit 56 detik setelah gempa bumi.</li>\n<li><strong>Peringatan Dini 3.4</strong> pukul 07:05:33 WIB atau 2 jam 07 menit 10 detik setelah gempa bumi</li>\n</ul>\n</li>\n</ol>\n<p>4. <strong>Peringatan Dini 4</strong> (pengakhiran) telah diterbitkan pada pukul 07:30:00 WIB atau 2 jam 31 menit 37 detik setelah gempa bumi.</p>\n<p>Pemutakhiran peta tingkat guncangan (<em>shakemap</em>), gempa bumi ini dirasakan dengan skala intensitas: </p>\n<ol>\n<li><strong>VII MMI</strong> (<strong>Tiap-Tiap orang keluar rumah, kerusakan ringan pada bangunan kontruksi baik</strong>) di Aesesa Kabupaten Nagekeo, Riung Kabupaten Ngada, Kota Mbay</li>\n<li><strong>VI MMI</strong> (<strong>Getaran dirasakan oleh semua penduduk. Kebanyakan semua terkejut dan lari keluar</strong>) di Wolowae Kabupaten Nagekeo, Kota Bajawa</li>\n<li><strong>V MMI</strong> (<strong>Getaran dirasakan hampir semua penduduk, orang banyak terbangun</strong>) di Kota Ende, Kota Borong, Kota Ruteng</li>\n</ol>\n<p>Hingga tanggal <strong>16 Agustus 2026 pukul 09.00 WIB</strong>, hasil monitoring BMKG menunjukkan adanya 808 aktivitas gempa bumi susulan (<em>aftershock</em>), dengan magnitude M1,9 &ndash; M6,2.</p>\n<p>Pada saat operasional PDT (Peringatan Dini Tsunami) Gempa Flores M7.7, BMKG juga memonitor aktivitas gempabumi di beberapa wilayah lain, diantaranya: <br>Banjarnegara, Kab. Bandung, Pacitan, Lombok, Kupang, Toli-Toli, Laut Maluku, Sangihe, Aceh, Papua Barat</p>\n<p>Dengan memperhatikan kondisi terkini, terkait dengan hasil observasi tinggi muka laut di wilayah terdampak, tidak ada lagi kenaikan muka air laut signifikan yang membahayakan, &ldquo;Maka <strong>PERINGATAN DINI TSUNAMI DINYATAKAN BERAKHIR</strong> pada <strong>pukul 07.30 WIB</strong>.\"</p>\n<p>BMKG akan terus memonitor aktivitas gempa bumi susulan dan ketinggian tsunami berdasarkan observasi tinggi muka laut, serta menyampaikan pemutakhiran informasi kepada <em>stakeholder</em> dan masyarakat.</p>\n<p>Himbauan kepada masyarakat: </p>\n<ol>\n<li>Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.</li>\n<li>Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi. </li>\n<li>Mewaspadai gempa bumi susulan yang masih terjadi.</li>\n</ol>\n<p>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi seperti media sosial @infoBMKG, website www.bmkg.go.id atau inatews.bmkg.go.id, dan Mobile Apps infobmkg atau wrs-bmkg.</p>\n<p>&nbsp;</p>\n<p>Jakarta, 16 Agustus 2026</p>\n<p>Direktur Gempabumi dan Tsunami BMKG</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p>Dr. WIJAYANTO, S.T., M.Sc. </p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>"
+}

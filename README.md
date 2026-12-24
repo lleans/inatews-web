@@ -1,0 +1,45 @@
+# Earthquake page
+
+The site: a live map and list of earthquakes in Indonesia, a page for each quake, and the tsunami pages. Static files,
+built with Nuxt. Most of what it shows comes from the API at `inatews-api.lleans.dev`, whose answers are described in
+[`app/types/api.ts`](app/types/api.ts). Unofficial: for warnings, go to [BMKG](https://inatews.bmkg.go.id).
+
+## Run, test, build
+
+Node 22 (`fnm use 22`). In development the page asks the API on `http://127.0.0.1:8787`, so start that first.
+
+```sh
+npm ci
+npm run dev      # http://127.0.0.1:3000
+npm run check    # types, lint, tests
+npm run build    # static files in .output/public
+npm run size     # gzipped size of what each page loads, after a build
+```
+
+The address of the API in production is one constant in `app/lib/api.ts`. It also stands in the security policy in
+`public/_headers`. Cloudflare Pages reads that file, `public/_redirects` and `wrangler.toml`.
+
+## Where things are
+
+| In `app/` | |
+|---|---|
+| `pages/` | `/` live, `/quake/<id>/<tab>`, `/tsunami`, `/tsunami/<id>` |
+| `components/live`, `detail`, `tsunami`, `alert` | what stands in the panel; each tab of a quake is loaded when it is opened |
+| `components/map`, `lib/map` | the MapLibre map: `QuakeMap.vue` decides what it shows, `quakeMap.ts` draws it |
+| `components/SidePanel.vue` | the panel of every page: beside the map, or a sheet over the lower half of a phone |
+| `components/Tip.vue` | the words for an icon that has none |
+| `composables/` | state shared between parts of the page |
+| `lib/` | calculations and wording, without Vue where possible; most of `test/` is about these |
+
+- **The map stays while pages change.** A page or tab says what it wants on the map with `composables/useMapOverlay.ts`
+  and it is cleared when that page goes away.
+- **Live changes** come over one WebSocket (`lib/liveConnection.ts`, `composables/useQuakes.ts`); after 30 s without
+  it, a visible page loads the list once a minute. The browser never asks
+  BMKG for its lists; it only loads its pictures. Recordings come from EarthScope, straight to the browser.
+- **Our own estimates** (arrival times without a recording, wave rings) are marked with `≈`, "expected" or a hollow
+  mark, and never shown as BMKG's.
+- **Phone or wide:** use the `side:` and `stacked:` variants for where the panel is, `lg:` for sizes
+  (`assets/css/main.css`, `lib/layout.ts`).
+- **Escape** goes one step back, the topmost thing first (`lib/escape.ts`).
+- **Colours** of depth are in `lib/depth.ts`. Red is only for danger, violet only for the first station.
+- `test/golden/` holds results of the prototype's calculations, `test/fixtures/` saved answers of the API.
