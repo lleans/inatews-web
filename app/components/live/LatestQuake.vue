@@ -11,22 +11,28 @@ import { useNow } from '~/composables/useNow'
 import { formatDepth, magWord, since, wibClock } from '~/lib/format'
 import { placeLang, placeName } from '~/lib/places'
 
-const { quake } = defineProps<{ quake: Quake, notable: boolean }>()
+const { quake, notable, latest } = defineProps<{
+  quake: Quake
+  notable: boolean
+  /** No other of its kind has followed. One that leads for its tsunami warning need not be the latest. */
+  latest: boolean
+}>()
 const now = useNow()
 const { newcomer, revised } = useArrivals()
 const isNew = computed(() => newcomer.value?.id === quake.id)
+const label = computed(() => (!latest ? null : notable ? 'Latest strong or felt earthquake' : 'Latest earthquake'))
 </script>
 
 <template>
   <ShrinkHeader phone>
-    <section class="px-4 pb-1 pt-4 lg:px-5 lg:pt-5" aria-label="Latest earthquake">
+    <section class="px-4 pb-1 pt-4 lg:px-5 lg:pt-5" :aria-label="label ?? 'Earthquake'">
       <Transition name="arrive" mode="out-in">
         <NuxtLink :key="quake.id" :to="`/quake/${quake.id}`" class="group -mx-2 -mt-2 flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-foreground/5">
           <div data-shrink="figure" class="grid shrink-0"><Magnitude :mag="quake.mag" size="big" /></div>
           <div class="min-w-0 flex-1">
-            <p data-shrink="rest" class="eyebrow flex items-center gap-1.5">
+            <p v-if="isNew || label" data-shrink="rest" class="eyebrow flex items-center gap-1.5">
               <span v-if="isNew" class="rounded-full bg-foreground px-1.5 py-px font-semibold text-background">New</span>
-              {{ notable ? 'Latest strong or felt earthquake' : 'Latest earthquake' }}
+              {{ label }}
             </p>
             <h2 data-shrink="title" class="text-lg font-semibold leading-tight tracking-tight text-pretty" :lang="placeLang(quake)">{{ placeName(quake.place) }}</h2>
             <p data-shrink="rest" class="mt-0.5 text-[13px] text-muted-foreground">

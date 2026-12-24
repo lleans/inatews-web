@@ -18,7 +18,13 @@ import { gaugeName } from '~/lib/tsunami/words'
 import SeaLevelChart from './SeaLevelChart.vue'
 import WaterPicture from './WaterPicture.vue'
 
-const { event, gauges, recorded } = defineProps<{ event: TsunamiEvent, gauges: TsunamiGauge[], recorded: Recording }>()
+const { event, gauges, recorded, unheard } = defineProps<{
+  event: TsunamiEvent
+  gauges: TsunamiGauge[]
+  recorded: Recording
+  /** BMKG's newest messages may not have reached this page. */
+  unheard: boolean
+}>()
 const emit = defineEmits<{ name: [key: string] }>()
 /** On the map: the recording's gauge, while its heading or chart is pointed at. */
 const pointed = defineModel<string | null>('pointed', { required: true })
@@ -101,7 +107,7 @@ const when = computed(() => {
       <PlaceLink v-if="spot" :at="spot" class="mt-1" />
       <WaterPicture v-if="silent" class="mt-4" :level="highest.height" :highest="highest.height" />
     </section>
-    <MissingNote v-else>{{ event.state === 'active' ? 'No gauge has reported yet.' : 'No gauge reported a height.' }}</MissingNote>
+    <MissingNote v-else>{{ event.state !== 'active' ? 'No gauge reported a height.' : unheard ? 'We cannot reach BMKG’s messages now.' : 'No gauge has reported yet.' }}</MissingNote>
 
     <p v-if="event.state === 'active'" class="t-body font-medium">Calm water at a gauge does not mean the coast is safe.</p>
 

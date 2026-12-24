@@ -9,11 +9,13 @@ const wib = (time: string | number) => new Date(new Date(time).getTime() + WIB)
 export const wibClock = (time: string | number) => wib(time).toISOString().slice(11, 16)
 /** 14:06:48 */
 export const wibSeconds = (time: string | number) => wib(time).toISOString().slice(11, 19)
-/** 18 Dec, 14:06 WIB */
-export const wibShort = (time: string | number) => `${SHORT_DAY.format(wib(time))}, ${wibClock(time)} WIB`
-
 /** 8 Dec 2026 */
-export const wibDate = (time: string) => `${SHORT_DAY.format(wib(time))} ${wib(time).getUTCFullYear()}`
+export const wibDate = (time: string | number) => `${SHORT_DAY.format(wib(time))} ${wib(time).getUTCFullYear()}`
+/** 18 Dec, 14:06 WIB. An old one has its year: without it, a date is read as the last such day. */
+export function wibShort(time: string | number, now = Date.now()) {
+  const old = now - new Date(time).getTime() > 300 * 86400e3
+  return `${old ? wibDate(time) : SHORT_DAY.format(wib(time))}, ${wibClock(time)} WIB`
+}
 
 /** 45 seconds ago, 12 minutes ago, 5 days ago */
 export function since(time: string, now: number): string {
@@ -25,7 +27,7 @@ export function since(time: string, now: number): string {
 }
 
 /** For the narrow header: 12 minutes ago, 14:06, and from a day on 18 Dec, 14:06 WIB */
-export const sinceShort = (time: string, now: number) => (now - Date.parse(time) < 24 * 3600e3 ? `${since(time, now)}, ${wibClock(time)}` : wibShort(time))
+export const sinceShort = (time: string, now: number) => (now - Date.parse(time) < 24 * 3600e3 ? `${since(time, now)}, ${wibClock(time)}` : wibShort(time, now))
 
 /** Magnitudes are read to one decimal, halves up: 5.35 is M5.4 wherever it is shown. */
 export const round1 = (v: number) => Math.round(v * 10 + 1e-9) / 10

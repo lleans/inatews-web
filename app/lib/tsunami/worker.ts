@@ -11,8 +11,18 @@ export type LayerName = 'height' | 'coast'
 export interface LayerRequest { name: LayerName, base: string, own: string, epicentres: LatLon[] }
 export interface FrontRequest { name: 'front', epicentre: LatLon, mag: number }
 
-async function read(url: string): Promise<Picture> {
-  const res = await fetch(url)
+const coming = new Map<string, Promise<Picture>>()
+/** Both layers of a message need its travel-time picture, mostly at the same time. */
+function read(url: string): Promise<Picture> {
+  const known = coming.get(url)
+  if (known) return known
+  const picture = download(url).finally(() => coming.delete(url))
+  coming.set(url, picture)
+  return picture
+}
+async function download(url: string): Promise<Picture> {
+  // over a crowded network, as after a great quake, 100 KB can take most of this
+  const res = await fetch(url, { signal: AbortSignal.timeout(60e3) })
   if (!res.ok) throw new Error(`${res.status} for ${url}`)
   const bitmap = await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none' })
   const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d', { willReadFrequently: true })!

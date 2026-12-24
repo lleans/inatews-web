@@ -10,6 +10,7 @@ import { mercatorY, unwrap, unwrapped, type LatLon } from '~/lib/geo'
 import type { MapGauge } from '~/lib/tsunami/gaugeMarks'
 import type { Recording } from '~/lib/tsunami/gauges'
 import { gaugeKey, stateTag, type Step } from '~/lib/tsunami/events'
+import { untilThere } from '~/lib/tsunami/late'
 import { loadAround, loadLayer, stopLayers, type LayerName } from '~/lib/tsunami/layers'
 import type { TsunamiLayers } from '~/lib/tsunami/mapLayers'
 import { gaugeName } from '~/lib/tsunami/words'
@@ -19,8 +20,9 @@ import { useFront } from './useFront'
 
 /** BMKG's two, and our own lines of arrival. */
 type Switch = LayerName | 'lines'
-/** `none`: BMKG has no picture we can place for the message on screen; or no lines, as during a warning in force. */
-type LayerState = 'off' | 'loading' | 'shown' | 'none' | 'failed'
+/** `waiting`: BMKG may still upload it. `none`: BMKG has no picture we can place for the message on screen; or no lines,
+    as during a warning in force. */
+type LayerState = 'off' | 'loading' | 'waiting' | 'shown' | 'none' | 'failed'
 
 const on = reactive<Record<Switch, boolean>>({ height: true, coast: false, lines: true })
 const state = reactive<Record<Switch, LayerState>>({ height: 'off', coast: 'off', lines: 'none' })
@@ -102,25 +104,29 @@ export function useEventMap(event: Ref<TsunamiEvent | null>, step: Ref<Step | nu
 
   for (const name of ['height', 'coast'] as const) {
     watch([layers, () => on[name], () => step.value?.message.wibId], async ([map, wanted], _, onCleanup) => {
-      let current = true
-      onCleanup(() => { current = false })
+      const mine = new AbortController()
+      onCleanup(() => mine.abort())
       const [ofEvent, ofStep] = [event.value, step.value]
       if (!map || !wanted || !ofEvent || !ofStep) {
         map?.setLayer(name, null)
         state[name] = 'off'
         return
       }
-      state[name] = 'loading' // the layer before stays until this one is ready
+      // the layer before stays until this one is ready or missing; a wait goes on when the list of messages comes anew
+      if (state[name] !== 'waiting') state[name] = 'loading'
       try {
-        const shapes = await loadLayer(ofEvent, ofStep.message, name)
-        if (!current) return
+        const shapes = await untilThere(() => loadLayer(ofEvent, ofStep.message, name), ofStep.message.sentAt, mine.signal, () => {
+          map.setLayer(name, null)
+          state[name] = 'waiting'
+        })
+        if (mine.signal.aborted) return
         map.setLayer(name, shapes)
         state[name] = shapes ? 'shown' : 'none'
         if (name !== 'height' || !shapes?.field.cut) return
         const around = await loadAround(ofEvent, ofStep.message, shapes)
-        if (current && around) map.setLayer(name, { ...shapes, around })
+        if (!mine.signal.aborted && around) map.setLayer(name, { ...shapes, around })
       } catch {
-        if (!current) return
+        if (mine.signal.aborted) return
         map.setLayer(name, null)
         state[name] = 'failed'
       }

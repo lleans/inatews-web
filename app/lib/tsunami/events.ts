@@ -17,13 +17,16 @@ export const stateTag = ({ state }: TsunamiEvent) => ({ active: null, ended: 'Pa
 
 const isClosing = (message: TsunamiMessage) => /^PD-4/.test(message.stage)
 
-/** Oldest first. */
+/** Oldest first. BMKG does not repeat every gauge, so a step has all that were listed up to it, highest first: each as
+    the newest of these messages has it, also when that is lower. */
 export function stepsOf(event: TsunamiEvent): Step[] {
   let gauges: TsunamiGauge[] = []
   let zones: TsunamiZone[] = []
   return event.messages.toReversed().map((message) => {
     const closing = isClosing(message)
-    if (message.gauges.length) gauges = message.gauges
+    const known = new Map<string, TsunamiGauge>()
+    for (const g of [...message.gauges, ...gauges]) if (!known.has(gaugeKey(g))) known.set(gaugeKey(g), g)
+    gauges = [...known.values()].toSorted((a, b) => b.height - a.height)
     zones = closing ? [] : message.zones.length ? message.zones : zones
     return { message, closing, zones, gauges }
   })
@@ -42,10 +45,10 @@ export function stepWords({ message, closing, gauges }: Step, first: boolean): s
 }
 
 /** Every gauge of the event, highest first. */
-export const gaugesOf = (steps: Step[]): TsunamiGauge[] => (steps.at(-1)?.gauges ?? []).toSorted((a, b) => b.height - a.height)
+export const gaugesOf = (steps: Step[]): TsunamiGauge[] => steps.at(-1)?.gauges ?? []
 
-/** Tells gauges apart within one event. */
-export const gaugeKey = (g: TsunamiGauge) => `${g.name} ${g.lat} ${g.lon}`
+/** Tells gauges apart within one event. Not by the place: BMKG may correct that. */
+export const gaugeKey = (g: TsunamiGauge) => g.name
 
 /** One warning can hold an entry for several parts of a district. */
 export function byLevel(zones: TsunamiZone[]) {

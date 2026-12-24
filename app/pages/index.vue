@@ -9,7 +9,7 @@ import SidePanel from '~/components/SidePanel.vue'
 import SectionNav from '~/components/tsunami/SectionNav.vue'
 import { Button } from '~/components/ui/button'
 import { useMonth } from '~/composables/useMonth'
-import { useMinute, useNow } from '~/composables/useNow'
+import { useMinute } from '~/composables/useNow'
 import { FILTERS, useQuakeFilter } from '~/composables/useQuakeFilter'
 import { useSwipe } from '~/composables/useSwipe'
 import { usePageHead } from '~/composables/usePageHead'
@@ -22,7 +22,6 @@ import { headline } from '~/lib/quakeList'
 const { quakes, phase } = useQuakes()
 const { filter, search, shown, limit } = useQuakeFilter()
 const { state: monthState, everySize, allSince, load: loadMonth } = useMonth()
-const now = useNow()
 const minute = useMinute()
 /** Our service keeps small quakes since its first day only, so for now part of the 30 days has large ones alone. */
 const partSince = computed(() => {
@@ -45,7 +44,7 @@ watch(searching, on => on && field.value?.focus(), { flush: 'post' })
 /** To the other section, as its link does. */
 useSwipe(useTemplateRef<HTMLElement>('body'), way => way === 1, () => navigateTo('/tsunami'))
 
-const top = computed(() => headline(quakes.value, now.value))
+const top = computed(() => headline(quakes.value, minute.value))
 
 usePageHead('/', PAGES['/'])
 </script>
@@ -65,7 +64,7 @@ usePageHead('/', PAGES['/'])
     </div>
 
     <template v-else>
-      <LatestQuake v-if="top" :quake="top.quake" :notable="top.notable" />
+      <LatestQuake v-if="top" :quake="top.quake" :notable="top.notable" :latest="top.latest" />
       <DayActivity :quakes="quakes" />
       <div class="sticky top-0 z-10 stacked:top-11 flex flex-wrap items-center gap-2 bg-card px-4 py-3 lg:bg-card/90 lg:px-5 lg:backdrop-blur-xl">
         <div class="flex rounded-full border border-border p-0.5" role="group" aria-label="Which earthquakes to show">

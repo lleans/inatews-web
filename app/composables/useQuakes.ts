@@ -34,7 +34,8 @@ let failures = 0
 let retry: ReturnType<typeof setTimeout> | undefined
 let helloSeq = -1 // from a hello that came while a list was on its way
 
-/** `polled`: there is no socket, so what this list brings is announced as if it had been pushed. */
+/** What a list brings is announced as if it had been pushed: a quake or a warning must be heard also after a sleep, or
+    when too much changed at once to be pushed. Each listener decides what is too old. `polled`: there is no socket. */
 async function refresh(polled = false) {
   if (fetching) return
   fetching = true
@@ -42,7 +43,7 @@ async function refresh(polled = false) {
   let found: ReturnType<typeof news> = []
   try {
     const list = await api.quakes()
-    if (polled) found = news(quakes.value, list.quakes)
+    if (phase.value === 'ready') found = news(quakes.value, list.quakes)
     quakes.value = list.quakes
     source.value = list.source
     seq = list.seq
@@ -141,14 +142,17 @@ const state = computed<LiveState>(() => {
   if (!connected.value) return phase.value === 'loading' || (opening.value && phase.value === 'ready') ? 'connecting' : 'offline'
   return source.value.state === 'ok' ? 'live' : source.value.state
 })
+/** BMKG's messages do not reach us now. Then its silence says nothing. */
+const cut = computed(() => state.value !== 'live' && state.value !== 'connecting')
 
 export const useQuakes = () => ({
   quakes: readonly(quakes) as typeof quakes,
   phase: readonly(phase),
   state,
+  cut,
   source: readonly(source),
-  /** Runs for every new or revised quake pushed while the page is open; without a socket, for every new quake
-      and changed tsunami message a poll finds. */
+  /** Runs for every new or revised quake pushed while the page is open, and for every new quake and changed tsunami
+      message that a list brings later. */
   onQuake: arrived.on,
   find: (id: string) => quakes.value.find(q => hasId(q, id)),
 })

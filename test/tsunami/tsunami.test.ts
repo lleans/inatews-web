@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { TsunamiList } from '~/types/api'
+import type { TsunamiGauge, TsunamiList } from '~/types/api'
 import { gaugesOf, openingStep, stateTag, stepsOf, stepWords } from '~/lib/tsunami/events'
 import { around, arrange, gaugeAt, placeChip, placeName, waterIn, type Box, type Spot } from '~/lib/tsunami/marks'
 import { curves } from '~/lib/tsunami/curve'
@@ -83,6 +83,30 @@ describe('messages', () => {
     expect(stepWords(steps[0]!, true)).toBe('First warning')
     expect(stepWords(steps.at(-1)!, false)).toBe('Warning ended')
     expect(gaugesOf(steps)[0]!.height).toBe(0.75)
+  })
+  it('adds up the gauges of all messages, as BMKG does not repeat every one', () => {
+    const event = events.find(e => e.id === '20251010085144')!
+    expect(stepsOf(event).map((s, i) => [stepWords(s, i === 0), ...s.gauges.map(g => g.height)])).toEqual([
+      ['First warning'],
+      ['Seen at 1 gauge', 0.17],
+      ['Seen at 4 gauges', 0.17, 0.11, 0.05, 0.05],
+      ['Seen at 7 gauges', 0.17, 0.16, 0.11, 0.1, 0.05, 0.05, 0.05],
+      ['Seen at 8 gauges', 0.17, 0.16, 0.13, 0.11, 0.1, 0.05, 0.05, 0.05],
+      ['Warning ended', 0.17, 0.16, 0.13, 0.11, 0.1, 0.05, 0.05, 0.05],
+    ])
+    // while the warning was in force, after the messages of 10:10 and 11:16
+    for (const later of [3, 2]) expect(gaugesOf(stepsOf({ ...event, messages: event.messages.slice(later) }))[0]).toMatchObject({ name: 'ESSANG', height: 0.17 })
+  })
+  it('takes a gauge as the newest message that lists it has it, also when BMKG corrects it down', () => {
+    const [event] = events
+    const beo: TsunamiGauge = { name: 'BEO', lat: 4.23, lon: 126.78, height: 0.05, at: '2025-10-10T02:12:00.000Z' }
+    const wrong: TsunamiGauge = { name: 'ESSANG', lat: 4.46, lon: 126.73, height: 1.7, at: '2025-10-10T02:08:00.000Z' }
+    const right: TsunamiGauge = { name: 'ESSANG', lat: 4.42, lon: 126.7, height: 0.17, at: '2025-10-10T02:11:00.000Z' }
+    const message = (gauges: TsunamiGauge[]) => ({ ...event!.messages[0]!, stage: 'PD-3.1', gauges })
+    const steps = stepsOf({ ...event!, messages: [message([]), message([right]), message([wrong, beo])] })
+    expect(steps.map(s => s.gauges)).toEqual([[wrong, beo], [right, beo], [right, beo]])
+    // twice in one message, which comes highest first: the higher
+    expect(stepsOf({ ...event!, messages: [message([wrong, right])] })[0]!.gauges).toEqual([wrong])
   })
   it('calls an event past only when BMKG closed it', () => {
     const [event] = events

@@ -62,7 +62,7 @@ const missing = computed(() => {
   if (!d) return ''
   if (!d.name.trim()) return 'Give it a name.'
   if (!d.area) return 'Choose an area.'
-  const without = d.hooks.findIndex(h => h.address !== undefined && !h.address.startsWith('https://'))
+  const without = d.hooks.findIndex(h => h.address !== undefined && !/^https:\/\//i.test(h.address))
   return without < 0 ? '' : `Webhook ${without + 1} needs an address that starts with https://.`
 })
 

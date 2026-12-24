@@ -24,9 +24,7 @@ import { placeName } from '~/lib/places'
 const { events, failure, retry } = useTsunamis()
 const warned = useActiveWarning()
 const route = useRoute()
-const { phase, state } = useQuakes()
-/** Then silence says nothing. */
-const cut = computed(() => state.value !== 'live' && state.value !== 'connecting')
+const { phase, state, cut } = useQuakes()
 const active = computed(() => events.value?.find(e => e.state === 'active') ?? null)
 /** A warning whose end we never saw. For three days nobody should read that as "no warning". */
 const minute = useMinute()

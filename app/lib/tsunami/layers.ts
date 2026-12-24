@@ -47,7 +47,7 @@ const byContent = new Map<string, Promise<PlacedField | null>>()
 /** Both pictures' fingerprints, without downloading them. */
 async function fingerprint(urls: string[]): Promise<string | null> {
   const tags = await Promise.all(urls.map(async (url) => {
-    const res = await fetch(url, { method: 'HEAD' })
+    const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20e3) })
     return res.ok ? res.headers.get('etag') : null
   }))
   return tags.every(Boolean) ? tags.join() : null

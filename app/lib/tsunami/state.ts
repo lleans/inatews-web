@@ -20,3 +20,9 @@ const openSince = (time: string, now: number): WarningState => (now - Date.parse
 export function eventState({ state, messages, time }: Pick<TsunamiEvent, 'state' | 'messages' | 'time'>, now: number): WarningState {
   return state === 'active' ? openSince(messages[0]?.sentAt ?? time, now) : state
 }
+
+/** With the heights of many gauges BMKG's message is a page long, 1,035 letters in July 2025. Then only its start shows. */
+export const isLong = (headline: string) => headline.length > 300
+
+/** BMKG's first message can take a few minutes, so silence means little at first. */
+export const isEarly = ({ time }: Pick<Quake, 'time'>, now: number) => now - Date.parse(time) < 10 * 60e3

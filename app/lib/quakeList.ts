@@ -1,4 +1,5 @@
 import type { Quake } from '~/types/api'
+import { warningState } from './tsunami/state'
 
 export const hasId = (quake: Quake, id: string) => quake.id === id || quake.bmgId === id || quake.wibIds.includes(id)
 
@@ -38,10 +39,13 @@ export function withMonth(live: Quake[], month: Quake[], everySize = false): Qua
 /** BMKG also lists strong earthquakes elsewhere in the world. */
 export const isFar = (q: Quake) => q.lat < -20 || q.lat > 20 || q.lon < 85 || q.lon > 155
 
-/** The quake to lead with. Small ones arrive every few minutes, so for two hours a strong, felt or
-    tsunami quake keeps the top spot: that is the one people come to look up. */
-export function headline(quakes: Quake[], now: number): { quake: Quake, notable: boolean } | null {
-  const notable = quakes.find(q => now - Date.parse(q.time) < 2 * 3600e3 && ((q.mag ?? 0) >= 5 || q.felt || q.tsunami))
-  const quake = notable ?? quakes[0]
-  return quake ? { quake, notable: Boolean(notable) } : null
+/** The quake to lead with. While a tsunami warning is in force, that is the warned one, whatever has followed (of
+    several the newest). Otherwise small ones arrive every few minutes, so for two hours a strong, felt or tsunami
+    quake keeps the top spot: that is the one people come to look up. `latest`: no other of its kind has followed. */
+export function headline(quakes: Quake[], now: number): { quake: Quake, notable: boolean, latest: boolean } | null {
+  const notable = quakes.find(q => (q.mag ?? 0) >= 5 || q.felt || q.tsunami)
+  const warned = quakes.find(q => warningState(q, now) === 'active')
+  if (warned) return { quake: warned, notable: true, latest: warned === notable }
+  if (notable && now - Date.parse(notable.time) < 2 * 3600e3) return { quake: notable, notable: true, latest: true }
+  return quakes[0] ? { quake: quakes[0], notable: false, latest: true } : null
 }

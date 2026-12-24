@@ -9,6 +9,7 @@ const LONGEST_WAIT = 30e3
 const LONGEST_RECONNECT = 60e3
 const PING_EVERY = 25e3
 const PONG_WITHIN = 10e3
+const WAKE_WITHIN = 5e3
 
 /** Wait before attempt n (0, 1, 2…): doubles up to `longest`, and half of it is random so that
     thousands of pages do not all come back in the same second. */
@@ -27,13 +28,13 @@ export function connectLive(url: string, { onMessage, onOpen }: Handlers) {
   let socket: WebSocket | null = null
   let attempt = 0
   let retry: ReturnType<typeof setTimeout> | undefined
-  let ping: ReturnType<typeof setInterval> | undefined
+  let ping: ReturnType<typeof setTimeout> | undefined
   let pong: ReturnType<typeof setTimeout> | undefined
   let closed = false
 
   function drop() {
     clearTimeout(retry)
-    clearInterval(ping)
+    clearTimeout(ping)
     clearTimeout(pong)
     const old = socket
     socket = null
@@ -46,6 +47,15 @@ export function connectLive(url: string, { onMessage, onOpen }: Handlers) {
     if (!closed) retry = setTimeout(open, backoff(attempt++, Math.random(), LONGEST_RECONNECT))
   }
 
+  /** Whether it is still there: now, and every 25 s from here on. */
+  function ask(within = PONG_WITHIN) {
+    clearTimeout(ping)
+    clearTimeout(pong)
+    socket?.send('ping')
+    pong = setTimeout(lost, within)
+    ping = setTimeout(ask, PING_EVERY)
+  }
+
   function open() {
     drop()
     const mine = socket = new WebSocket(url)
@@ -53,11 +63,7 @@ export function connectLive(url: string, { onMessage, onOpen }: Handlers) {
     mine.onopen = current(() => {
       attempt = 0
       onOpen(true)
-      ping = setInterval(() => {
-        mine.send('ping')
-        clearTimeout(pong)
-        pong = setTimeout(lost, PONG_WITHIN)
-      }, PING_EVERY)
+      ping = setTimeout(ask, PING_EVERY)
     })
     mine.onclose = current(lost)
     mine.onmessage = (event: MessageEvent<string>) => {
@@ -69,9 +75,11 @@ export function connectLive(url: string, { onMessage, onOpen }: Handlers) {
 
   open()
   return {
-    /** The network or the tab came back: do not sit out the rest of a long wait. */
+    /** The network, the tab or the computer came back: do not sit out the rest of a long wait, nor call what we have
+        live before it answers, as a connection can have died meanwhile and still look open. */
     wake() {
-      if (closed || socket?.readyState === WebSocket.OPEN) return
+      if (closed) return
+      if (socket?.readyState === WebSocket.OPEN) return ask(WAKE_WITHIN)
       attempt = 0
       open()
     },

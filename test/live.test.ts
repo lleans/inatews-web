@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { effectScope } from 'vue'
 import type { LiveMessage, Quake, QuakeList } from '~/types/api'
 import { backoff, connectLive } from '~/lib/liveConnection'
 import { sameQuake, withMonth, withQuake } from '~/lib/quakeList'
@@ -98,6 +99,21 @@ describe('connectLive', () => {
     const before = FakeSocket.all.length
     live.wake()
     expect(FakeSocket.all).toHaveLength(before + 1)
+  })
+
+  it('asks a connection that looks open whether it is, as after the computer slept', () => {
+    const { live, onOpen } = setup()
+    FakeSocket.last.open()
+    live.wake()
+    expect(FakeSocket.last.sent).toEqual(['ping'])
+    FakeSocket.last.say('pong')
+    vi.advanceTimersByTime(20e3)
+    expect(onOpen.mock.calls).toEqual([[true]])
+    live.wake()
+    vi.advanceTimersByTime(5e3)
+    expect(onOpen).toHaveBeenLastCalledWith(false)
+    vi.advanceTimersByTime(1e3)
+    expect(FakeSocket.all).toHaveLength(2)
   })
 })
 
@@ -318,14 +334,31 @@ describe('useQuakes without a socket', () => {
     stop()
   })
 
-  it('does not announce what a plain refetch brings', async () => {
+  it('announces what came while the page slept, once the connection is back', async () => {
     const { seen, stop } = await start()
     FakeSocket.last.open()
     list = { ...list, seq: 12, quakes: [quake('b', 20), quake('a', 10)] }
     FakeSocket.last.say({ type: 'hello', seq: 12, serverTime: '', source: ok })
     await pass(0)
     expect(fetched).toHaveBeenCalledTimes(2)
-    expect(seen).not.toHaveBeenCalled()
+    expect(seen.mock.calls).toEqual([['new', 'b', []]])
+    expect(play.mock.calls).toEqual([['quake']])
+    stop()
+  })
+
+  it('and its tsunami messages, once', async () => {
+    const { seen, stop } = await start()
+    FakeSocket.last.open()
+    list = { ...list, seq: 12, quakes: [quake('c', 25, { tsunami: warning }), quake('b', 20), quake('a', 10, { tsunami: warning })] }
+    FakeSocket.last.say({ type: 'hello', seq: 12, serverTime: '', source: ok })
+    await pass(0)
+    expect(seen.mock.calls).toEqual([['update', 'a', ['tsunami']], ['new', 'b', []], ['new', 'c', []]])
+    expect(play.mock.calls).toEqual([['tsunami'], ['quake'], ['tsunami']])
+    list = { ...list, seq: 13 }
+    FakeSocket.last.say({ type: 'hello', seq: 13, serverTime: '', source: ok })
+    await pass(0)
+    expect(fetched).toHaveBeenCalledTimes(3)
+    expect(seen).toHaveBeenCalledTimes(3)
     stop()
   })
 
@@ -366,6 +399,107 @@ describe('useQuakes without a socket', () => {
     stop()
     await pass(300e3)
     expect(fetched).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('useQuakeDetail', () => {
+  /** What the live list has, and what the service still knows of besides. */
+  let [listed, older]: Quake[][] = [[], []]
+  let seq: number
+  let down: boolean
+  const fetched = vi.fn(async (url: string) => {
+    const id = new URL(url).pathname.split('/')[3]
+    if (!id) return new Response(JSON.stringify({ seq, generatedAt: '', allSince: null, source: ok, quakes: listed }))
+    if (down) throw new TypeError('failed')
+    const found = [...listed, ...older].find(q => q.id === id || q.wibIds.includes(id))
+    return found ? new Response(JSON.stringify({ quake: found, alerts: [] })) : new Response(JSON.stringify({ error: { code: 'not_found', message: '' } }), { status: 404 })
+  })
+  const asked = () => fetched.mock.calls.filter(([url]) => /quakes\/./.test(url)).length
+  const settle = () => vi.advanceTimersByTimeAsync(0)
+  /** The page of a quake, with the live list behind it. */
+  async function open(id: string) {
+    vi.resetModules()
+    vi.stubGlobal('fetch', fetched)
+    vi.stubGlobal('window', new EventTarget())
+    vi.stubGlobal('document', Object.assign(new EventTarget(), { visibilityState: 'visible', createElement: () => ({}) }))
+    const { startQuakes } = await import('~/composables/useQuakes')
+    const { useQuakeDetail } = await import('~/composables/useQuakeDetail')
+    const stop = startQuakes()
+    const page = () => {
+      const scope = effectScope()
+      return { ...scope.run(() => useQuakeDetail(id))!, leave: () => scope.stop() }
+    }
+    const first = page()
+    await settle()
+    FakeSocket.last.open()
+    return { ...first, page, stop }
+  }
+  /** The API sends no more than this when BMKG withdraws a quake. */
+  async function relist(quakes: Quake[]) {
+    listed = quakes
+    seq += 1
+    FakeSocket.last.say({ type: 'hello', seq, serverTime: '', source: ok })
+    await settle()
+  }
+  beforeEach(() => {
+    [listed, older, seq, down] = [[quake('b', 2, { mag: 5.2 }), quake('a', 1)], [], 1, false]
+    fetched.mockClear()
+  })
+
+  it('keeps nothing of a quake that BMKG withdraws, also for the next visit', async () => {
+    const { quake: shown, detail, failure, leave, page, stop } = await open('b')
+    expect([shown.value?.mag, detail.value?.quake.mag, asked()]).toEqual([5.2, 5.2, 1])
+    await relist([quake('a', 1)])
+    expect([shown.value, detail.value, failure.value?.kind]).toEqual([null, null, 'not-found'])
+    leave()
+    down = true
+    const again = page()
+    expect(again.quake.value).toBeNull()
+    await settle()
+    expect([again.quake.value, again.failure.value?.kind]).toEqual([null, 'unreachable'])
+    again.leave()
+    stop()
+  })
+  it('and nothing on a visit after it was withdrawn', async () => {
+    const { leave, page, stop } = await open('b')
+    leave()
+    await relist([quake('a', 1)])
+    const again = page()
+    await settle()
+    expect([again.quake.value, again.detail.value, again.failure.value?.kind]).toEqual([null, null, 'not-found'])
+    again.leave()
+    stop()
+  })
+  it('has it again when BMKG lists it again', async () => {
+    const { quake: shown, detail, failure, leave, stop } = await open('b')
+    await relist([quake('a', 1)])
+    await relist([quake('b', 2, { mag: 5.2 }), quake('a', 1)])
+    expect([shown.value?.mag, detail.value?.quake.mag, failure.value]).toEqual([5.2, 5.2, null])
+    leave()
+    stop()
+  })
+  it('keeps one that only grew too old for the list, and one that the service cannot be asked about', async () => {
+    const { quake: shown, detail, failure, leave, stop } = await open('a')
+    older = [quake('a', 1)]
+    await relist([quake('b', 2)])
+    expect([shown.value?.id, detail.value?.quake.id, failure.value, asked()]).toEqual(['a', 'a', null, 2])
+    leave()
+    const other = await open('b')
+    down = true
+    await relist([])
+    expect([other.quake.value?.id, other.detail.value?.quake.id, other.failure.value?.kind]).toEqual(['b', 'b', 'unreachable'])
+    other.leave()
+    stop()
+    other.stop()
+  })
+  it('keeps one whose id changes from an alert’s to BMKG’s own, without asking again', async () => {
+    const alert = '20261218140200'
+    listed = [quake(alert, 2, { bmgId: null, wibIds: [alert] })]
+    const { quake: shown, detail, leave, stop } = await open(alert)
+    await relist([quake('b', 2, { wibIds: [alert], updatedAt: '2' })])
+    expect([shown.value?.id, detail.value?.quake.id, asked()]).toEqual(['b', 'b', 1])
+    leave()
+    stop()
   })
 })
 

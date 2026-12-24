@@ -2,6 +2,7 @@
 /* What happened, should I care, and the best picture from each of the other tabs. */
 import type { QuakeDetail } from '~/types/api'
 import { computed, defineAsyncComponent, h, ref } from 'vue'
+import { useActiveWarning } from '~/components/tsunami/useTsunamis'
 import { useMinute } from '~/composables/useNow'
 import { solutions } from '~/lib/faultText'
 import { instructions, nearby } from '~/lib/overview'
@@ -29,6 +30,7 @@ const Movement = defineAsyncComponent(() => import('./overview/Movement.vue'))
 const { detail } = defineProps<{ detail: QuakeDetail }>()
 
 const now = useMinute()
+const warned = useActiveWarning(() => detail.quake)
 const near = computed(() => nearby(detail))
 const strongest = computed(() => detail.felt[0])
 const advice = computed(() => ((warningState(detail.quake, now.value) ?? 'active') !== 'active' ? [] : instructions(detail.alerts))) // the old evacuation text outlives its warning
@@ -39,13 +41,13 @@ const pointed = ref<string | null>(null)
 <template>
   <div class="space-y-12">
     <div class="space-y-6">
-      <TsunamiBlock v-if="detail.quake.tsunami" :detail="detail" />
+      <TsunamiBlock v-if="warned || detail.quake.tsunami" :detail="detail" />
       <FigureRow v-if="strongest || near">
         <KeyFigure v-if="strongest" :value="mmiLabel(strongest.lo, strongest.hi)">strongest felt, {{ mmiWord(strongest.hi).toLowerCase() }}</KeyFigure>
         <KeyFigure v-if="near" :value="`${near.km} km`">{{ near.direction }} of <span lang="id">{{ near.place }}</span></KeyFigure>
       </FigureRow>
       <div class="space-y-3">
-        <TsunamiBlock v-if="!detail.quake.tsunami" :detail="detail" />
+        <TsunamiBlock v-if="!detail.quake.tsunami" :detail="detail" own />
         <AdviceLine v-for="line in advice" :key="line.text" :line="line" />
       </div>
     </div>

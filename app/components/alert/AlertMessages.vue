@@ -10,11 +10,13 @@ import { Button } from '~/components/ui/button'
 import { useAreaAlert } from '~/composables/useAreaAlert'
 import { useArrivals } from '~/composables/useArrivals'
 import { useNow } from '~/composables/useNow'
+import { useQuakes } from '~/composables/useQuakes'
 import { formatDepth, since } from '~/lib/format'
 import { placeLang, placeName } from '~/lib/places'
 
 const { hit } = useAreaAlert()
 const { newcomer } = useArrivals()
+const { find } = useQuakes()
 const route = useRoute()
 const now = useNow()
 
@@ -25,7 +27,9 @@ const elsewhere = computed(() => {
   return quake && (quake.mag ?? 0) >= 5 && route.path !== '/' && route.params.id !== quake.id && dismissed.value !== quake.id ? quake : null
 })
 const shown = computed<{ quake: Quake, area: boolean } | null>(() => {
-  if (hit.value) return { quake: hit.value, area: true }
+  // it may stay for hours: as the list has the quake now, also after a lost connection. BMKG can have withdrawn it.
+  const own = hit.value && find(hit.value.id)
+  if (own) return { quake: own, area: true }
   return elsewhere.value && { quake: elsewhere.value, area: false }
 })
 

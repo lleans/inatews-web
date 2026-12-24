@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Quake, QuakeDetail } from '~/types/api'
 import { inArea, matches, parseAlert } from '~/lib/area'
-import { since, wibShort } from '~/lib/format'
+import { since, sinceShort, wibShort } from '~/lib/format'
 import { placeLang, placeName } from '~/lib/places'
 import { instructions, nearby, tsunamiState } from '~/lib/overview'
 import { headline } from '~/lib/quakeList'
@@ -72,6 +72,29 @@ describe('headline', () => {
     expect(headline([at(1, { id: 'small' }), at(130, { id: 'big', mag: 5.4 })], now)).toMatchObject({ quake: { id: 'small' }, notable: false })
     expect(headline([], now)).toBeNull()
   })
+
+  const warning = { subject: 'Warning Tsunami PD-2', headline: 'x', ended: false }
+  const warned = (minutes: number, more: Partial<Quake> = {}) => at(minutes, { id: 'warned', mag: 7.7, tsunami: warning, ...more })
+  const strong = at(3, { id: 'strong', mag: 5.2 })
+  const later = [at(1, { id: 'small' }), at(2, { id: 'felt', felt: 'III Ende' }), strong]
+  it('leads with the quake of a tsunami warning for as long as it is in force, whatever follows', () => {
+    for (const minutes of [5, 121, 24 * 60 - 1]) expect(headline([...later, warned(minutes)], now)?.quake.id, `after ${minutes} minutes`).toBe('warned')
+    expect(headline([...later, warned(60, { id: 'second' }), warned(90)], now)?.quake.id).toBe('second')
+  })
+  it('goes back to its rule when BMKG ends the warning, and a day after one that it never closes', () => {
+    const ended = { tsunami: { ...warning, ended: true } }
+    expect(headline([...later, warned(30, ended)], now)?.quake.id).toBe('felt')
+    expect(headline([later[0]!, warned(30, ended)], now)?.quake.id).toBe('warned')
+    expect(headline([later[0]!, warned(130, ended)], now)?.quake.id).toBe('small')
+    expect(headline([...later, warned(24 * 60)], now)?.quake.id).toBe('felt')
+    expect(headline([later[0]!, warned(24 * 60)], now)?.quake.id).toBe('small')
+  })
+  it('calls the warned quake the latest strong or felt one only until another follows', () => {
+    expect(headline([later[0]!, warned(200)], now)).toMatchObject({ notable: true, latest: true })
+    expect(headline([strong, warned(200)], now)).toMatchObject({ notable: true, latest: false })
+    expect(headline([strong], now)).toMatchObject({ notable: true, latest: true })
+    expect(headline([later[0]!], now)).toMatchObject({ notable: false, latest: true })
+  })
 })
 
 describe('area alert', () => {
@@ -94,7 +117,11 @@ describe('area alert', () => {
 })
 
 it('writes times', () => {
-  expect(wibShort('2026-12-18T07:06:48Z')).toBe('18 Dec, 14:06 WIB')
+  const now = Date.parse('2026-12-20T00:00:00Z')
+  expect(wibShort('2026-12-18T07:06:48Z', now)).toBe('18 Dec, 14:06 WIB')
+  // a date without a year is read as the last such day
+  expect(sinceShort('2025-07-29T23:24:50Z', Date.parse('2026-01-02T00:00:00Z'))).toBe('30 Jul, 06:24 WIB')
+  expect(sinceShort('2025-07-29T23:24:50Z', now)).toBe('30 Jul 2025, 06:24 WIB')
   expect(since('2026-12-18T07:06:48Z', Date.parse('2026-12-18T07:07:49Z'))).toBe('61 seconds ago')
   expect(since('2026-12-18T07:06:48Z', Date.parse('2026-12-18T10:06:48Z'))).toBe('3 hours ago')
   // 11 min 31 s, but a list was last drawn at 11 min 22 s

@@ -23,7 +23,8 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   }
   if (res.ok) return await res.json() as T
   const body = await res.json().catch(() => null) as ApiError | null
-  throw new ApiFailure(res.status === 404 ? 'not-found' : 'server', body?.error.message ?? `The earthquake service answered ${res.status}.`)
+  const missing = res.status === 404 || body?.error.code === 'bad_id' // no quake can have such an id
+  throw new ApiFailure(missing ? 'not-found' : 'server', body?.error.message ?? `The earthquake service answered ${res.status}.`)
 }
 
 export const api = {

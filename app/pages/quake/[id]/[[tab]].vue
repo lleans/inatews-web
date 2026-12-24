@@ -9,15 +9,14 @@ import QuakeHeader from '~/components/detail/QuakeHeader.vue'
 import ShrinkHeader from '~/components/ShrinkHeader.vue'
 import SidePanel from '~/components/SidePanel.vue'
 import { Button } from '~/components/ui/button'
+import { useActiveWarning } from '~/components/tsunami/useTsunamis'
 import { showQuake } from '~/composables/useMapOverlay'
-import { useMinute } from '~/composables/useNow'
 import { useSwipe } from '~/composables/useSwipe'
 import { usePageHead } from '~/composables/usePageHead'
 import { useQuakeDetail } from '~/composables/useQuakeDetail'
 import { BMKG_TSUNAMI } from '~/lib/links'
 import { quakeTitle } from '~/lib/share'
 import { stationCode } from '~/lib/stationHistory'
-import { warningState } from '~/lib/tsunami/state'
 
 const StationHistory = defineAsyncComponent(() => import('~/components/detail/StationHistory.vue'))
 const TABS: { id: string, label: string, view: Component }[] = [
@@ -36,7 +35,7 @@ const route = useRoute()
 const id = String(route.params.id)
 const { quake, detail, failure, retry } = useQuakeDetail(id)
 showQuake(quake)
-const now = useMinute()
+const warned = useActiveWarning(() => quake.value)
 
 const tab = computed({
   get: () => (TABS.some(t => t.id === route.params.tab) ? String(route.params.tab) : 'overview'),
@@ -133,7 +132,7 @@ usePageHead(`/quake/${id}`, () => {
         </div>
         </div>
       </div>
-      <NuxtLink v-if="quake && warningState(quake, now) === 'active' && tab !== 'overview'" :to="`/quake/${id}/overview`" replace class="flex min-h-14 items-center gap-3 bg-hot-solid px-5 font-semibold text-white lg:px-8">
+      <NuxtLink v-if="warned && tab !== 'overview'" :to="`/quake/${id}/overview`" replace class="flex min-h-14 items-center gap-3 bg-hot-solid px-5 font-semibold text-white lg:px-8">
         <TriangleAlert class="size-5" aria-hidden="true" />BMKG tsunami warning
       </NuxtLink>
       <div ref="panes" class="min-h-[calc(var(--showing,0px)-7.05rem)] touch-pan-y" :style="side ? { '--pane-x': `${side * 30}%`, '--pane-y': '0px' } : undefined">

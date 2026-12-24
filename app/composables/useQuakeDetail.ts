@@ -32,6 +32,10 @@ export function useQuakeDetail(id: string) {
     } catch (e) {
       if (mine.signal.aborted) return
       failure.value = e instanceof ApiFailure ? e : new ApiFailure('server', String(e))
+      if (failure.value.kind !== 'not-found') return
+      // BMKG has withdrawn it: what we held must not go on as if it were real
+      fetched.value = null
+      seen.delete(id)
     }
   }
 
@@ -44,6 +48,8 @@ export function useQuakeDetail(id: string) {
 
   load()
   const { off } = onQuake(({ message }) => { if (hasId(message.quake, id)) load() })
+  // gone from the list: withdrawn, or only too old for it, which the service knows. Or back in it.
+  watch(() => Boolean(find(id)), (listed) => { if (!listed || failure.value) load() })
   watch(state, (now) => { if (now === 'live' && failure.value) load() })
   onScopeDispose(() => {
     off()

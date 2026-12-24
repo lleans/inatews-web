@@ -11,11 +11,11 @@ const strength = (s: StationShaking) => `${formatGal(peakGal(s))} gal`
 const level = (s: StationShaking) => (s.mmi ? `MMI ${mmiLabel(s.mmi)}` : 'MMI not given')
 
 export const describeReading = (s: StationShaking) =>
-  `${s.name} (${s.code}): ${[strength(s), s.km === null ? '' : `${Math.round(s.km)} km from the source`, level(s)].filter(Boolean).join(' · ')}`
+  `${s.name} (${s.code}): ${[strength(s), s.km === null ? '' : `${Math.round(s.km)} km away`, level(s)].filter(Boolean).join(' · ')}`
 
 /** The wave times are our estimate: this list has none. */
 export const shakingPins = (shaking: StationShaking[], quake: LatLon & { depth: number | null }): StationPin[] => shaking.map((s) => {
-  const km = s.km ?? haversine(quake, s)
+  const km = haversine(quake, s)
   return {
     code: s.code, lat: s.lat, lon: s.lon, title: `${s.name} (${s.code})`, detail: s.mmi ? `MMI ${mmiLabel(s.mmi)} here · ${strength(s)}` : `${strength(s)} here`,
     reach: reach(km, travelTimes(km, quake.depth).p, false),

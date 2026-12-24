@@ -148,7 +148,7 @@ export function createGaugeMarks(map: Map, onChoose: (key: string) => void, onPo
       const keep = new globalThis.Map(next.gauges.map(g => [g.key, g]))
       for (const [key, { marker, gauge }] of marks) {
         const still = keep.get(key)
-        if (still && still.height === gauge.height && still.name === gauge.name) continue
+        if (still && still.height === gauge.height && still.name === gauge.name && still.lat === gauge.lat && still.lon === gauge.lon) continue
         marker.remove()
         marks.delete(key)
       }

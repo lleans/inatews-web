@@ -7,9 +7,9 @@ const folder = new URL('../.output/public/_nuxt/', import.meta.url)
 const files = readdirSync(folder)
 const read = file => readFileSync(new URL(file, folder))
 
-/** The file of a chunk, such as "QuakeMap" for QuakeMap.B4IuKwGv.js. */
+/** The file of a chunk, such as "QuakeMap" for QuakeMap.B4IuKwGv.js. If two have that name, the larger is the page. */
 function chunk(name) {
-  const file = files.find(f => f.startsWith(`${name}.`) && f.endsWith('.js'))
+  const file = files.filter(f => f.startsWith(`${name}.`) && f.endsWith('.js')).sort((a, b) => read(b).length - read(a).length)[0]
   if (!file) throw new Error(`There is no ${name} chunk in the build`)
   return file
 }

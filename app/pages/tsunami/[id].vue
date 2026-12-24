@@ -17,8 +17,10 @@ import WarningSteps from '~/components/tsunami/WarningSteps.vue'
 import { Button } from '~/components/ui/button'
 import { showQuake } from '~/composables/useMapOverlay'
 import { usePageHead } from '~/composables/usePageHead'
+import { useQuakes } from '~/composables/useQuakes'
 import { formatMag, wibDate } from '~/lib/format'
 import { BMKG_TSUNAMI } from '~/lib/links'
+import { hasId } from '~/lib/quakeList'
 import { gaugeKey, gaugesOf, openingStep, stateTag, stepsOf } from '~/lib/tsunami/events'
 import { recordingOf } from '~/lib/tsunami/gauges'
 import { placeName } from '~/lib/places'
@@ -26,12 +28,15 @@ import { placeName } from '~/lib/places'
 definePageMeta({ key: route => `tsunami ${String(route.params.id)}` })
 const id = String(useRoute().params.id)
 const { events, failure, retry, find } = useTsunamis()
+const { cut } = useQuakes()
+/** BMKG's newest messages may not have reached this page. Then we do not know what BMKG has not said. */
+const unheard = computed(() => cut.value || Boolean(failure.value))
 
 const event = computed(() => find(id))
 const active = computed(() => event.value?.state === 'active')
 /** A warning in force that is not the event on this page, or whose details have not reached it. */
 const warned = useActiveWarning()
-const mine = computed(() => Boolean(warned.value && (warned.value.id === id || warned.value.wibIds.includes(id))))
+const mine = computed(() => Boolean(warned.value && hasId(warned.value, id)))
 const elsewhere = computed(() => Boolean(warned.value && event.value && !active.value && !event.value.messages.some(m => warned.value!.wibIds.includes(m.wibId))))
 const steps = computed(() => (event.value ? stepsOf(event.value) : []))
 const current = ref(0)
@@ -103,7 +108,7 @@ usePageHead(`/tsunami/${id}`, () => {
 
     <div v-if="!event" class="space-y-6 px-5 pb-8 lg:px-8">
       <WarningBlock v-if="warned" :headline="warned.tsunami!.headline" />
-      <p v-if="events && mine" class="t-caption" role="status">No coasts or heights yet.</p>
+      <p v-if="events && mine" class="t-caption" role="status">{{ unheard ? 'We cannot reach BMKG’s messages now.' : 'No coasts or heights yet.' }}</p>
       <p v-else-if="!events && !failure" class="t-caption" role="status">Loading…</p>
       <div v-else role="alert">
         <h2 class="font-semibold">{{ events ? 'Tsunami not found' : 'The messages did not load' }}</h2>
@@ -119,8 +124,8 @@ usePageHead(`/tsunami/${id}`, () => {
         <h2 class="t-body mb-4 font-semibold">The warning</h2>
         <WarningSteps v-model="current" :steps="steps" />
       </section>
-      <MissingNote v-if="event.state === 'unknown'">No closing message from BMKG.</MissingNote>
-      <EventWater v-model:pointed="pointed" :event="event" :gauges="gauges" :recorded="recording!" @name="choose"><FrontControl v-if="front.available.value" :front="front" /></EventWater>
+      <MissingNote v-if="event.state === 'unknown'">{{ unheard ? 'We cannot reach BMKG’s messages now.' : 'No closing message from BMKG.' }}</MissingNote>
+      <EventWater v-model:pointed="pointed" :event="event" :gauges="gauges" :recorded="recording!" :unheard="unheard" @name="choose"><FrontControl v-if="front.available.value" :front="front" /></EventWater>
       <section v-if="gauges.length">
         <h2 class="t-body mb-2 font-semibold">Highest at each gauge</h2>
         <GaugeList v-model:pointed="pointed" :chosen="chosen" :gauges="gauges" :reported="reported" @choose="choose" />

@@ -31,7 +31,13 @@ describe('shaking', () => {
   it('pins every station as recorded', () => {
     const pins = shakingPins(read.shaking, read.quake)
     expect(pins.every(p => p.recorded)).toBe(true)
-    expect(pins[0]).toMatchObject({ code: 'WLTFM', tone: 'warm', detail: 'MMI IV here · 39 gal', reach: expect.stringMatching(/^34 km, ≈ \+\d+ s$/) })
+    expect(pins[0]).toMatchObject({ code: 'WLTFM', tone: 'warm', detail: 'MMI IV here · 39 gal', reach: expect.stringMatching(/^31 km, ≈ \+\d+ s$/) })
+  })
+
+  it('gives the way to the epicentre, where the line on the map ends', () => {
+    // BMKG measures to the broken fault, which begins nearer for a great quake: Kuwus on 15 August 2026
+    const kuwus = { ...read.shaking[0]!, lat: -8.565, lon: 120.313, km: 91 }
+    expect(shakingPins([kuwus], { lat: -8.4, lon: 121.39, depth: 15 })[0]!.reach).toBe('120 km, ≈ +20 s')
   })
 })
 
