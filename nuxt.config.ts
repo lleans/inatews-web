@@ -1,4 +1,8 @@
+import { readFile, writeFile } from 'node:fs/promises'
 import tailwindcss from '@tailwindcss/vite'
+
+/** Where the API is. Development does without it and uses the API on this computer. */
+const API_URL = process.env.API_URL ? new URL(process.env.API_URL).origin : ''
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxtjs/color-mode'],
@@ -26,8 +30,18 @@ export default defineNuxtConfig({
   // Cloudflare sets CF_PAGES in its build, which would make Nitro pick another output folder.
   // /tsunami as tsunami.html: a folder would redirect to /tsunami/.
   nitro: { preset: 'static', prerender: { autoSubfolderIndex: false } },
+  hooks: {
+    // The security policy in public/_headers names the API too.
+    'nitro:build:public-assets': async (nitro) => {
+      if (!API_URL) throw new Error('Set API_URL to the address of the API, for example https://api.example.com')
+      const file = `${nitro.options.output.publicDir}/_headers`
+      const headers = await readFile(file, 'utf8')
+      await writeFile(file, headers.replace('{API_URL}', `${API_URL} ${API_URL.replace('http', 'ws')}`))
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
+    define: { 'import.meta.env.API_URL': JSON.stringify(API_URL) },
     // MapLibre finds its worker next to its own file, which pre-bundling would move.
     optimizeDeps: { exclude: ['maplibre-gl'] },
     server: { fs: { allow: ['..'] } },

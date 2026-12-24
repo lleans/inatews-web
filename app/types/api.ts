@@ -1,4 +1,4 @@
-/* What the API at api-quake.lleans.dev answers.
+/* What the API answers.
    All times are UTC ISO 8601 with Z. Distances km, depths km, coordinates decimal degrees (S and W negative).
    `null` means BMKG has not published it. The API never fills a gap with a guess of its own. */
 

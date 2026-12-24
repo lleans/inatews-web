@@ -1,7 +1,7 @@
 # Earthquake page
 
 The site: a live map and list of earthquakes in Indonesia, a page for each quake, and the tsunami pages. Static files,
-built with Nuxt. Most of what it shows comes from the API at `api-quake.lleans.dev`, whose answers are described in
+built with Nuxt. Most of what it shows comes from our API, whose answers are described in
 [`app/types/api.ts`](app/types/api.ts). Unofficial: for warnings, go to [BMKG](https://inatews.bmkg.go.id).
 
 ## Run, test, build
@@ -16,8 +16,9 @@ npm run build    # static files in .output/public
 npm run size     # gzipped size of what each page loads, after a build
 ```
 
-The address of the API in production is one constant in `app/lib/api.ts`. It also stands in the security policy in
-`public/_headers`. Cloudflare Pages reads that file, `public/_redirects` and `wrangler.toml`.
+A build needs the address of the API in the environment variable `API_URL`, for example in a file `.env` (see
+`.env.example`). It goes into the pages and into the security policy in `public/_headers`. On Cloudflare Pages it is set
+under Settings > Variables and Secrets; a change takes effect with the next deployment.
 
 ## Where things are
 

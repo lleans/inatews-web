@@ -1,7 +1,8 @@
 import type { ApiError, Arrivals, QuakeDetail, QuakeList, StationHistory, StationList, TsunamiList } from '~/types/api'
 import { MONTH_MAG } from './quakeList'
 
-export const API_BASE = import.meta.dev ? 'http://127.0.0.1:8787' : 'https://api-quake.lleans.dev'
+/** From the environment variable API_URL, when the site is built (nuxt.config.ts). */
+export const API_BASE: string = import.meta.env.API_URL || 'http://127.0.0.1:8787'
 export const LIVE_URL = `${API_BASE.replace('http', 'ws')}/v1/live`
 
 /** What went wrong, in terms a page can act on. */
