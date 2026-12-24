@@ -100,10 +100,10 @@ usePageHead(`/quake/${id}`, () => {
 <template>
   <SidePanel ref="panel" wide back="/">
     <ShrinkHeader ref="header">
-      <div class="flex items-center gap-1 px-4 pb-1 pt-1 lg:gap-2 lg:px-8 lg:pb-5 lg:pt-6">
+      <div class="flex items-center gap-1 px-4 pb-2 pt-1 lg:gap-2 lg:px-8 lg:pb-5 lg:pt-6">
         <div data-shrink="mark"><BackLink /></div>
         <QuakeHeader v-if="quake" :quake="quake" />
-        <div v-else class="h-16 lg:h-17" />
+        <div v-else class="h-20 lg:h-21" />
       </div>
     </ShrinkHeader>
 

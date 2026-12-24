@@ -101,6 +101,7 @@ defineExpose({ lineAt: () => to })
 }
 
 @keyframes shrink { to { transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--scale, 1)); } }
-@keyframes shrink-away { 30% { opacity: 0; } to { opacity: 0; visibility: hidden; } }
+/* Gone as soon as it is not seen: the line would arrive under a link that still opens. */
+@keyframes shrink-away { 30%, to { opacity: 0; visibility: hidden; } }
 @keyframes shrink-rule { 0%, 70% { opacity: 0; } }
 </style>

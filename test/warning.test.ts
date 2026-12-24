@@ -424,6 +424,19 @@ it.each<[string, Alert[], string]>([
   expect(page()).not.toContain('so far')
 })
 
+it('says on every tab where a quake was, with the way to Google Maps, and moves with BMKG’s revision', async () => {
+  const place = () => [...document.querySelectorAll<HTMLAnchorElement>('main a[href*="google.com/maps"]')].map(a => [a.textContent?.trim(), a.getAttribute('aria-label'), new URL(a.href).searchParams.get('query'), a.target, a.rel])
+  list = [{ ...after, lat: -6.999, lon: 105.31 }]
+  await open('/quake/after')
+  const before = [['6.999° S, 105.310° E', '6.999° S, 105.310° E, open in Google Maps', '-6.999,105.31', '_blank', 'noopener noreferrer']]
+  expect(place()).toEqual(before)
+  await router.push('/quake/after/updates')
+  await settle()
+  expect(place()).toEqual(before)
+  await push({ ...after, lat: 0.52, lon: 97.4 })
+  expect(place()).toEqual([['0.52° N, 97.40° E', '0.52° N, 97.40° E, open in Google Maps', '0.52,97.4', '_blank', 'noopener noreferrer']])
+})
+
 describe('the way to a tsunami', () => {
   const event = (id: string, quakeId: string | null, ...wibIds: string[]): TsunamiEvent => ({
     id, quakeId, state: 'active', time: main.time, lat: -8.4, lon: 121.4, depth: 15, mag: 7.7, place: '', placeLang: 'id',
