@@ -47,6 +47,7 @@ showArea(() => draft.value?.area ?? null)
 
 const dirty = computed(() => draft.value !== null && JSON.stringify(draft.value) !== clean.value)
 watch(dirty, (now) => { if (now) done.value = '' })
+watch(event, () => { done.value = '' })
 onBeforeRouteLeave(() => !dirty.value || !unlocked.value || confirm('Leave without saving?'))
 
 /** What still has to be filled in, said before the API has to refuse it. */
@@ -123,7 +124,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
           </div>
           <HookEditor
             v-if="overview" :key="draft.hooks[open]!.id" v-model:address="draft.hooks[open]!.address" v-model:template="draft.hooks[open]!.template" v-model:event="event"
-            :overview="overview" :stored="stored?.hooks.find(h => h.id === draft!.hooks[open]!.id)"
+            :overview="overview" :name="draft.name" :stored="stored?.hooks.find(h => h.id === draft!.hooks[open]!.id)"
           />
         </section>
 

@@ -43,5 +43,6 @@ export const useWatchdog = () => ({
   save: (id: string, watch: WantedWatch) => run('PUT', `/${id}`, watch),
   remove: (id: string) => run('DELETE', `/${id}`),
   test: (id: string, event: WatchEvent) => run('POST', `/${id}/test`, { event }),
-  preview: (template: string, event: WatchEvent) => askWatchdog<Preview>(key.value, 'POST', '/preview', { template, event }),
+  /** Exactly what `test` sends for that kind, once the message is stored. */
+  preview: (template: string, event: WatchEvent, name: string) => askWatchdog<Preview>(key.value, 'POST', '/preview', { template, event, name }),
 })

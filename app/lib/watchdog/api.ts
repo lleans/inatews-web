@@ -3,7 +3,7 @@
 import type { Area } from '~/lib/area'
 import { API_BASE } from '~/lib/api'
 
-export type WatchEvent = 'quake' | 'tsunami' | 'test'
+export type WatchEvent = 'quake' | 'tsunami'
 export interface Sent { at: string, ok: boolean, note: string }
 /** `address` is only its host and end: the API never gives the whole one back. */
 export interface Hook { id: string, address: string, template: string, last: Sent | null }

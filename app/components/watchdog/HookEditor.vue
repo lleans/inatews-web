@@ -12,7 +12,7 @@ import { sinceShort } from '~/lib/format'
 import { presetFor } from '~/lib/watchdog/api'
 import { variables } from '~/lib/watchdog/highlight'
 
-const { overview, stored } = defineProps<{ overview: Overview, /** As the API has it; missing while it is new. */ stored?: Hook }>()
+const { overview, name, stored } = defineProps<{ overview: Overview, /** The alert's. */ name: string, /** As the API has it; missing while it is new. */ stored?: Hook }>()
 /** Undefined keeps the stored one. */
 const address = defineModel<string | undefined>('address', { required: true })
 const template = defineModel<string>('template', { required: true })
@@ -43,11 +43,13 @@ const result = ref<Preview | null>(null)
 let asked = 0
 async function look() {
   const mine = ++asked
-  const answer = await preview(template.value, event.value).catch((e: Error): Preview => ({ ok: false, line: null, message: e.message }))
+  const answer = await preview(template.value, event.value, name.trim()).catch((e: Error): Preview => ({ ok: false, line: null, message: e.message }))
   if (mine === asked) result.value = answer
 }
-watch(template, useDebounceFn(look, 700))
+watch([template, () => name], useDebounceFn(look, 700))
 watch(event, look, { immediate: true })
+// sending uploads the picture, and then it has another address
+watch(() => stored?.last?.at, look)
 const mistake = computed(() => (result.value?.ok === false ? result.value : null))
 /** The last good one stays while a mistake is being typed. */
 const message = ref('')
