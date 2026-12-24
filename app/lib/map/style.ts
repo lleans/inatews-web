@@ -2,6 +2,7 @@
    to the page's tokens, with our own layers on top. Roads and buildings say nothing about quakes. */
 
 import type { ExpressionSpecification, GeoJSONSourceSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl'
+import { AGES } from '~/lib/age'
 import { DEPTH_BANDS } from '~/lib/depth'
 import { FAULT_HUE, faultLayers } from './faults'
 import { dashes, FAINT, LINE_WIDTH } from './links'
@@ -36,6 +37,11 @@ export function dotScale(zoom: number): number {
 const dotRadius = (more = 0): ExpressionSpecification =>
   ['interpolate', ['linear'], ['zoom'], ...DOT_SCALE.flatMap(([z, k]): [number, ExpressionSpecification] => [z, ['+', ['*', ['get', 'radius'], k], more]])] as unknown as ExpressionSpecification
 
+/** The older a quake, the fainter. `more` is for its edge, which keeps the faintest ones findable. */
+export const strength = (more = 0): ExpressionSpecification =>
+  ['match', ['get', 'age'], ...AGES.flatMap((a, step) => [step, Math.min(1, a.strength + more)]), 1] as unknown as ExpressionSpecification
+export const EDGE = 0.15
+
 function ownLayers(theme: Theme): LayerSpecification[] {
   const c = PALETTE[theme]
   const { shallow, medium, deep } = DEPTH_BANDS
@@ -55,7 +61,7 @@ function ownLayers(theme: Theme): LayerSpecification[] {
     pulse('first-pulse', 'first', c.first),
     line('links-line', 'links', link, ['case', ['get', 'recorded'], 0.95, 0.5]),
     pulse('links-pulse', 'links', link),
-    { id: 'quakes', type: 'circle', source: 'quakes', layout: { 'circle-sort-key': ['get', 'mag'] }, paint: { 'circle-radius': dotRadius(), 'circle-color': depth, 'circle-opacity': 0.92, 'circle-stroke-width': 1, 'circle-stroke-color': ['match', ['get', 'band'], 'deep', medium[theme], c.edge] } },
+    { id: 'quakes', type: 'circle', source: 'quakes', layout: { 'circle-sort-key': ['-', ['get', 'mag'], ['*', 10, ['get', 'age']]] }, paint: { 'circle-radius': dotRadius(), 'circle-color': depth, 'circle-opacity': strength(), 'circle-stroke-opacity': strength(EDGE), 'circle-stroke-width': 1, 'circle-stroke-color': ['match', ['get', 'band'], 'deep', medium[theme], c.edge] } },
     { id: 'stations', type: 'symbol', source: 'stations', layout: { 'icon-image': ['concat', ['get', 'icon'], `-${theme}`], 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'order'] } },
     { id: 'track-edge', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.edge, 'line-width': 6, 'line-opacity': 0.8 } },
     { id: 'track-line', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.ink, 'line-width': 2, 'line-opacity': ['interpolate', ['linear'], ['get', 'age'], 0, 0.35, 1, 0.95] } },

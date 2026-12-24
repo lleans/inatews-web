@@ -7,6 +7,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Quake } from '~/types/api'
 import type { OpenStation, StationPin, TrackPoint } from '~/composables/useMapOverlay'
+import { ageStep } from '~/lib/age'
 import { boxRing, NEAR_KM, type Area, type Box } from '~/lib/area'
 import { depthBand } from '~/lib/depth'
 import { formatDepth, formatMag, wibShort } from '~/lib/format'
@@ -15,7 +16,7 @@ import { circle, haversine, unwrap, unwrapped, type LatLon } from '~/lib/geo'
 import { sameQuake } from '~/lib/quakeList'
 import type { Rings } from '~/lib/replay'
 import { drawStationIcon, stationIcon } from './stationIcon'
-import { dotScale, mapStyle, SOURCES, type SourceId, type Theme } from './style'
+import { dotScale, EDGE, mapStyle, SOURCES, strength, type SourceId, type Theme } from './style'
 import { drawTrack } from './track'
 import { createStationMark } from './stationMark'
 import { createLinks, fanOf } from './links'
@@ -36,8 +37,8 @@ type Properties = Record<string, string | number>
 const mark = ({ lat, lon }: LatLon, properties: Properties): Feature<Point> => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: [unwrap(lon), lat] } })
 const polygon = (ring: [number, number][], properties: Properties = {}): Feature<Polygon> => ({ type: 'Feature', properties, geometry: { type: 'Polygon', coordinates: [ring] } })
 const line = (coordinates: [number, number][], properties: Properties): Feature<LineString> => ({ type: 'Feature', properties, geometry: { type: 'LineString', coordinates } })
-const dot = (q: Quake) => mark(q, {
-  id: q.id, mag: q.mag ?? 0, radius: radius(q.mag), band: depthBand(q.depth),
+const dot = (q: Quake, now = Date.now()) => mark(q, {
+  id: q.id, age: ageStep(q.time, now), mag: q.mag ?? 0, radius: radius(q.mag), band: depthBand(q.depth),
   title: `M${formatMag(q.mag)} ${placeName(q.place)}`, detail: `${wibShort(q.time)} · ${formatDepth(q.depth)}`,
 })
 
@@ -120,8 +121,8 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
   let dimmed = false
   /** What the style is told at runtime, so it can be told again after a change of theme. */
   function dress() {
-    map.setPaintProperty('quakes', 'circle-opacity', dimmed ? 0.2 : 0.92)
-    map.setPaintProperty('quakes', 'circle-stroke-opacity', dimmed ? 0.2 : 1)
+    map.setPaintProperty('quakes', 'circle-opacity', dimmed ? 0.2 : strength())
+    map.setPaintProperty('quakes', 'circle-stroke-opacity', dimmed ? 0.2 : strength(EDGE))
     for (const id of ['selected-dot', 'selected-ring']) map.setLayoutProperty(id, 'visibility', tracking ? 'none' : 'visible') // they would cover the path
     faults.dress()
   }
@@ -227,8 +228,9 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
     map,
     setFaults: faults.set,
     camera,
-    setQuakes(quakes: Quake[]) {
-      fill('quakes', quakes.map(dot))
+    /** `now` in ms: a dot fades as its quake gets older. */
+    setQuakes(quakes: Quake[], now: number) {
+      fill('quakes', quakes.map(q => dot(q, now)))
     },
 
     /** Fade the other quakes while stations or a track are the subject. */

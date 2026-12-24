@@ -12,6 +12,7 @@ import { useFaults } from '~/composables/useFaults'
 import { useFollow } from '~/composables/useFollow'
 import { useMapHandle } from '~/composables/useMapHandle'
 import { useMapOverlay } from '~/composables/useMapOverlay'
+import { useMinute } from '~/composables/useNow'
 import { useQuakeFilter } from '~/composables/useQuakeFilter'
 import { useQuakes } from '~/composables/useQuakes'
 import { useStationHistory } from '~/composables/useStationHistory'
@@ -64,7 +65,8 @@ function draw<T>(source: () => T, apply: (value: T, map: QuakeMapHandle) => void
 }
 
 watch(theme, next => map.value?.setTheme(next))
-draw(() => (landing.value ? shown.value.filter(q => !hasId(q, landing.value!)) : shown.value), (list, map) => map.setQuakes(list))
+const minute = useMinute()
+draw(() => ({ list: landing.value ? shown.value.filter(q => !hasId(q, landing.value!)) : shown.value, now: minute.value }), ({ list, now }, map) => map.setQuakes(list, now))
 draw(() => faults.value, (on, map) => {
   if (on) faultsFailed.value = false
   map.setFaults(on).catch((e) => {
