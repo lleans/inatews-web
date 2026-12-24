@@ -16,6 +16,8 @@ const { overview, stored } = defineProps<{ overview: Overview, /** As the API ha
 /** Undefined keeps the stored one. */
 const address = defineModel<string | undefined>('address', { required: true })
 const template = defineModel<string>('template', { required: true })
+/** What the example shows; the page's test sends the same kind. */
+const event = defineModel<WatchEvent>('event', { required: true })
 
 const CONDITION = '{% if mag >= 5 %}…{% else %}…{% endif %}'
 const LOOP = '{% for f in felt %}{{ f.place }}{% endfor %}'
@@ -37,7 +39,6 @@ function pick(name: string) {
 }
 
 const EVENTS: { id: WatchEvent, label: string }[] = [{ id: 'quake', label: 'Quake' }, { id: 'tsunami', label: 'Tsunami' }]
-const event = ref<WatchEvent>('quake')
 const result = ref<Preview | null>(null)
 let asked = 0
 async function look() {

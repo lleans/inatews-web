@@ -12,7 +12,7 @@ import KeyGate from '~/components/watchdog/KeyGate.vue'
 import { showArea } from '~/composables/useMapOverlay'
 import { useWatchdog } from '~/composables/useWatchdog'
 import { NEAR_KM, type Area } from '~/lib/area'
-import { newId, type WantedHook } from '~/lib/watchdog/api'
+import { newId, type WantedHook, type WatchEvent } from '~/lib/watchdog/api'
 
 const MAX_HOOKS = 3
 
@@ -28,6 +28,8 @@ const clean = ref('')
 const open = ref(0)
 /** The sheet of a phone gets out of the way then: the map is under it. */
 const drawing = ref(false)
+/** Which kind of message is looked at and tested. */
+const event = ref<WatchEvent>('quake')
 const done = ref('')
 
 const newHook = (): WantedHook => ({ id: newId(), address: '', template: overview.value!.presets[0]!.text })
@@ -65,9 +67,9 @@ async function store() {
   if (fresh) navigateTo(`/watchdog/${id}`, { replace: true })
 }
 async function tryIt() {
-  if (!await test(id)) return
+  if (!await test(id, event.value)) return
   const failed = stored.value!.hooks.filter(h => !h.last?.ok).length
-  done.value = failed ? `Sent, but ${failed} of ${stored.value!.hooks.length} failed.` : 'Test sent.'
+  done.value = failed ? `Sent, but ${failed} of ${stored.value!.hooks.length} failed.` : `${event.value === 'tsunami' ? 'Tsunami' : 'Quake'} test sent.`
 }
 async function drop() {
   if (!confirm(`Delete “${stored.value!.name}”?`) || !await remove(id)) return
@@ -120,7 +122,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
             <Tip v-if="draft.hooks.length > 1" text="Remove this webhook"><Button variant="ghost" size="icon" class="ml-auto" @click="dropHook"><Trash2 /></Button></Tip>
           </div>
           <HookEditor
-            v-if="overview" :key="draft.hooks[open]!.id" v-model:address="draft.hooks[open]!.address" v-model:template="draft.hooks[open]!.template"
+            v-if="overview" :key="draft.hooks[open]!.id" v-model:address="draft.hooks[open]!.address" v-model:template="draft.hooks[open]!.template" v-model:event="event"
             :overview="overview" :stored="stored?.hooks.find(h => h.id === draft!.hooks[open]!.id)"
           />
         </section>
@@ -132,7 +134,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
           <div class="flex gap-2">
             <Button type="submit" class="flex-1" :disabled="busy || !dirty || Boolean(missing)">{{ busy ? 'Working…' : 'Save' }}</Button>
             <template v-if="stored">
-              <Button variant="outline" :disabled="busy || dirty" @click="tryIt">Send a test</Button>
+              <Button variant="outline" :disabled="busy || dirty" @click="tryIt">Send a {{ event }} test</Button>
               <Button variant="ghost" :disabled="busy" @click="drop">Delete</Button>
             </template>
           </div>

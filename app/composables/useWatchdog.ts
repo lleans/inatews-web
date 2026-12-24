@@ -42,6 +42,6 @@ export const useWatchdog = () => ({
   load: () => run('GET'),
   save: (id: string, watch: WantedWatch) => run('PUT', `/${id}`, watch),
   remove: (id: string) => run('DELETE', `/${id}`),
-  test: (id: string) => run('POST', `/${id}/test`),
+  test: (id: string, event: WatchEvent) => run('POST', `/${id}/test`, { event }),
   preview: (template: string, event: WatchEvent) => askWatchdog<Preview>(key.value, 'POST', '/preview', { template, event }),
 })
