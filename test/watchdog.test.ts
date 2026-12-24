@@ -29,6 +29,11 @@ describe('the message editor', () => {
     expect(all.map(v => v.name)).toEqual(['mag', 'town.name', 'town.km', 'felt', 'tsunami', 'depth'])
     expect(all[1]).toEqual({ name: 'town.name', insert: '{{ town.name }}', now: 'Liwa' })
     expect(all[3]!.insert).toContain('{% for f in felt %}')
+    // a quake alone has no tsunami, so a bare value would be refused
+    expect(variables({ tsunami: { news: 'Tsunami test', measured: null } })).toEqual([
+      { name: 'tsunami.news', insert: '{% if tsunami %}{{ tsunami.news }}{% endif %}', now: 'Tsunami test' },
+      { name: 'tsunami.measured', insert: '{% if tsunami %}{{ tsunami.measured }}{% endif %}', now: 'nothing yet' },
+    ])
   })
 })
 

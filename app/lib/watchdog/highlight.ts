@@ -48,6 +48,10 @@ export function variables(sample: Record<string, unknown>): Variable[] {
     if (Array.isArray(value)) {
       return [{ name, insert: `{% for f in ${name} %}{{ f.level }} {{ f.place }}{% if not loop.last %}, {% endif %}{% endfor %}`, now: value.length ? `list of ${value.length}` : 'empty list' }]
     }
+    // a quake alone has none, so each part goes in with its question
+    if (name === 'tsunami' && value) {
+      return Object.entries(value).map(([part, now]) => ({ name: `tsunami.${part}`, insert: `{% if tsunami %}{{ tsunami.${part} }}{% endif %}`, now: now === null ? 'nothing yet' : String(now) }))
+    }
     if (value && typeof value === 'object') return variables(value as Record<string, unknown>).map(v => ({ name: `${name}.${v.name}`, insert: `{{ ${name}.${v.name} }}`, now: v.now }))
     if (name === 'tsunami') return [{ name, insert: '{% if tsunami %}{{ tsunami.headline }}{% endif %}', now: 'only with a tsunami message' }]
     return [{ name, insert: `{{ ${name} }}`, now: value === null ? 'nothing' : String(value) }]
