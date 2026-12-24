@@ -12,8 +12,17 @@ export interface Picture { width: number, height: number, data: Uint8ClampedArra
 type Corners = [[number, number], [number, number], [number, number], [number, number]]
 export interface Frame { corners: Corners, perDegree: number }
 
-const mercatorDegrees = (lat: number) => (0.5 - mercatorY(lat)) * 360
-const latitude = (degrees: number) => (Math.atan(Math.exp((degrees * Math.PI) / 180)) * 360) / Math.PI - 90
+export const mercatorDegrees = (lat: number) => (0.5 - mercatorY(lat)) * 360
+export const latitude = (degrees: number) => (Math.atan(Math.exp((degrees * Math.PI) / 180)) * 360) / Math.PI - 90
+/** `top` in Mercator's degrees. */
+export function frameAt(west: number, top: number, perDegree: number, width: number, height: number): Frame {
+  const [east, north, south] = [west + width / perDegree, latitude(top), latitude(top - height / perDegree)]
+  return { perDegree, corners: [[west, north], [east, north], [east, south], [west, south]] }
+}
+
+/** Degrees between two lines of BMKG's grid. It has used 2, 5, 10, 25, 35 and 50 so far. */
+export const STEPS = [1, 2, 3, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
+export const typical = (values: number[]) => values.toSorted((a, b) => a - b)[values.length >> 1]!
 
 /** The red star on the epicentre, or null when it is not there in one piece. */
 function findStar({ width, height, data }: Picture): { x: number, y: number } | null {
@@ -34,7 +43,7 @@ function findStar({ width, height, data }: Picture): { x: number, y: number } | 
 }
 
 /** For each column and row, how many lone white dots it holds: BMKG's grid is dotted. */
-function countDots({ width, height, data }: Picture) {
+export function countDots({ width, height, data }: Picture) {
   const white = (x: number, y: number) => {
     const i = (y * width + x) * 4
     return data[i]! > 200 && data[i + 1]! > 200 && data[i + 2]! > 200
@@ -59,7 +68,6 @@ export function locate(picture: Picture, epicentre: LatLon): Frame | null {
   if (!star) return null
   const { columns, rows } = countDots(picture)
   const middle = mercatorDegrees(epicentre.lat)
-  const typical = (values: number[]) => values.toSorted((a, b) => a - b)[values.length >> 1]!
   const [quietColumn, quietRow] = [typical(columns), typical(rows)]
 
   /** The mean of the dots along the lines this scale predicts, 0 when too few lie in the picture. */
@@ -80,7 +88,7 @@ export function locate(picture: Picture, epicentre: LatLon): Frame | null {
   }
 
   const tried: { perDegree: number, score: number }[] = []
-  for (const step of [1, 2, 5, 10, 25, 50]) {
+  for (const step of STEPS) {
     for (let gap = 50; gap <= 130; gap += 0.25) tried.push({ perDegree: gap / step, score: fit(step, gap / step) })
   }
   const best = Math.max(...tried.map(t => t.score))
@@ -91,15 +99,13 @@ export function locate(picture: Picture, epicentre: LatLon): Frame | null {
   const equal = tried.filter(t => t.score > best * 0.98 && like(t.perDegree, top))
   const perDegree = equal.reduce((sum, t) => sum + t.perDegree, 0) / equal.length
 
-  const [west, east] = [epicentre.lon - star.x / perDegree, epicentre.lon + (width - star.x) / perDegree]
-  const [north, south] = [latitude(middle + star.y / perDegree), latitude(middle - (height - star.y) / perDegree)]
-  return { perDegree, corners: [[west, north], [east, north], [east, south], [west, south]] }
+  return frameAt(epicentre.lon - star.x / perDegree, middle + star.y / perDegree, perDegree, width, height)
 }
 
 /* ----- what is print and not map ----- */
 
 /** Degree labels stand along the left and the top, date and copyright along the bottom. */
-const EDGE = { left: 28, top: 16, right: 3, bottom: 14 }
+export const EDGE = { left: 28, top: 16, right: 3, bottom: 14 }
 /** The legend's box, the same in every picture BMKG has published: its grey border and the middle of its three samples. */
 const BOX = { left: 4, top: 4, bottom: 41, sample: 31 }
 const LEGENDS = {
@@ -127,18 +133,52 @@ export function legendThere({ width, height, data }: Picture, kind: LegendKind):
   return border / length > 0.9 && like(red!, 55) && like(orange!, 188) && like(yellow!, 255)
 }
 
-/** How much of each pixel may be drawn: 0 for the legend and the printed edges, which never count as sea or coast,
-    rising to 1 within a dozen pixels of them, so that a layer ends softly there and not like a coast. */
-export function readable({ width, height }: Picture, legend: LegendKind): Float32Array {
-  const right = LEGENDS[legend].right + MARGIN
-  const open = new Float32Array(width * height)
-  for (let y = 0, p = 0; y < height; y++) {
-    for (let x = 0; x < width; x++, p++) {
-      const edge = Math.min(x - EDGE.left, y - EDGE.top, width - EDGE.right - 1 - x, height - EDGE.bottom - 1 - y, Math.max(x - right, y - BOX.bottom - MARGIN) - 1)
-      if (edge >= 0) open[p] = Math.min(1, 0.52 + edge * 0.04)
+const softly = (t: number) => { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x) }
+
+/** Which pixels are map, not legend or printed edge. */
+export function readable({ width, height }: Picture, legend: LegendKind): Uint8Array {
+  const open = new Uint8Array(width * height)
+  for (let y = 0, p = 0; y < height; y++) for (let x = 0; x < width; x++, p++) if (toEdges(x, y, width, height, legend).every(n => n > 0)) open[p] = 1
+  return open
+}
+
+/** Pixels to where the map ends: left, top, right, bottom and the legend. 1 is the last of the map. */
+function toEdges(x: number, y: number, width: number, height: number, legend: LegendKind) {
+  const [beside, below] = [x - LEGENDS[legend].right - MARGIN, y - BOX.bottom - MARGIN]
+  return [x - EDGE.left + 1, y - EDGE.top + 1, width - EDGE.right - x, height - EDGE.bottom - y, beside > 0 && below > 0 ? Math.hypot(beside, below) : Math.max(beside, below)]
+}
+
+/** Pixels over which a layer fades towards an end of the map: few where nothing is drawn there, many where BMKG's colour
+    runs into it, as in a close-up. There the sea goes on beyond the picture and must not look as if it stopped. The
+    legend lies on the map, so towards it a few are enough. */
+const [LEAST, MOST, LEGEND] = [12, 88, 20]
+/** This share of the last RIM pixels coloured takes the whole of it. */
+const [FULL, RIM] = [0.3, 3]
+/** From this share on the map counts as cut off. */
+const CUT = 0.05
+
+/** How strongly each pixel may be drawn, from 0 where the map ends; and whether the sea goes on beyond it. `coloured`: for
+    a pixel, whether the layer has colour there, or null where that cannot be told. */
+export function fadeOf({ width, height }: Picture, legend: LegendKind, coloured: (p: number) => boolean | null): { fade: Float32Array, cut: boolean } {
+  const [seen, all] = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+  const each = (look: (p: number, ends: number[]) => void) => {
+    for (let y = 0, p = 0; y < height; y++) {
+      for (let x = 0; x < width; x++, p++) {
+        const ends = toEdges(x, y, width, height, legend)
+        if (ends.every(n => n > 0)) look(p, ends)
+      }
     }
   }
-  return open
+  each((p, ends) => {
+    if (!ends.some(n => n <= RIM)) return
+    const is = coloured(p)
+    if (is !== null) ends.forEach((n, side) => { if (n <= RIM) { all[side]!++; if (is) seen[side]!++ } })
+  })
+  const share = seen.map((n, side) => (all[side] ? n / all[side]! : 0))
+  const soft = share.map((part, side) => side === 4 ? LEGEND : LEAST + (MOST - LEAST) * Math.min(1, part / FULL))
+  const fade = new Float32Array(width * height)
+  each((p, ends) => { fade[p] = ends.reduce((product, n, side) => product * softly(n / soft[side]!), 1) })
+  return { fade, cut: share.some(part => part > CUT) }
 }
 
 /** The pixels of the red star, with the pink where it meets its white outline. */

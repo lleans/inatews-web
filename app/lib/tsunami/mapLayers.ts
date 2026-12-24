@@ -1,7 +1,7 @@
-/* Draws a tsunami on the map: BMKG's layers on the sea, and the gauges. It brings its own layers and takes
-   them away again. */
+/* Draws a tsunami on the map: BMKG's layers on the sea, our own first wave over them, and the gauges. It brings its
+   own layers and takes them away again. */
 
-import type { Map } from 'maplibre-gl'
+import type { GeoJSONSource, Map } from 'maplibre-gl'
 import { haversine, unwrapped, type LatLon } from '~/lib/geo'
 import { createLinks } from '~/lib/map/links'
 import type { Theme } from '~/lib/map/style'
@@ -9,24 +9,19 @@ import { LIMITS } from './field'
 import { createFieldLayer, type Band } from './fieldLayer'
 import { createFrontLayer } from './frontLayer'
 import { createGaugeMarks } from './gaugeMarks'
+import { lineStrength } from './placed'
 import type { LayerName, PlacedField } from './layers'
 import type { Front } from './travel'
-import { WATER } from './water'
+import { SCALE, WATER } from './water'
 
 const NAMES: LayerName[] = ['height', 'coast']
 const FRONT = 'tsunami-front'
 
-/** The palest class comes in four steps of BMKG's own opacity, which add up. */
-const PALE = [[0.12, 0.08], [0.35, 0.1], [0.6, 0.12], [0.85, 0.14]] as const
-
 function bandsOf(name: LayerName, theme: Theme): Band[] {
-  const [low, middle, high] = WATER[theme]
-  if (name === 'coast') return [low, middle, high].map((colour, i) => ({ from: i + 0.5, colour, opacity: 1 }))
-  return [
-    ...PALE.map(([from, opacity]) => ({ from, colour: low, opacity })),
-    { from: LIMITS.half, colour: middle, opacity: 0.8 },
-    { from: LIMITS.three, colour: high, opacity: 0.85 },
-  ]
+  if (name === 'coast') return WATER[theme].map((colour, i) => ({ from: i + 0.5, to: i + 1.5, colours: [{ colour, opacity: 1 }, { colour, opacity: 1 }] }))
+  const { faint, low, middle, high } = SCALE[theme]
+  const band = (from: number, to: number, [a, b]: typeof faint | typeof low | typeof middle | typeof high): Band => ({ from, to, colours: [{ colour: a[0], opacity: a[1] }, { colour: b[0], opacity: b[1] }] })
+  return [band(0, 1, faint), band(1, LIMITS.half, low), band(LIMITS.half, LIMITS.three, middle), band(LIMITS.three, 4, high)]
 }
 /** How surely a place must be covered to be drawn, and to be drawn in full. */
 const COVER: Record<LayerName, [number, number]> = { height: [0.45, 0.95], coast: [0.5, 0.6] }
@@ -48,12 +43,23 @@ export function createTsunamiLayers(map: Map, start: Theme, onChoose: (key: stri
   let drawn: Partial<Record<LayerName, ReturnType<typeof createFieldLayer>>> = {}
   let front: Front | null = null
   let clock: [minutes: number | null, end: number] = [null, 1]
+  let lined = false
   let spread: ReturnType<typeof createFrontLayer> | null = null
   const marks = createGaugeMarks(map, onChoose, onPoint, onClose)
   let still = false
   const links = createLinks(map, () => still || matchMedia('(prefers-reduced-motion: reduce)').matches)
   const ground = map.getContainer().style
   const id = (name: LayerName) => `tsunami-${name}`
+
+  /** The hours along the lines, where these can be seen. */
+  const names = () => ({
+    type: 'FeatureCollection' as const,
+    features: (lined && front ? front.marks : []).map(mark => ({ mark, strength: lineStrength(shown.height, mark, mark.minutes) })).filter(({ strength }) => strength > 0.25)
+      .map(({ mark: { lon, lat, minutes, turn }, strength }) => ({
+        type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [lon, lat] }, properties: { name: `≈ ${minutes < 60 ? `${minutes} min` : `${minutes / 60} h`}`, minutes, turn, strength: 0.4 + 0.6 * strength },
+      })),
+  })
+  const rename = () => map.getSource<GeoJSONSource>('times')?.setData(names())
 
   function add() {
     if (map.getLayer(id('height'))) return
@@ -70,8 +76,11 @@ export function createTsunamiLayers(map: Map, start: Theme, onChoose: (key: stri
       }
       spread = createFrontLayer(FRONT, theme)
       map.addLayer(spread.layer, layers[sea + 1]?.id)
+      spread.follow(shown.height)
       spread.show(front)
+      spread.setLines(lined)
       spread.at(...clock)
+      rename()
       ground.background = String(map.getPaintProperty('background', 'background-color')) // stands in for the land
       map.setPaintProperty('background', 'background-opacity', 0)
     }
@@ -80,6 +89,8 @@ export function createTsunamiLayers(map: Map, start: Theme, onChoose: (key: stri
   function take() {
     for (const name of NAMES) if (map.getLayer(id(name))) map.removeLayer(id(name))
     if (map.getLayer(FRONT)) map.removeLayer(FRONT)
+    lined = false
+    rename()
     drawn = {}
     spread = null
     if (map.getLayer('background')) map.setPaintProperty('background', 'background-opacity', 1)
@@ -95,12 +106,23 @@ export function createTsunamiLayers(map: Map, start: Theme, onChoose: (key: stri
       if (field === shown[name]) return
       shown[name] = field
       drawn[name]?.show(field)
+      if (name !== 'height') return
+      spread?.follow(field)
+      rename()
     },
     /** Once the map has drawn all it has to: before that there is no sea to draw on. */
     drawn: () => new Promise<void>((done) => { if (map.loaded()) done(); else map.once('idle', () => done()) }),
     setFront(next: Front | null) {
       front = next
       spread?.show(front)
+      rename()
+    },
+    /** Lines where the first wave was at every half hour. */
+    setLines(on: boolean) {
+      if (on === lined) return
+      lined = on
+      spread?.setLines(on)
+      rename()
     },
     setClock(minutes: number | null, end: number) {
       clock = [minutes, end]

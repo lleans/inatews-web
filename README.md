@@ -43,6 +43,10 @@ it the site works, but these are left out.
   BMKG for its lists; it only loads its pictures. Recordings come from EarthScope, straight to the browser.
 - **Our own estimates** (arrival times without a recording, wave rings) are marked with `≈`, "expected" or a hollow
   mark, and never shown as BMKG's.
+- **The tsunami map** (`lib/tsunami/`): the colours are BMKG's model, read out of its small pictures by `picture.ts` and
+  `field.ts` in a worker and drawn by `fieldLayer.ts`. The lines of the first wave and the moving front are ours (≈,
+  `travel.ts`, `frontLayer.ts`), from the depth of the sea in `public/data/sea-speed-*.webp`: NOAA's ETOPO1, a byte a
+  cell, sqrt(metres) x 0.7, 0 for land. Chips are what BMKG's gauges measured.
 - **Phone or wide:** use the `side:` and `stacked:` variants for where the panel is, `lg:` for sizes
   (`assets/css/main.css`, `lib/layout.ts`).
 - **Watchdog** (`pages/watchdog`, `components/watchdog`, `lib/watchdog`): the owner's alerts, which the API watches and

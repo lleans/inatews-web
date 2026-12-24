@@ -7,7 +7,7 @@ import { loadFront } from '~/lib/tsunami/layers'
 import type { TsunamiLayers } from '~/lib/tsunami/mapLayers'
 import { eventState } from '~/lib/tsunami/state'
 
-vi.mock('~/lib/tsunami/layers', () => ({ loadFront: vi.fn(async () => ({ width: 1, height: 1, data: new Float32Array(2) })) }))
+vi.mock('~/lib/tsunami/layers', () => ({ loadFront: vi.fn(async () => ({ width: 1, height: 1, data: new Float32Array(2), marks: [] })) }))
 
 const QUAKE = Date.UTC(2026, 5, 7, 23, 37)
 const DAY = 24 * 3600e3
@@ -18,11 +18,12 @@ const event = (more: Partial<TsunamiEvent> = {}): TsunamiEvent => ({
 let scope: EffectScope
 let calm = false
 const clocks: (number | null)[] = []
-function open(first: TsunamiEvent) {
+const lines: boolean[] = []
+function open(first: TsunamiEvent, lined = ref(false)) {
   const shown = shallowRef<TsunamiEvent | null>(first)
-  const layers = { setFront: vi.fn(), setClock: (now: number | null) => clocks.push(now), drawn: async () => {} } as unknown as TsunamiLayers
+  const layers = { setFront: vi.fn(), setClock: (now: number | null) => clocks.push(now), setLines: (on: boolean) => lines.push(on), drawn: async () => {} } as unknown as TsunamiLayers
   scope = effectScope()
-  return { shown, front: scope.run(() => useFront(shown, ref([]), shallowRef(layers)))! }
+  return { shown, front: scope.run(() => useFront(shown, ref([]), shallowRef(layers), lined))! }
 }
 function hide(hidden: boolean) {
   Object.defineProperty(document, 'visibilityState', { configurable: true, value: hidden ? 'hidden' : 'visible' })
@@ -34,6 +35,7 @@ beforeEach(() => {
   vi.stubGlobal('matchMedia', (media: string) => Object.assign(new EventTarget(), { media, matches: calm && media.includes('reduce') }))
   vi.mocked(loadFront).mockClear()
   clocks.length = 0
+  lines.length = 0
   calm = false
   hide(false)
 })
@@ -58,9 +60,9 @@ describe('the front on the map', () => {
     expect(front.playing.value).toBe(true)
   })
 
-  it('never plays, loads or moves for a warning in force, nor outside the grid', async () => {
-    for (const closed of [event({ state: 'active' }), event({ lat: 52.56, lon: 160.04 })]) {
-      const { front } = open(closed)
+  it('never plays, loads, moves or draws a line for a warning in force, nor where no depth is known', async () => {
+    for (const closed of [event({ state: 'active' }), event({ lat: 36, lon: 15 })]) {
+      const { front } = open(closed, ref(true))
       await vi.advanceTimersByTimeAsync(15e3)
       await front.play()
       await front.seek(30)
@@ -68,6 +70,24 @@ describe('the front on the map', () => {
       scope.stop()
     }
     expect(loadFront).not.toHaveBeenCalled()
+    expect(lines).not.toContain(true)
+  })
+
+  it('draws the lines at once, also for a reader who asked for less motion, and takes them away when BMKG warns again', async () => {
+    calm = true
+    const lined = ref(true)
+    const { shown, front } = open(event(), lined)
+    await vi.advanceTimersByTimeAsync(0)
+    expect([loadFront].map(f => vi.mocked(f).mock.calls.length)).toEqual([1])
+    expect([lines.at(-1), front.state.value, front.minutes.value]).toEqual([true, 'ready', null])
+    lined.value = false
+    await nextTick()
+    expect(lines.at(-1)).toBe(false)
+    lined.value = true
+    shown.value = event({ state: 'active' })
+    await nextTick()
+    expect(lines.at(-1)).toBe(false)
+    expect(loadFront).toHaveBeenCalledTimes(1)
   })
 
   it('stops and leaves the map when BMKG warns again', async () => {

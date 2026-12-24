@@ -63,13 +63,14 @@ showQuake(computed<Quake | null>((before) => {
 const recording = computed(() => (event.value ? recordingOf(event.value, gauges.value, gauge.value) : null))
 const { front, pointed, choose } = useEventMap(event, step, gauges, chosen, recording)
 
-const FRONT = { what: 'First wave, calculated from sea depth', from: 'NOAA ETOPO1 (Amante and Eakins 2009)', url: 'https://doi.org/10.7289/V5C8276M' }
+const FRONT = { what: '≈ First wave and its arrival times', from: 'our calculation from sea depths, NOAA ETOPO1 (Amante and Eakins 2009)', url: 'https://doi.org/10.7289/V5C8276M' }
 const SOURCES = [
-  { what: 'Warnings, gauge heights and map layers', from: 'BMKG', url: BMKG_TSUNAMI },
-  { what: 'Water under BMKG’s epicentre star', from: 'filled from around it' },
+  { what: 'Warnings and gauge heights', from: 'BMKG', url: BMKG_TSUNAMI },
+  { what: 'Sea height and warned coasts on the map, a model and not a measurement', from: 'BMKG', url: BMKG_TSUNAMI },
+  { what: '≈ Sea under the print on BMKG’s map', from: 'filled by us from around it' },
   FRONT,
-  { what: 'Short gaps in the recording', from: 'joined' },
-  { what: 'Sea level', from: 'Flanders Marine Institute (VLIZ); Intergovernmental Oceanographic Commission (IOC) (2026): Sea level station monitoring facility. DOI 10.14284/482', url: 'https://doi.org/10.14284/482' },
+  { what: '≈ Tide taken out of the recording, short gaps joined', from: 'our calculation' },
+  { what: 'Recorded sea level', from: 'Flanders Marine Institute (VLIZ); Intergovernmental Oceanographic Commission (IOC) (2026): Sea level station monitoring facility. DOI 10.14284/482', url: 'https://doi.org/10.14284/482' },
 ]
 usePageHead(`/tsunami/${id}`, () => {
   const title = event.value ? `Tsunami, ${wibDate(event.value.time)}` : 'Tsunami'

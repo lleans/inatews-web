@@ -3,7 +3,8 @@
 import type { TsunamiEvent, TsunamiMessage } from '~/types/api'
 import { unwrap, type LatLon } from '~/lib/geo'
 import type { Front } from './travel'
-import type { FrontRequest, LayerName, LayerRequest, PlacedField } from './worker'
+import { continues, type PlacedField } from './placed'
+import type { FrontRequest, LayerName, LayerRequest } from './worker'
 
 export type { LayerName, PlacedField }
 
@@ -77,6 +78,19 @@ export function loadLayer(event: TsunamiEvent, message: TsunamiMessage, name: La
   byMessage.set(key, made)
   made.catch(() => byMessage.delete(key))
   return made
+}
+
+/** For a message whose map of the height is cut off: the map of another message of the same tsunami that goes on where it
+    ends, or null. The nearest in time first, the earlier of two. */
+export async function loadAround(event: TsunamiEvent, message: TsunamiMessage, own: PlacedField): Promise<PlacedField | null> {
+  const at = event.messages.findIndex(m => m.wibId === message.wibId)
+  const others = event.messages.map((other, i) => ({ other, away: Math.abs(i - at) - (i > at ? 0.5 : 0) }))
+    .filter(({ other }) => other.wibId !== message.wibId).sort((a, b) => a.away - b.away)
+  for (const { other } of others) {
+    const wide = await loadLayer(event, other, 'height').catch(() => null)
+    if (wide && continues(wide, own)) return wide
+  }
+  return null
 }
 
 /** Where the first wave is at every minute, by our own calculation. Only the file it needs is kept, by the browser. */

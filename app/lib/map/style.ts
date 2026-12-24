@@ -20,7 +20,7 @@ const PALETTE = {
   dark: { sea: '#070809', land: '#1f2124', border: '#4a4d52', text: '#a9adb3', water: '#6b7480', halo: '#0a0a0b', ink: '#fafafa', edge: '#0b0b0c', s: DEPTH_BANDS.shallow.dark, first: FIRST_HUE.dark },
 } as const
 
-export const SOURCES = ['faults', 'area', 'waves', 'first', 'links', 'quakes', 'stations', 'track', 'selected'] as const
+export const SOURCES = ['faults', 'area', 'waves', 'first', 'links', 'quakes', 'stations', 'track', 'selected', 'times'] as const
 export type SourceId = typeof SOURCES[number]
 
 const empty: GeoJSONSourceSpecification = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
@@ -71,6 +71,13 @@ function ownLayers(theme: Theme): LayerSpecification[] {
   ]
 }
 
+/** The hours along the lines of a tsunami's first wave: `turn` lays each along its line. */
+const timesLayer = (theme: Theme): LayerSpecification => ({
+  id: 'times', type: 'symbol', source: 'times',
+  layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 12, 'text-rotate': ['get', 'turn'], 'text-rotation-alignment': 'map', 'text-padding': 28, 'symbol-sort-key': ['get', 'minutes'] },
+  paint: { 'text-color': PALETTE[theme].ink, 'text-halo-color': PALETTE[theme].halo, 'text-halo-width': 1.5, 'text-opacity': ['get', 'strength'] },
+})
+
 const DROP = new Set(['transportation', 'transportation_name', 'building', 'aeroway', 'landuse', 'landcover', 'park', 'aerodrome_label'])
 
 function recolour(layer: LayerSpecification, theme: Theme): LayerSpecification {
@@ -98,8 +105,8 @@ export async function mapStyle(theme: Theme): Promise<StyleSpecification> {
   const names = ground.findIndex(l => l.type === 'symbol')
   return {
     ...style,
-    // fault lines lie on land and water, under the place names and everything of ours
-    layers: [...ground.slice(0, names), ...faultLayers(FAULT_HUE[theme]), ...ground.slice(names), ...ownLayers(theme)],
+    // fault lines lie on land and water, under the place names and everything of ours; a town's name wins over an hour's
+    layers: [...ground.slice(0, names), ...faultLayers(FAULT_HUE[theme]), timesLayer(theme), ...ground.slice(names), ...ownLayers(theme)],
     sources: { ...style.sources, ...Object.fromEntries(SOURCES.map(id => [id, empty])) },
   }
 }

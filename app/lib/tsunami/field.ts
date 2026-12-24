@@ -1,12 +1,24 @@
 /* The layers in BMKG's pictures, each as a smooth field that the map draws outlines from. The pictures of
    a message show the same ground, so what differs between two of them is a layer. */
 
-import { legendThere, readable, starPixels, type Picture } from './picture'
+import { fadeOf, legendThere, readable, starPixels, type Picture } from './picture'
 
-/** Two bytes a pixel: the value (STEPS to one of BMKG's classes), then how surely the layer covers it. */
-export interface Field { width: number, height: number, data: Uint8Array }
-
+/** Three bytes a pixel: the value (STEPS to one of BMKG's classes) times the cover, how surely the layer covers it, and
+    how strongly it may be drawn, which falls towards the ends of the map. */
+export interface Field {
+  width: number
+  height: number
+  data: Uint8Array
+  /** The sea goes on beyond the picture: what is drawn fades there for want of map, not of water. */
+  cut: boolean
+}
+export const BYTES = 3
 export const STEPS = 80
+/** The value and the cover, 0 to 1, of a pixel. */
+export function readField({ data }: Field, p: number): { value: number, cover: number } {
+  const [value, cover] = [data[p * BYTES]!, data[p * BYTES + 1]!]
+  return { value: cover ? ((value / cover) * 255) / STEPS : 0, cover: cover / 255 }
+}
 
 /* BMKG colours the height on a sliding scale: yellow (green 255), over orange (170) to red (0). Its legend gives
    yellow for 0 to 0.5 m, orange for 0.5 to 3 m and red for over 3 m. The legend's own colours are the limits: 0.5 m
@@ -45,7 +57,7 @@ function blur(values: Float32Array, known: Uint8Array, width: number) {
 /** Fills what a thin mark covers, a line, a grid dot or the stroke of a letter: at most GAP pixels, and only between
     real readings on both sides. An island or a wide label is wider. An arm of the star is up to ARM pixels wide. */
 const [GAP, ARM] = [3, 4]
-function closeThin(values: Float32Array, known: Uint8Array, open: Float32Array, star: Set<number>, width: number) {
+function closeThin(values: Float32Array, known: Uint8Array, open: Uint8Array, star: Set<number>, width: number) {
   const before = known.slice()
   for (let p = 0; p < values.length; p++) {
     if (before[p] || !open[p]) continue
@@ -85,7 +97,7 @@ function closeStar(values: Float32Array, known: Uint8Array, star: Set<number>, w
 
 /** Runs the sea on under the coast by this many pixels: the map cuts it at its own coast. */
 const UNDER = 5
-function runUnder(values: Float32Array, known: Uint8Array, open: Float32Array, width: number) {
+function runUnder(values: Float32Array, known: Uint8Array, open: Uint8Array, width: number) {
   const around = [-width - 1, -width, -width + 1, -1, 1, width - 1, width, width + 1]
   for (let round = 0; round < UNDER; round++) {
     const before = known.slice()
@@ -118,15 +130,19 @@ function dropSpecks(values: Float32Array, known: Uint8Array, width: number, side
   }
 }
 
-function pack(values: Float32Array, cover: (p: number) => number, width: number, height: number): Field {
-  const data = new Uint8Array(values.length * 2)
+/** From this value on the sea counts as coloured. */
+const COLOURED = 0.3
+
+function pack(values: Float32Array, cover: (p: number) => number, { fade, cut }: ReturnType<typeof fadeOf>, { width, height }: Picture): Field {
+  const data = new Uint8Array(values.length * BYTES)
   for (let p = 0; p < values.length; p++) {
+    data[p * BYTES + 2] = Math.round(fade[p]! * 255)
     const covered = cover(p)
     if (!covered) continue
-    data[p * 2] = Math.round(values[p]! * covered * STEPS)
-    data[p * 2 + 1] = Math.round(covered * 255)
+    data[p * BYTES] = Math.round(values[p]! * covered * STEPS)
+    data[p * BYTES + 1] = Math.round(covered * 255)
   }
-  return { width, height, data }
+  return { width, height, data, cut }
 }
 
 /** The modelled highest sea level. `base`: the travel-time picture, which has the same lines and labels. */
@@ -181,7 +197,7 @@ export function heightField(own: Picture, base: Picture): Field | null {
   const read = values.slice()
   blur(values, known, width)
   for (let p = 0; p < values.length; p++) if (read[p]! >= LIMITS.three) values[p] = read[p]! // never smooths BMKG's worst class away
-  return pack(values, p => known[p]! * open[p]!, width, height)
+  return pack(values, p => known[p]!, fadeOf(base, 'height', p => (known[p] ? values[p]! > COLOURED : null)), base)
 }
 
 /** The coasts under warning, as a strip along each. `base`: the travel-time picture. */
@@ -212,5 +228,5 @@ export function coastField(warning: Picture, base: Picture, wide: number): Field
       if (!before[p]) values[p] = before[p - 1] || before[p + 1] || before[p - width] || before[p + width] || 0
     }
   }
-  return pack(values, p => cover[p]! * open[p]!, width, height)
+  return pack(values, p => cover[p]! * open[p]!, fadeOf(base, 'warning', () => false), base)
 }

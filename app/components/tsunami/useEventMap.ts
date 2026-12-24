@@ -1,7 +1,7 @@
 /* What the Tsunami pages put on the map, and which of BMKG's layers are switched on. */
 
 import type { TsunamiEvent, TsunamiGauge } from '~/types/api'
-import { computed, onScopeDispose, reactive, ref, shallowRef, watch, type Ref } from 'vue'
+import { computed, onScopeDispose, reactive, ref, shallowRef, toRef, watch, type Ref } from 'vue'
 import { useMapHandle } from '~/composables/useMapHandle'
 import { showPage } from '~/composables/useMapOverlay'
 import { onEscape } from '~/lib/escape'
@@ -10,18 +10,20 @@ import { mercatorY, unwrap, unwrapped, type LatLon } from '~/lib/geo'
 import type { MapGauge } from '~/lib/tsunami/gaugeMarks'
 import type { Recording } from '~/lib/tsunami/gauges'
 import { gaugeKey, stateTag, type Step } from '~/lib/tsunami/events'
-import { loadLayer, stopLayers, type LayerName } from '~/lib/tsunami/layers'
+import { loadAround, loadLayer, stopLayers, type LayerName } from '~/lib/tsunami/layers'
 import type { TsunamiLayers } from '~/lib/tsunami/mapLayers'
 import { gaugeName } from '~/lib/tsunami/words'
 import TsunamiKey from './TsunamiKey.vue'
 import TsunamiOptions from './TsunamiOptions.vue'
 import { useFront } from './useFront'
 
-/** `none`: BMKG has no picture we can place for the message on screen. */
+/** BMKG's two, and our own lines of arrival. */
+type Switch = LayerName | 'lines'
+/** `none`: BMKG has no picture we can place for the message on screen; or no lines, as during a warning in force. */
 type LayerState = 'off' | 'loading' | 'shown' | 'none' | 'failed'
 
-const on = reactive<Record<LayerName, boolean>>({ height: true, coast: false })
-const state = reactive<Record<LayerName, LayerState>>({ height: 'off', coast: 'off' })
+const on = reactive<Record<Switch, boolean>>({ height: true, coast: false, lines: true })
+const state = reactive<Record<Switch, LayerState>>({ height: 'off', coast: 'off', lines: 'none' })
 
 /** How much wider or higher the opening view may become to hold a gauge that only has a recording. */
 const WIDER = 1.5
@@ -114,6 +116,9 @@ export function useEventMap(event: Ref<TsunamiEvent | null>, step: Ref<Step | nu
         if (!current) return
         map.setLayer(name, shapes)
         state[name] = shapes ? 'shown' : 'none'
+        if (name !== 'height' || !shapes?.field.cut) return
+        const around = await loadAround(ofEvent, ofStep.message, shapes)
+        if (current && around) map.setLayer(name, { ...shapes, around })
       } catch {
         if (!current) return
         map.setLayer(name, null)
@@ -122,7 +127,10 @@ export function useEventMap(event: Ref<TsunamiEvent | null>, step: Ref<Step | nu
     }, { immediate: true })
   }
 
-  const front = useFront(event, gauges, layers)
+  const front = useFront(event, gauges, layers, toRef(on, 'lines'))
+  watch([front.available, () => on.lines, front.state], ([can, wanted, now]) => {
+    state.lines = !can ? 'none' : !wanted ? 'off' : now === 'ready' ? 'shown' : now === 'failed' ? 'failed' : 'loading'
+  }, { immediate: true })
   /** The gauges that light up: those the message on screen knows, or, while the front runs, those that had measured
       their water by then. One text, so that a frame which changes nothing asks nothing of the map. */
   const lit = computed(() => {

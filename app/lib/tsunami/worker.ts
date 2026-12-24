@@ -1,13 +1,14 @@
 /* Turns BMKG's pictures into fields and solves the front, away from the page's own thread. */
 
-import type { LatLon } from '~/lib/geo'
+import { unwrapped, type LatLon } from '~/lib/geo'
+import { locateByCoast } from './coast'
 import { coastField, heightField, type Field } from './field'
 import { locate, type Frame, type Picture } from './picture'
-import { frontOf, liftedRadius, SEA_SPEED, travelTimes, type Front, type SpeedGrid } from './travel'
+import type { PlacedField } from './placed'
+import { COASTS, frontOf, landOf, liftedRadius, seaAt, travelTimes, type Front, type Sea, type SpeedGrid } from './travel'
 
 export type LayerName = 'height' | 'coast'
 export interface LayerRequest { name: LayerName, base: string, own: string, epicentres: LatLon[] }
-export interface PlacedField { field: Field, frame: Frame }
 export interface FrontRequest { name: 'front', epicentre: LatLon, mag: number }
 
 async function read(url: string): Promise<Picture> {
@@ -25,31 +26,41 @@ const MAKE: Record<LayerName, (base: Picture, own: Picture, frame: Frame) => Fie
 }
 
 /** Null when the pictures do not say for certain where they lie. */
-function makeField(name: LayerName, base: Picture, own: Picture, epicentres: LatLon[]): PlacedField | null {
-  for (const epicentre of epicentres) {
-    const frame = locate(base, epicentre)
-    const field = frame && MAKE[name](base, own, frame)
-    if (field) return { field, frame: frame! }
-  }
-  return null
+async function makeField(name: LayerName, base: Picture, own: Picture, epicentres: LatLon[]): Promise<PlacedField | null> {
+  let frame: Frame | null = null
+  for (const epicentre of epicentres) if ((frame = locate(base, epicentre))) break
+  frame ??= locateByCoast(base, landOf(await speeds(COASTS)))
+  const field = frame && MAKE[name](base, own, frame)
+  return field && { field, frame: frame! }
 }
 
-let sea: Promise<SpeedGrid> | null = null
-async function readSea(): Promise<SpeedGrid> {
-  const { width, height, data } = await read(SEA_SPEED.url)
-  return { ...SEA_SPEED, width, height, speed: Uint8Array.from({ length: width * height }, (_, i) => data[i * 4]!) }
+const seas = new Map<string, Promise<SpeedGrid>>()
+async function readSea(sea: Sea): Promise<SpeedGrid> {
+  const { width, height, data } = await read(sea.url)
+  return { ...sea, width, height, speed: Uint8Array.from({ length: width * height }, (_, i) => data[i * 4]!) }
+}
+function speeds(sea: Sea): Promise<SpeedGrid> {
+  const known = seas.get(sea.url)
+  if (known) return known
+  const grid = readSea(sea)
+  seas.set(sea.url, grid)
+  grid.catch(() => seas.delete(sea.url))
+  return grid
 }
 
 async function layer(request: LayerRequest) {
   const [base, own] = await Promise.all([read(request.base), read(request.own)])
   const started = performance.now()
-  const made = makeField(request.name, base, own, request.epicentres)
+  const made = await makeField(request.name, base, own, request.epicentres)
   return { made, started, buffer: made?.field.data.buffer }
 }
 async function front({ epicentre, mag }: FrontRequest): Promise<{ made: Front, started: number, buffer: ArrayBufferLike }> {
-  const grid = await (sea ??= readSea().catch((e) => { sea = null; throw e }))
+  const from = unwrapped<LatLon>(epicentre)
+  const sea = seaAt(from)
+  if (!sea) throw new Error('no depths there')
+  const grid = await speeds(sea)
   const started = performance.now()
-  const made = frontOf(travelTimes(grid, epicentre, liftedRadius(mag)), grid)
+  const made = frontOf(travelTimes(grid, from, liftedRadius(mag)), grid, from)
   return { made, started, buffer: made.data.buffer }
 }
 

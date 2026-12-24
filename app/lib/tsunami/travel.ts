@@ -1,11 +1,29 @@
 /* How long a tsunami takes to every place at sea. It runs at sqrt(g x depth), so the first arrival spreads like
    light through glass of changing thickness: solved once with the fast marching method (Sethian, 1996). */
 
-import type { LatLon } from '~/lib/geo'
+import { unwrapped, type LatLon } from '~/lib/geo'
 
-/** NOAA's ETOPO1 for the seas around Indonesia, one cell every 5 arc-minutes, as a picture of speeds. */
-export const SEA_SPEED = { url: '/data/sea-speed-1.webp', west: 90, north: 18, east: 150, south: -20, step: 1 / 12 }
-export const knowsSea = ({ lat, lon }: LatLon) => lat < SEA_SPEED.north - 1 && lat > SEA_SPEED.south + 1 && lon > SEA_SPEED.west + 1 && lon < SEA_SPEED.east - 1
+/** NOAA's ETOPO1 as a picture of speeds, one cell every `step` degrees. `west` and `north`: the middle of the first cell. */
+export interface Sea { url: string, west: number, north: number, east: number, south: number, step: number }
+const SEAS: Sea[] = [
+  // around Indonesia, every 5 arc-minutes
+  { url: '/data/sea-speed-1.webp', west: 90, north: 18, east: 150, south: -20, step: 1 / 12 },
+  // from Africa to the Americas, every 15: for a quake far away, as off Kamchatka in July 2025
+  { url: '/data/sea-speed-far-1.webp', west: 20 + 1 / 12, north: 66 - 1 / 12, east: 299.75 + 1 / 12, south: -65.75 - 1 / 12, step: 1 / 4 },
+]
+/** The finest grid with the place well inside, or null. */
+export function seaAt(place: LatLon): Sea | null {
+  const { lat, lon } = unwrapped<LatLon>({ lat: place.lat, lon: place.lon })
+  return SEAS.find(s => lat < s.north - 1 && lat > s.south + 1 && lon > s.west + 1 && lon < s.east - 1) ?? null
+}
+
+/** The coarse grid, which knows the coasts of both oceans. */
+export const COASTS = SEAS[1]!
+/** For a grid: whether a place is land, or null beyond it. */
+export const landOf = ({ width, height, west, north, step, speed }: SpeedGrid) => ({ lat, lon }: LatLon): boolean | null => {
+  const [col, row] = [Math.round((((lon - west) % 360 + 360) % 360) / step), Math.round((north - lat) / step)]
+  return col >= width || row < 0 || row >= height ? null : speed[row * width + col] === 0
+}
 
 /** How far from the epicentre the sea is lifted at once, metres: a disc as large as the area that breaks in a quake of
     this magnitude (Strasser and others, 2010, for quakes where plates meet). With it, half of BMKG's half-hour marks
@@ -101,13 +119,17 @@ export function travelTimes({ width, height, west, north, step, speed }: SpeedGr
   return times
 }
 
-/** What the map draws from: minutes times cover, and cover, for every cell. */
-export interface Front { width: number, height: number, data: Float32Array }
+/** A place on the line of a half hour, for its name: `turn` is how the line runs there, in degrees clockwise. */
+export interface Mark extends LatLon { minutes: number, turn: number }
 
-/** Cells from the edge of the grid over which the front fades, as nothing is known beyond. */
-const FADE = 30
+/** What the map draws from: minutes times cover, and cover, for every cell; and where the lines get their names. */
+export interface Front { width: number, height: number, west: number, north: number, step: number, data: Float32Array, marks: Mark[] }
 
-export function frontOf(times: Float32Array, { width, height }: SpeedGrid): Front {
+/** Degrees from the edge of the grid over which the front fades, as nothing is known beyond. */
+const FADE = 2.5
+
+export function frontOf(times: Float32Array, grid: SpeedGrid, from: LatLon): Front {
+  const { width, height, west, north, step } = grid
   const data = new Float32Array(width * height * 2)
   for (let cell = 0; cell < times.length; cell++) {
     const [col, row] = [cell % width, (cell / width) | 0]
@@ -124,9 +146,50 @@ export function frontOf(times: Float32Array, { width, height }: SpeedGrid): Fron
       if (!n) continue
       time = sum / n
     }
-    const cover = Math.min(1, Math.min(col, row, width - 1 - col, height - 1 - row) / FADE)
+    const cover = Math.min(1, (Math.min(col, row, width - 1 - col, height - 1 - row) * step) / FADE)
     data[cell * 2] = (time / 60) * cover
     data[cell * 2 + 1] = cover
   }
-  return { width, height, data }
+  return { width, height, west, north, step, data, marks: marksOf(times, grid, from) }
+}
+
+/** The lines on the map stand this many minutes apart, like BMKG's. */
+export const LINE_EVERY = 30
+/** And end after so many: BMKG's do about there, and what arrives later is hardly a tsunami any more. */
+export const LAST_LINE = 720
+/** Directions from the epicentre in which a line may get its name; the map leaves out those without room. */
+const RAYS = 32
+/** Cells of open sea a name needs on every side. */
+const ROOM = 3
+
+/** Where straight ways out from the epicentre cross the lines of the whole hours, and that of the first half hour. */
+export function marksOf(times: Float32Array, { width, height, west, north, step }: SpeedGrid, from: LatLon): Mark[] {
+  const marks: Mark[] = []
+  const open = (col: number, row: number) => {
+    if (col < ROOM || row < ROOM || col >= width - ROOM || row >= height - ROOM) return false
+    for (let r = row - ROOM; r <= row + ROOM; r++) for (let c = col - ROOM; c <= col + ROOM; c++) if (times[r * width + c]! === Infinity) return false
+    return true
+  }
+  for (let ray = 0; ray < RAYS; ray++) {
+    const angle = (ray / RAYS) * 2 * Math.PI
+    let [lat, lon, before] = [from.lat, from.lon, Infinity]
+    for (;;) {
+      lat += Math.cos(angle) * step
+      lon += (Math.sin(angle) * step) / Math.cos((lat * Math.PI) / 180)
+      const [col, row] = [Math.round((lon - west) / step), Math.round((north - lat) / step)]
+      if (col < 0 || row < 0 || col >= width || row >= height) break
+      const now = times[row * width + col]! / 60
+      const line = Math.floor(now / LINE_EVERY)
+      // one line further than a cell ago, and not from one side of an island to the other
+      const crossed = Number.isFinite(before) && now - before < LINE_EVERY / 2 && line === Math.floor(before / LINE_EVERY) + 1
+      before = now
+      if (!crossed || (line % 2 && line > 1) || line * LINE_EVERY > LAST_LINE || !open(col, row)) continue
+      const at = (c: number, r: number) => times[r * width + c]!
+      const across = (at(col + 1, row) - at(col - 1, row)) / Math.cos((lat * Math.PI) / 180)
+      const down = at(col, row + 1) - at(col, row - 1)
+      const turn = (Math.atan2(across, -down) * 180) / Math.PI
+      marks.push({ lat, lon, minutes: line * LINE_EVERY, turn: turn > 90 ? turn - 180 : turn <= -90 ? turn + 180 : turn })
+    }
+  }
+  return marks
 }

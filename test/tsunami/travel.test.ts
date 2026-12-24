@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { frontOf, knowsSea, liftedRadius, travelTimes, type SpeedGrid } from '~/lib/tsunami/travel'
+import { frontOf, liftedRadius, marksOf, seaAt, travelTimes, type SpeedGrid } from '~/lib/tsunami/travel'
 
 /** 10 by 10 degrees around the equator, cells of 0.1 degrees, everywhere 4000 m deep. */
 const SIZE = 101
@@ -42,10 +42,30 @@ describe('the first wave', () => {
   })
   it('fades at the edge of what is known, and is not offered beyond', () => {
     const grid = open()
-    const { data } = frontOf(travelTimes(grid, middle), grid)
+    const { data } = frontOf(travelTimes(grid, middle), grid, middle)
     expect(data[cell(50, 50) * 2 + 1]).toBe(1)
     expect(data[cell(50, 0) * 2 + 1]).toBe(0)
-    expect(knowsSea({ lat: 5.79, lon: 125.14 })).toBe(true)
-    expect(knowsSea({ lat: 52.5, lon: 160.3 })).toBe(false)
+  })
+  it('takes the finest depths there are: close ones for Indonesia, coarse ones for the Pacific and the Indian Ocean', () => {
+    const step = (lat: number, lon: number) => { const sea = seaAt({ lat, lon }); return sea && Math.round(sea.step * 60) }
+    expect(step(5.79, 125.14)).toBe(5)
+    expect([step(52.5, 160.3), step(-36, -73), step(3.3, 95.9), step(38.3, 142.4), step(-15.5, -172.1)]).toEqual([15, 15, 5, 15, 15]) // Kamchatka, Chile, Aceh, Japan, Samoa
+    expect(step(36, 15)).toBeNull() // the Mediterranean
+  })
+  it('names the lines of the hours where there is room, along the line', () => {
+    const grid = open()
+    const marks = marksOf(travelTimes(grid, middle), grid, middle)
+    expect(new Set(marks.map(m => m.minutes))).toEqual(new Set([30, 60])) // the corners are 66 minutes away
+    for (const { lat, lon, minutes, turn } of marks) {
+      expect(Math.hypot(lat, lon - 105) / ((speed * minutes * 60) / 111195)).toBeCloseTo(1, 1)
+      // a circle runs across the way out
+      const outward = (Math.atan2(-lat, lon - 105) * 180) / Math.PI
+      expect(Math.abs(Math.cos(((turn - outward) * Math.PI) / 180))).toBeLessThan(0.1)
+      expect(Math.abs(turn)).toBeLessThanOrEqual(90)
+    }
+    for (let row = 0; row < SIZE; row++) grid.speed[cell(row, 75)] = 0
+    const beside = marksOf(travelTimes(grid, middle), grid, middle)
+    expect(beside.length).toBeGreaterThan(0)
+    expect(beside.every(m => Math.abs((m.lon - 100) / 0.1 - 75) >= 3)).toBe(true)
   })
 })

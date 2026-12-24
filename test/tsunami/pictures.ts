@@ -39,3 +39,6 @@ export function readPictures(): PictureSet[] {
     return { id, epicentre, arrival, height: next(arrival), warning: next(arrival) }
   })
 }
+
+/** The speeds in public/data/sea-speed-far-1.webp, 1120 x 528, packed for Node, which reads no WebP. */
+export const readCoasts = () => new Uint8Array(brotliDecompressSync(readFileSync(new URL('./sea-speed-far.br', import.meta.url))))

@@ -5,6 +5,7 @@ import type { TsunamiEvent, TsunamiGauge } from '~/types/api'
 import { useElementVisibility, useIntervalFn, useDocumentVisibility } from '@vueuse/core'
 import { computed, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import MissingNote from '~/components/detail/parts/MissingNote.vue'
+import EstimateMark from '~/components/EstimateMark.vue'
 import PlaceLink from '~/components/PlaceLink.vue'
 import { Button } from '~/components/ui/button'
 import { nameSources } from '~/composables/useSources'
@@ -110,7 +111,7 @@ const when = computed(() => {
         <div class="relative mb-8">
           <WaterPicture :level="drawn" :lowest="range.lowest" :highest="range.highest" />
           <div class="pointer-events-none absolute left-4 top-3 max-w-[56%] lg:left-5 lg:top-4">
-            <p class="t-figure">{{ figure }}</p>
+            <p class="t-figure"><EstimateMark v-if="level !== null" class="pointer-events-auto mr-1.5" why="Recorded by the gauge. We took the tide out ourselves." />{{ figure }}</p>
             <p class="t-caption mt-1 tabular-nums">{{ when }}</p>
           </div>
         </div>

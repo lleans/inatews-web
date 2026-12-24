@@ -1,7 +1,7 @@
 <script setup lang="ts">
-/* The map key of the Tsunami pages. */
+/* The map key of the Tsunami pages: what is drawn, and whose it is. BMKG's model, our calculation, a measurement. */
 import { computed } from 'vue'
-import { CLASSES, waterFill } from '~/lib/tsunami/water'
+import { CLASSES, waterFill, waterScale } from '~/lib/tsunami/water'
 import { useLayerSwitches } from './useEventMap'
 
 const { on, state } = useLayerSwitches()
@@ -11,14 +11,15 @@ const missing = computed(() => (['height', 'coast'] as const).some(name => on[na
 </script>
 
 <template>
-  <div class="space-y-1.5 py-2 lg:py-0">
-    <p v-if="shown.length" class="flex items-center gap-2.5 whitespace-nowrap">
+  <div class="space-y-1 py-2 lg:py-0.5">
+    <p v-if="shown.length" class="flex items-center gap-2 whitespace-nowrap">
       <span class="font-medium text-foreground">BMKG model</span>
       <span v-for="(text, step) in CLASSES" :key="text" class="flex items-center gap-1">
-        <i class="size-2.5 rounded-[3px]" :style="{ background: waterFill(step as 0 | 1 | 2), opacity: step || on.coast ? 1 : 0.6 }" /><span aria-hidden="true">{{ SHORT[step] }}</span><span class="sr-only">{{ text }}</span>
+        <i class="h-2.5 rounded-[3px]" :class="on.height ? 'w-3.5' : 'w-2.5'" :style="{ background: on.height ? waterScale(step as 0 | 1 | 2) : waterFill(step as 0 | 1 | 2) }" /><span aria-hidden="true">{{ SHORT[step] }}</span><span class="sr-only">{{ text }}</span>
       </span>
     </p>
-    <p v-if="missing">BMKG’s layer is not available here.</p>
-    <p v-else-if="!shown.length"><span class="font-medium text-foreground">Chips</span> height at the gauge</p>
+    <p v-if="missing">BMKG’s map is not available here.</p>
+    <p v-if="state.lines === 'shown'" class="flex items-center gap-2"><i class="h-px w-4 bg-foreground/70" aria-hidden="true" /><span>First wave, <span aria-hidden="true">≈</span> our calculation</span></p>
+    <p v-if="!shown.length && !missing"><span class="font-medium text-foreground">Chips</span> height at the gauge</p>
   </div>
 </template>

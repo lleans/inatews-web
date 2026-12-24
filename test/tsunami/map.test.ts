@@ -21,9 +21,9 @@ vi.mock('maplibre-gl', () => ({
     remove() { this.options.element.remove() }
   },
 }))
-const layers = vi.hoisted(() => ({ sees: vi.fn((_: string) => true), setGauges: vi.fn(), setLine: vi.fn(), setLayer: vi.fn(), setTheme: vi.fn(), setFront: vi.fn(), setClock: vi.fn(), remove: vi.fn(), drawn: async () => {} }))
+const layers = vi.hoisted(() => ({ sees: vi.fn((_: string) => true), setGauges: vi.fn(), setLine: vi.fn(), setLayer: vi.fn(), setTheme: vi.fn(), setFront: vi.fn(), setLines: vi.fn(), setClock: vi.fn(), remove: vi.fn(), drawn: async () => {} }))
 vi.mock('~/lib/tsunami/mapLayers', () => ({ createTsunamiLayers: () => layers }))
-vi.mock('~/lib/tsunami/layers', () => ({ loadFront: vi.fn(async () => { throw new Error('none') }), loadLayer: vi.fn(async () => null), stopLayers: vi.fn() }))
+vi.mock('~/lib/tsunami/layers', () => ({ loadFront: vi.fn(async () => { throw new Error('none') }), loadLayer: vi.fn(async () => null), loadAround: vi.fn(async () => null), stopLayers: vi.fn() }))
 vi.mock('~/components/tsunami/TsunamiKey.vue', () => ({ default: {} }))
 vi.mock('~/components/tsunami/TsunamiOptions.vue', () => ({ default: {} }))
 
