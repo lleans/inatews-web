@@ -103,6 +103,8 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
   const faultNote = popup()
   const faults = createFaults(map, { show: (at, title, lines) => showNote(at, title, lines, faultNote), hide: () => faultNote.remove() })
   let selected: Quake | null = null
+  /** Next to the open quake, also when the date line or the map's own edge lies between them. */
+  const beside = <T extends LatLon>(place: T): T => ({ ...place, lon: unwrap(place.lon, selected?.lon) })
   let pins: StationPin[] = []
   let fanned = false
   /** Something on the map itself is being pointed at. */
@@ -180,7 +182,7 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
   const settle = () => { if (selected && !tracking && !pins.length && !framed.length && !moved) moveTo(selected, Math.max(CLOSE, Math.min(map.getZoom(), 7))) }
   /** Little room to show things in, as on a phone. */
   const small = () => room().x < 250
-  const boundsOf = (places: LatLon[]) => places.reduce((b, p) => b.extend([unwrap(p.lon), p.lat]), new LngLatBounds())
+  const boundsOf = (places: LatLon[]) => places.map(beside).reduce((b, p) => b.extend([p.lon, p.lat]), new LngLatBounds())
   const fitTrack = () => {
     if (track) map.fitBounds(track.bounds, { padding: small() ? 36 : 70, maxZoom: 10, duration: duration(900) })
   }
@@ -266,7 +268,7 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
     setStations(next: StationPin[] | null, around: LatLon | null) {
       const had = pins.length > 0
       const before = pins.find(p => p.first)
-      pins = next ?? []
+      pins = (next ?? []).map(beside)
       const first = pins.find(p => p.first) ?? null
       firstMark.show(first && { ...first, ...first.first! }, around, pins.filter(p => p !== first))
       if (!first || !around) firstLink.clear()
@@ -295,7 +297,7 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
       }
       fanned = false
       faults.clear()
-      links.station(pin, selected)
+      links.station(beside(pin), selected)
       note.setLngLat([pin.lon, pin.lat]).setDOMContent(content).addTo(map)
     },
 

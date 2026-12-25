@@ -29,9 +29,10 @@ useIntersectionObserver(useTemplateRef('strip'), (seen) => {
 <template>
   <div>
     <TabSection v-if="!stations || stations.length" title="First station" to="stations">
-      <div class="min-h-14 lg:min-h-16">
+      <!-- room for a name of two lines, so nothing below it moves when it comes; OverviewTab keeps the height of all this -->
+      <div class="min-h-20 lg:min-h-23">
         <FigureRow v-if="first" class="appear">
-          <KeyFigure :value="shortName(first)" name class="text-first">{{ first.pSeen ? 'first station' : 'expected first' }}, {{ formatKm(first.km) }}</KeyFigure>
+          <KeyFigure :value="shortName(first)" name lang="id" class="text-first">{{ first.pSeen ? 'first station' : 'expected first' }}, {{ formatKm(first.km) }}</KeyFigure>
           <KeyFigure :value="after(first.p, Date.parse(detail.quake.time))" :estimate="!first.pSeen">after the quake</KeyFigure>
           <KeyFigure v-if="first.mmi" :value="mmiLabel(first.mmi)">MMI there</KeyFigure>
         </FigureRow>
@@ -40,7 +41,7 @@ useIntersectionObserver(useTemplateRef('strip'), (seen) => {
     <!-- the height of a trace, so nothing below it moves -->
     <div ref="strip" class="grid transition-[grid-template-rows,opacity] duration-300" :class="none ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr]'">
       <div class="min-h-0 overflow-hidden">
-        <div class="min-h-62 pt-6"><Seismograph v-if="wanted && !none" :quake="detail.quake" :paused="!visible" @none="none = true" /></div>
+        <div class="min-h-60 pt-4"><Seismograph v-if="wanted && !none" :quake="detail.quake" :paused="!visible" @none="none = true" /></div>
       </div>
     </div>
   </div>

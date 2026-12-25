@@ -37,7 +37,7 @@ const sources = computed(() => [
           <tr v-for="row in rows" :key="row.code">
             <th scope="row">
               {{ row.place }}
-              <span class="t-caption block">{{ row.code }} · {{ distance(row.km) }} · <span class="whitespace-nowrap">{{ row.band }}</span></span>
+              <span class="t-caption block">{{ row.code }} · <span class="whitespace-nowrap">{{ distance(row.km) }}</span> · <span class="whitespace-nowrap">{{ row.band }}</span></span>
             </th>
             <td class="whitespace-nowrap font-light tabular-nums">
               <template v-if="rolling">—</template>

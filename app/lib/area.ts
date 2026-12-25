@@ -11,6 +11,9 @@ export type Area = { kind: 'near' } & LatLon | { kind: 'box' } & Box
 
 export interface AreaAlert { area: Area, minMag: number }
 
+/** "M3.5+" */
+export const fromMag = (min: number) => `M${min}+`
+
 export function inArea(area: Area, place: LatLon): boolean {
   if (area.kind === 'near') return haversine(area, place) <= NEAR_KM
   const lon = unwrap(place.lon, (area.west + area.east) / 2)

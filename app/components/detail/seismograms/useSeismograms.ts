@@ -5,6 +5,7 @@ import { useDocumentVisibility, useNow } from '@vueuse/core'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { EARTHSCOPE, nameSources } from '~/composables/useSources'
 import { bandName, judge } from '~/lib/seismo/signal'
+import { pictureOf } from '~/lib/seismo/waveforms'
 import type { Mark } from './draw'
 import { BEFORE, createRecorder, type Shown, type Snapshot } from './recorder'
 import { processTrace } from './trace'
@@ -22,7 +23,7 @@ function describe(shown: Shown, view: Snapshot, raw: boolean) {
   if (!recording?.records.length) {
     const failed = recording?.status === 'error'
     return {
-      ...base, marks, trace: null, end: 0, note: '',
+      ...base, marks, trace: null, end: 0, note: '', source: '',
       words: failed ? 'Could not be loaded' : 'Still loading',
       state: (failed ? 'error' : 'loading') as State,
       waiting: failed ? 'Did not load.' : recording?.status === 'loading' ? 'Loading…' : 'Waiting its turn…',
@@ -30,7 +31,7 @@ function describe(shown: Shown, view: Snapshot, raw: boolean) {
     }
   }
   const trace = processTrace(recording.records, shown.band, raw)
-  const verdict = view.rolling ? null : judge(trace.filtered, trace.rate, { from: view.origin - BEFORE, p, s })
+  const verdict = view.rolling ? null : judge(trace.filtered, trace.rate, { from: view.origin - BEFORE, p, s, now: view.now })
   const words = verdict ? verdictWords(verdict) : ''
   const gaps = trace.filtered.length - 1
   const wanted = Math.min(view.to, view.now) - view.from
@@ -47,6 +48,9 @@ function describe(shown: Shown, view: Snapshot, raw: boolean) {
     ...base, marks, note, words,
     trace: { segments: trace.shown, rate: trace.rate },
     end: trace.end,
+    /** The same recording drawn by EarthScope: this window, as far as there is data, and this filter. It filters before it
+        takes an offset off, so with a large one it would show nothing but the jump at the start: then without a filter. */
+    source: trace.end > view.from ? pictureOf(station, view.from, Math.min(view.to, trace.end), raw || trace.offset ? null : shown.band) : '',
     state: (verdict?.state ?? 'unknown') as State,
     waiting: '',
     label: `${station.place}, ${distance(km)} away. ${view.rolling ? 'Live recording of the last 10 minutes.' : `P expected ${span(travel.p)} and S ${span(travel.s)} after the origin time, our estimate. ${words}.`}`,

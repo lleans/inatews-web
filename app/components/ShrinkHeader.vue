@@ -10,9 +10,10 @@ import { useEventListener, useMutationObserver, useResizeObserver } from '@vueus
 import { inject, onMounted, useTemplateRef } from 'vue'
 import { SCROLLER } from './panel'
 
+defineOptions({ inheritAttrs: false })
 defineProps<{ /** Only on a phone; beside the map it scrolls away. */ phone?: boolean, /** A hairline under the line. */ ruled?: boolean }>()
 
-/** The line's height: `top-11` for what sticks under it. */
+/** The line's height, at any text size: `top-[44px]` for what sticks under it. */
 const LINE = 44
 const FIGURE = 22
 const TITLE = 15
@@ -32,10 +33,11 @@ function place(el: HTMLElement) {
   return { x, y: y + el.offsetHeight / 2 }
 }
 
-/** Offsets, unlike rectangles, do not see the transforms, so this can be asked at any moment. */
+/** Offsets, unlike rectangles, do not see the transforms of the parts, so this can be asked at any moment. */
 function measure() {
   if (!box.value || !start.value) return
-  const height = box.value.offsetHeight
+  // offsetHeight is rounded: what scrolls by would show in a slit above the tabs
+  const { height } = box.value.getBoundingClientRect()
   from = start.value.offsetTop
   to = from + Math.max(1, height - LINE)
   const set = (el: HTMLElement, values: Record<string, string>) => { for (const name in values) el.style.setProperty(name, values[name]!) }
@@ -70,7 +72,7 @@ defineExpose({ lineAt: () => to })
 
 <template>
   <div ref="start" aria-hidden="true" />
-  <div ref="box" class="shrinks sticky z-10 bg-card" :class="[phone && 'phone', ruled && 'ruled']"><slot /></div>
+  <div v-bind="$attrs" ref="box" class="shrinks sticky z-10 bg-card" :class="[phone && 'phone', ruled && 'ruled']"><slot /></div>
 </template>
 
 <style>

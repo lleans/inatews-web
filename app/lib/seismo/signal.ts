@@ -2,6 +2,7 @@
    whether anything stands out of the noise. No DOM. */
 
 import type { Segment } from './miniseed'
+import { SETTLED } from './waveforms'
 
 export interface Band { lo: number, hi: number }
 /** A cleaned segment, ready to draw. */
@@ -111,10 +112,10 @@ export const CLEAR = 2.5
 
 /**
  * The strongest 5 s around the expected P and S, divided by the loud end (90th percentile) of the
- * 5 s pieces between `from` and just before P. `p` and `s` are arrival instants in ms.
+ * 5 s pieces between `from` and just before P. `p` and `s` are arrival instants, `now` is when the data was asked for, in ms.
  * state: 'clear' | 'weak' | 'waiting' (waves or data not here yet) | 'unknown' (nothing to compare)
  */
-export function judge(segments: Trace[], rate: number, { from, p, s }: { from: number, p: number, s: number }): Verdict {
+export function judge(segments: Trace[], rate: number, { from, p, s, now }: { from: number, p: number, s: number, now: number }): Verdict {
   const quiet = pieces(segments, rate, from, p - 3000).map((w) => w.rms).sort((a, b) => a - b)
   const around = [...pieces(segments, rate, p - 3000, p + 30e3), ...pieces(segments, rate, s - 5000, s + 60e3)]
   const reached = segments.length ? Math.max(...segments.map((g) => g.start + (g.samples.length / rate) * 1000)) : 0
@@ -123,8 +124,8 @@ export function judge(segments: Trace[], rate: number, { from, p, s }: { from: n
   const best = around.reduce<{ rms: number, t: number } | null>((a, b) => (b.rms > (a?.rms ?? -1) ? b : a), null)
   const ratio = best && noise > 0 ? best.rms / noise : 0
   if (best && ratio >= CLEAR) return { state: 'clear', ratio, at: best.t }
-  // Not clear yet, and the S wave has not had time to show: too early to say no.
-  if (reached < s + 30e3) return { state: 'waiting' }
+  // Not clear yet, and the S wave has not had time to show: too early to say no, for as long as more data may come.
+  if (reached < s + 30e3) return { state: now < s + 30e3 + SETTLED ? 'waiting' : 'unknown' }
   if (!around.length) return { state: 'unknown' }
   return { state: 'weak', ratio }
 }

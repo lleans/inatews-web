@@ -38,6 +38,8 @@ const justSaved = useState('watchdog-just-saved', () => '')
 if (justSaved.value === id) done.value = { on: 'save', text: 'Saved' }
 justSaved.value = ''
 
+const early = computed(() => (overview.value?.early ? `BMKG’s first value counts from ${overview.value.early} below.` : ''))
+
 const newHook = (): WantedHook => ({ id: newId(), address: '', template: overview.value!.presets[0]!.text })
 function begin() {
   const s = stored.value
@@ -126,7 +128,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
         </div>
 
         <div>
-          <AreaPicker v-model:area="draft.area" v-model:min-mag="draft.minMag" v-model:drawing="drawing" />
+          <AreaPicker v-model:area="draft.area" v-model:min-mag="draft.minMag" v-model:drawing="drawing" :note="early" />
           <p class="t-caption mt-2" role="status">{{ !draft.area ? 'No area yet.' : draft.area.kind === 'near' ? `Within ${NEAR_KM} km of ${draft.area.lat}, ${draft.area.lon}. It is outlined on the map.` : 'Inside the box on the map.' }}</p>
         </div>
 

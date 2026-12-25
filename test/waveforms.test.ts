@@ -1,12 +1,20 @@
 /* Fetching and the live follow mode, with a made-up data service and fake timers. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { effectScope } from 'vue'
+import { drawTrace } from '~/components/detail/seismograms/draw'
 import { createRecorder, type Source } from '~/components/detail/seismograms/recorder'
+import { processTrace } from '~/components/detail/seismograms/trace'
+import { useSeismograms } from '~/components/detail/seismograms/useSeismograms'
 import { clearCount, span, verdictWords, type State } from '~/components/detail/seismograms/words'
 import { STATIONS } from '~/lib/seismo/openStations'
-import { fetchRecords } from '~/lib/seismo/waveforms'
+import { fetchRecords, pictureOf } from '~/lib/seismo/waveforms'
+import type { Quake } from '~/types/api'
 
 // the made-up service answers records as JSON instead of miniSEED
-vi.mock('~/lib/seismo/miniseed', () => ({ readRecords: (bytes: ArrayBuffer) => JSON.parse(new TextDecoder().decode(bytes)) }))
+vi.mock('~/lib/seismo/miniseed', async original => ({
+  ...await original<typeof import('~/lib/seismo/miniseed')>(),
+  readRecords: (bytes: ArrayBuffer) => JSON.parse(new TextDecoder().decode(bytes)),
+}))
 
 const NOW = Date.parse('2026-12-23T10:00:00Z')
 const kapi = STATIONS[0]!
@@ -16,8 +24,9 @@ interface Request { sta: string, start: number, end: number, at: number, signal:
 let requests: Request[] = []
 let open = 0
 let mostOpen = 0
-/** How the service answers: after how long, with which status, and which stations have nothing. */
-let service = { delay: 2000, status: 200, empty: new Set<string>() }
+/** How the service answers: after how long, with which status, which stations have nothing, the level of the samples, and
+    when the recordings stop. */
+let service = { delay: 2000, status: 200, empty: new Set<string>(), level: 0, stops: Infinity }
 
 function serve(input: string | URL, init?: RequestInit) {
   const query = new URL(input).searchParams
@@ -26,13 +35,14 @@ function serve(input: string | URL, init?: RequestInit) {
   const request = { sta: query.get('sta')!, start, end, at: Date.now(), signal }
   requests.push(request)
   mostOpen = Math.max(mostOpen, ++open)
-  const { delay, status, empty } = service
+  const { delay, status, empty, level, stops } = service
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       open -= 1
-      const until = Math.min(end, Date.now() - 20e3) // data reaches the service 20 s late
-      const records = empty.has(request.sta) || until <= start ? [] : [{ start, rate: 1, samples: Array(Math.floor((until - start) / 1000)).fill(0) }]
-      resolve({ status, ok: status === 200, arrayBuffer: async () => new TextEncoder().encode(JSON.stringify(records)).buffer })
+      const until = Math.min(end, stops, Date.now() - 20e3) // data reaches the service 20 s late
+      const records = empty.has(request.sta) || until <= start ? [] : [{ start, rate: 1, samples: Array(Math.floor((until - start) / 1000)).fill(level) }]
+      const answer = end > start ? status : 400 // as EarthScope does
+      resolve({ status: answer, ok: answer === 200, arrayBuffer: async () => new TextEncoder().encode(JSON.stringify(records)).buffer })
     }, delay)
     signal.addEventListener('abort', () => {
       clearTimeout(timer)
@@ -50,7 +60,7 @@ beforeEach(() => {
   requests = []
   open = 0
   mostOpen = 0
-  service = { delay: 2000, status: 200, empty: new Set() }
+  service = { delay: 2000, status: 200, empty: new Set(), level: 0, stops: Infinity }
 })
 afterEach(() => {
   vi.useRealTimers()
@@ -59,6 +69,13 @@ afterEach(() => {
 })
 
 const wait = (seconds: number) => vi.advanceTimersByTimeAsync(seconds * 1000)
+
+let quakes = 0
+/** A quake `minutes` old, next to Kappang. */
+const quake = (minutes: number): Source => ({ id: `q${quakes++}`, time: new Date(Date.now() - minutes * 60e3).toISOString(), lat: -5, lon: 120, depth: 10, mag: 5 })
+// each test that follows a quake gets its own hour, so that nothing is answered from another test's cache
+let hour = 1
+const nextHour = () => vi.setSystemTime(NOW + hour++ * 3600e3)
 
 describe('fetching', () => {
   const window = (ago: number) => [NOW - (ago + 100) * 1000, NOW - ago * 1000] as const
@@ -100,6 +117,32 @@ describe('fetching', () => {
     await expect(fetchRecords(kapi, ...window(3002), never)).rejects.toThrow('could not be reached')
   })
 
+  it('asks a busy service again after a pause', async () => {
+    service.status = 503
+    const got = fetchRecords(kapi, ...window(5000), never)
+    await wait(2)
+    service.status = 200
+    await wait(4)
+    await expect(got).resolves.toHaveLength(1)
+    expect(requests).toHaveLength(2)
+  })
+
+  it('ends that pause when the reader leaves, so that the next one gets the place at once', async () => {
+    service.status = 503
+    const left = new AbortController()
+    const all = [1, 2, 3].map(i => fetchRecords(kapi, ...window(5000 + i), left.signal).catch(() => 'left'))
+    await wait(2)
+    service.status = 200
+    const next = fetchRecords(kapi, ...window(5004), never)
+    left.abort()
+    await wait(0)
+    const asked = requests.length
+    await wait(5) // all places are free again for the tests below, whatever this one finds
+    expect(asked).toBe(4)
+    expect(await Promise.all(all)).toEqual(['left', 'left', 'left'])
+    await expect(next).resolves.toHaveLength(1)
+  })
+
   it('gives up after 45 s', async () => {
     const limit = new AbortController()
     const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(limit.signal)
@@ -114,9 +157,6 @@ describe('fetching', () => {
 })
 
 describe('following a quake live', () => {
-  let n = 0
-  /** A quake `minutes` old, next to Kappang. */
-  const quake = (minutes: number): Source => ({ id: `q${n++}`, time: new Date(Date.now() - minutes * 60e3).toISOString(), lat: -5, lon: 120, depth: 10, mag: 5 })
   const made: ReturnType<typeof createRecorder>[] = []
   function record(source: Source) {
     const recorder = createRecorder(source, () => {}, 4)
@@ -125,9 +165,7 @@ describe('following a quake live', () => {
     return recorder
   }
   const asked = () => requests.filter(r => r.sta === 'KAPI')
-  // each test gets its own hour, so that nothing is answered from another test's cache
-  let hour = 1
-  beforeEach(() => vi.setSystemTime(NOW + hour++ * 3600e3))
+  beforeEach(nextHour)
   afterEach(async () => {
     made.splice(0).forEach(r => r.dispose())
     await wait(1)
@@ -208,6 +246,17 @@ describe('following a quake live', () => {
     expect(after.recording!.records).not.toHaveLength(0)
   })
 
+  it('goes to the stations near its new place, and keeps the recordings it has', async () => {
+    const source = quake(60)
+    const recorder = record(source)
+    await wait(30)
+    recorder.update({ ...source, lat: 6, lon: 125 })
+    const [davao, koror] = recorder.snapshot().shown
+    expect([davao, koror].map(s => s!.station.sta)).toEqual(['DAV', 'KOR'])
+    expect(davao!.recording).toMatchObject({ status: 'ok' }) // was among the four nearest to the first place
+    expect(koror!.recording).toMatchObject({ status: 'loading' })
+  })
+
   it('passes over a station with nothing and takes the next, until Live is pressed again', async () => {
     service.empty = new Set(['KAPI'])
     const recorder = record(quake(60))
@@ -220,6 +269,116 @@ describe('following a quake live', () => {
     recorder.follow(true)
     await wait(30)
     expect(recorder.snapshot().shown[0]!.station.sta).toBe('KAPI')
+  })
+
+  it('passes over it again, back at the quake after Live', async () => {
+    service.empty = new Set(['KAPI'])
+    const recorder = record(quake(60))
+    const seen = () => recorder.snapshot().shown.map(s => [s.station.sta, s.recording!.status])
+    await wait(30)
+    const before = seen()
+    recorder.follow(true)
+    await wait(30)
+    recorder.follow(false)
+    await wait(30)
+    expect(seen()).toEqual(before)
+  })
+})
+
+describe('the row of a station, and the same recording drawn by EarthScope', () => {
+  beforeEach(nextHour)
+  const scope = { stop: () => {} }
+  afterEach(() => scope.stop())
+  /** The row a reader sees, as the Overview makes it: one station. */
+  function open(source: Source) {
+    const made = effectScope()
+    scope.stop = () => made.stop()
+    const { rows, raw, view } = made.run(() => useSeismograms(() => source as Quake, 1))!
+    const address = () => new URL(rows.value[0]!.source).searchParams
+    const time = (name: string) => Date.parse(`${address().get(name)}Z`)
+    return { rows, raw, view, address, time }
+  }
+
+  it.each([[3, 'Waves not here yet'], [60, 'Too little data']])('says of a recording that stops before the waves, %i minutes after the quake: %s', async (minutes, words) => {
+    const source = quake(minutes)
+    service.stops = Date.parse(source.time) + 5e3
+    const { rows } = open(source)
+    await wait(10)
+    expect(rows.value[0]!.words).toBe(words)
+  })
+
+  it('is found by station, window and filter', () => {
+    expect(pictureOf(kapi, NOW - 600e3, NOW, { lo: 0.5, hi: 4 })).toBe('https://service.earthscope.org/irisws/timeseriesplot/1/query?net=II&sta=KAPI&loc=00&cha=BHZ&starttime=2026-12-23T09:50:00&endtime=2026-12-23T10:00:00&demean=true&bp=0.5-4')
+    expect(pictureOf(kapi, NOW - 600e3, NOW, null)).toMatch(/&demean=true$/)
+  })
+
+  it('has an address once there is a recording, for what is drawn and with its filter', async () => {
+    const { rows, raw, view, address, time } = open(quake(60))
+    expect(rows.value[0]!.source).toBe('')
+    await wait(10)
+    expect(rows.value[0]!.band).toBe('1–8 Hz')
+    expect(address().get('sta')).toBe('KAPI')
+    expect([time('starttime'), time('endtime')]).toEqual([view.value.from, view.value.to])
+    expect(address().get('bp')).toBe('1-8')
+    raw.value = true
+    expect(address().has('bp')).toBe(false)
+  })
+
+  it('ends with the newest data while more is still coming', async () => {
+    const { rows, view, time } = open(quake(1))
+    await wait(10)
+    expect(time('endtime')).toBe(rows.value[0]!.end)
+    expect(time('endtime')).toBeLessThan(view.value.now)
+    expect(view.value.now).toBeLessThan(view.value.to)
+  })
+
+  it('has no filter where the recording lies far from zero: EarthScope would draw the jump at the start, not the quake', async () => {
+    service.level = 7_700_000 // Koror on 2026-12-25
+    const { rows, address } = open(quake(60))
+    await wait(10)
+    expect(rows.value[0]!.band).toBe('1–8 Hz')
+    expect(address().has('bp')).toBe(false)
+  })
+
+  it.each([[8, false], [12, true]])('takes a level of %i times the shaking for far from zero: %s', (level, far) => {
+    const samples = Int32Array.from({ length: 2400 }, (_, i) => 1000 * (level + Math.sin((2 * Math.PI * 3 * i) / 20))) // 3 Hz
+    expect(processTrace([{ id: '', start: 0, rate: 20, samples, encoding: 3 }], { lo: 1, hi: 8 }, false).offset).toBe(far)
+  })
+
+  it('has no address where the recording ends before what is drawn', async () => {
+    const source = quake(60)
+    service.stops = Date.parse(source.time) - 70e3 // in the lead for the filter
+    const { rows, view } = open(source)
+    await wait(10)
+    expect(rows.value[0]!.end).toBeLessThan(view.value.from)
+    expect(rows.value[0]).toMatchObject({ trace: expect.anything(), source: '' })
+  })
+})
+
+describe('the letters at the marks', () => {
+  /** What is written and how far right of the origin line, on a trace of 780 s and 494 px. */
+  function letters(p: number, s: number) {
+    const written: Record<string, number> = {}
+    const nothing = () => {}
+    const pen = { setLineDash: nothing, beginPath: nothing, moveTo: nothing, lineTo: nothing, stroke: nothing, fillRect: nothing, measureText: (text: string) => ({ width: 7 * text.length }), fillText: (text: string, at: number) => { written[text] = at - 38 } }
+    vi.stubGlobal('window', { devicePixelRatio: 1 })
+    vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '', color: '', fontFamily: '' }))
+    const canvas = { clientWidth: 494, clientHeight: 112, getContext: () => pen } as unknown as HTMLCanvasElement
+    drawTrace(canvas, { segments: [], rate: 1, from: -60e3, to: 720e3, marks: [{ t: 0, label: '', dash: [] }, { t: p * 1000, label: 'P', dash: [] }, { t: s * 1000, label: 'S', dash: [] }] })
+    return written
+  }
+  const line = (seconds: number) => (seconds / 780) * 494
+
+  it('stand right of their lines', () => {
+    const { P, S } = letters(73, 130)
+    expect(P! - line(73)).toBeCloseTo(5, -1)
+    expect(S! - line(130)).toBeCloseTo(5, -1)
+  })
+
+  it('stand together where S follows P within seconds, so that neither hides the other', () => {
+    const written = letters(18, 31) // Petropavlovsk, 107 km from the M8.7 of July 2025
+    expect(Object.keys(written)).toEqual(['P S'])
+    expect(written['P S']! - line(31)).toBeCloseTo(5, -1)
   })
 })
 

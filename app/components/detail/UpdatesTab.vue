@@ -99,7 +99,7 @@ function leave() {
 
       <section v-if="published !== null && first" aria-label="Estimates over time">
         <div class="mb-6 flex items-center gap-3">
-          <SegmentedSwitch v-model="series" :options="SERIES" label="What the chart shows" />
+          <SegmentedSwitch v-model="series" :options="SERIES" label="What the chart shows" class="max-[359px]:*:px-2" />
           <InfoTip label="About the magnitudes">
             MLv, mb and Mw measure differently. A dashed jump: BMKG switched.
             Dotted line: BMKG’s published M{{ formatMag(published) }}.

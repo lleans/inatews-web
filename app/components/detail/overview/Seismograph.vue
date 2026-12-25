@@ -4,7 +4,6 @@ import type { Quake } from '~/types/api'
 import { ChevronRight } from '@lucide/vue'
 import { useNow } from '@vueuse/core'
 import { computed, watch } from 'vue'
-import PlaceLink from '~/components/PlaceLink.vue'
 import TraceRow from '~/components/detail/seismograms/TraceRow.vue'
 import { useSeismograms } from '~/components/detail/seismograms/useSeismograms'
 
@@ -22,13 +21,13 @@ const id = useRoute().params.id
 </script>
 
 <template>
-  <div v-if="row" class="relative">
-    <NuxtLink :to="`/quake/${id}/seismograms`" replace class="t-caption group flex w-fit items-center gap-1.5 before:absolute before:inset-0 before:z-1">
+  <div v-if="row" class="relative space-y-3">
+    <!-- the way to the tab from anywhere in here, except where the trace has a link of its own -->
+    <NuxtLink :to="`/quake/${id}/seismograms`" replace class="t-caption group flex w-fit items-center gap-1.5 before:absolute before:inset-0">
       <span v-if="live" class="flex items-center gap-1.5 font-medium text-foreground"><i class="size-2 animate-pulse rounded-full bg-hot" aria-hidden="true" />Live</span>
       Seismograph
       <ChevronRight class="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </NuxtLink>
-    <TraceRow :row="row" :from="view.from" :to="view.to" inert />
-    <PlaceLink :at="row" class="z-2" />
+    <TraceRow :row="row" :from="view.from" :to="view.to" covered />
   </div>
 </template>

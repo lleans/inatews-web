@@ -1,16 +1,14 @@
 <script setup lang="ts">
-/* A gauge's own recording, tide removed. Pointing at it, or playing it, sets the moment that the
-   picture of the water, in the slot between its title and the line, shows. */
-import { Pause, Play } from '@lucide/vue'
+/* A gauge's own recording, tide removed. Pointing at it, or playing it, sets the moment that the picture of the water
+   shows. */
 import { useDocumentVisibility, useElementSize, useRafFn } from '@vueuse/core'
 import { computed, onBeforeUnmount, useTemplateRef, watch } from 'vue'
-import Tip from '~/components/Tip.vue'
 import { wibClock } from '~/lib/format'
 import { curves, type Curve } from '~/lib/tsunami/curve'
 import { levelAt, runs, type Reading } from '~/lib/tsunami/seaLevel'
 import { waterFill } from '~/lib/tsunami/water'
 
-const { readings, quakeAt } = defineProps<{ readings: Reading[], quakeAt: number, name: string, note: string | null }>()
+const { readings, quakeAt } = defineProps<{ readings: Reading[], quakeAt: number }>()
 /** The moment pointed at, or null at rest. */
 const moment = defineModel<number | null>({ required: true })
 
@@ -69,6 +67,8 @@ function toggle() {
 watch(useDocumentVisibility(), now => now === 'hidden' && pause())
 watch(() => readings, () => { pause(); moment.value = null })
 onBeforeUnmount(pause)
+/** For the button in the heading. */
+defineExpose({ playing, toggle })
 
 function point(e: PointerEvent) {
   pause()
@@ -88,40 +88,29 @@ function step(e: KeyboardEvent) {
 </script>
 
 <template>
-  <div>
-    <div class="mb-5 flex items-center justify-between gap-4">
-      <h2 class="t-body font-semibold">Recorded sea level <span class="t-caption block font-normal" lang="id">{{ name }}</span><span v-if="note" class="t-caption block font-normal">{{ note }}</span></h2>
-      <Tip :text="playing ? 'Pause' : 'Play the recording'">
-        <button type="button" class="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background transition-transform active:scale-95" @click="toggle">
-          <Pause v-if="playing" class="size-4 fill-current" /><Play v-else class="size-4 translate-x-px fill-current" />
-        </button>
-      </Tip>
-    </div>
-    <slot />
-    <div
-      ref="box" class="cursor-crosshair touch-pan-y rounded-sm" :style="{ height: `${HEIGHT}px` }" tabindex="0" role="slider" aria-label="Sea level over time"
-      :aria-valuemin="from" :aria-valuemax="to" :aria-valuenow="moment ?? span.start"
-      :aria-valuetext="moment === null ? 'At rest' : `${wibClock(moment)} WIB, ${pointed === null ? 'no reading' : `${pointed.toFixed(2).replace('-0.00', '0.00')} metres`}`"
-      @pointermove="point" @pointerdown="point" @pointerleave="leave" @keydown="step"
-    >
-      <svg v-if="width" :width="width" :height="HEIGHT" class="block overflow-visible" aria-hidden="true">
-        <g v-for="t in ticks" :key="t">
-          <line :x1="SIDE" :x2="width" :y1="y(t)" :y2="y(t)" stroke="currentColor" :class="t ? 'text-border' : 'text-muted-foreground/60'" />
-          <text :x="SIDE - 8" :y="y(t) + 4" text-anchor="end" class="fill-muted-foreground text-[11px] tabular-nums">{{ t > 0 ? '+' : t < 0 ? '−' : '' }}{{ Number(Math.abs(t).toFixed(2)) }} m</text>
-        </g>
-        <line :x1="x(quakeAt)" :x2="x(quakeAt)" y1="0" :y2="HEIGHT - FOOT" stroke="currentColor" stroke-dasharray="3 3" class="text-muted-foreground" />
-        <text :x="x(quakeAt)" y="-5" text-anchor="middle" class="fill-muted-foreground text-[11px]">quake</text>
-        <g v-if="line" fill="none" :style="{ stroke: waterFill(1) }" stroke-width="2" stroke-linejoin="round">
-          <!-- where the gauge was silent for some minutes -->
-          <path :d="line.bridges" stroke-opacity="0.45" />
-          <path :d="line.solid" stroke-linecap="round" />
-        </g>
-        <text v-for="h in hours" :key="h" :x="x(h)" :y="HEIGHT - 4" text-anchor="middle" class="fill-muted-foreground text-[11px] tabular-nums">{{ wibClock(h) }}</text>
-        <g v-if="moment !== null">
-          <line :x1="x(moment)" :x2="x(moment)" y1="0" :y2="HEIGHT - FOOT" stroke="currentColor" class="text-foreground/60" />
-          <circle v-if="pointed !== null" :cx="x(moment)" :cy="y(pointed)" r="5" :style="{ fill: waterFill(1) }" class="stroke-card" stroke-width="2" />
-        </g>
-      </svg>
-    </div>
+  <div
+    ref="box" class="cursor-crosshair touch-pan-y rounded-sm" :style="{ height: `${HEIGHT}px` }" tabindex="0" role="slider" aria-label="Sea level over time"
+    :aria-valuemin="from" :aria-valuemax="to" :aria-valuenow="moment ?? span.start"
+    :aria-valuetext="moment === null ? 'At rest' : `${wibClock(moment)} WIB, ${pointed === null ? 'no reading' : `${pointed.toFixed(2).replace('-0.00', '0.00')} metres`}`"
+    @pointermove="point" @pointerdown="point" @pointerleave="leave" @keydown="step"
+  >
+    <svg v-if="width" :width="width" :height="HEIGHT" class="block overflow-visible" aria-hidden="true">
+      <g v-for="t in ticks" :key="t">
+        <line :x1="SIDE" :x2="width" :y1="y(t)" :y2="y(t)" stroke="currentColor" :class="t ? 'text-border' : 'text-muted-foreground/60'" />
+        <text :x="SIDE - 8" :y="y(t) + 4" text-anchor="end" class="fill-muted-foreground text-[11px] tabular-nums">{{ t > 0 ? '+' : t < 0 ? '−' : '' }}{{ Number(Math.abs(t).toFixed(2)) }} m</text>
+      </g>
+      <line :x1="x(quakeAt)" :x2="x(quakeAt)" y1="0" :y2="HEIGHT - FOOT" stroke="currentColor" stroke-dasharray="3 3" class="text-muted-foreground" />
+      <text :x="x(quakeAt)" y="-5" text-anchor="middle" class="fill-muted-foreground text-[11px]">quake</text>
+      <g v-if="line" fill="none" :style="{ stroke: waterFill(1) }" stroke-width="2" stroke-linejoin="round">
+        <!-- where the gauge was silent for some minutes -->
+        <path :d="line.bridges" stroke-opacity="0.45" />
+        <path :d="line.solid" stroke-linecap="round" />
+      </g>
+      <text v-for="h in hours" :key="h" :x="x(h)" :y="HEIGHT - 4" text-anchor="middle" class="fill-muted-foreground text-[11px] tabular-nums">{{ wibClock(h) }}</text>
+      <g v-if="moment !== null">
+        <line :x1="x(moment)" :x2="x(moment)" y1="0" :y2="HEIGHT - FOOT" stroke="currentColor" class="text-foreground/60" />
+        <circle v-if="pointed !== null" :cx="x(moment)" :cy="y(pointed)" r="5" :style="{ fill: waterFill(1) }" class="stroke-card" stroke-width="2" />
+      </g>
+    </svg>
   </div>
 </template>

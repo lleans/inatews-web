@@ -3,13 +3,14 @@
    Whoever uses this hides itself while `drawing`, so that the map is free. */
 import { LocateFixed, ScanLine, SquareDashedMousePointer } from '@lucide/vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
+import MagnitudeSlider from './MagnitudeSlider.vue'
 import { Button } from '~/components/ui/button'
 import { useMapHandle } from '~/composables/useMapHandle'
 import { NEAR_KM, type Area } from '~/lib/area'
 import { onEscape } from '~/lib/escape'
 
-const MAGNITUDES = [2, 3, 4, 5, 6]
-
+/** `note`: a few words about the magnitude. */
+defineProps<{ note?: string }>()
 const area = defineModel<Area | null>('area', { required: true })
 const minMag = defineModel<number>('minMag', { required: true })
 const drawing = defineModel<boolean>('drawing', { default: false })
@@ -66,17 +67,7 @@ const useView = () => choose({ kind: 'box', ...map.value!.view() })
       </div>
     </Teleport>
 
-    <fieldset>
-      <legend class="eyebrow mb-1.5">From magnitude</legend>
-      <div class="flex rounded-full border border-border p-0.5">
-        <button
-          v-for="m in MAGNITUDES" :key="m" type="button" :aria-pressed="minMag === m"
-          class="h-10 flex-1 rounded-full text-[13px] font-medium tabular-nums transition-colors lg:h-8"
-          :class="minMag === m ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'"
-          @click="minMag = m"
-        >M{{ m }}+</button>
-      </div>
-    </fieldset>
+    <MagnitudeSlider v-model="minMag" :note="note" />
 
     <fieldset class="mt-4 grid gap-2">
       <legend class="eyebrow mb-1.5">Where</legend>

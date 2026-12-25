@@ -66,7 +66,7 @@ usePageHead('/', PAGES['/'])
     <template v-else>
       <LatestQuake v-if="top" :quake="top.quake" :notable="top.notable" :latest="top.latest" />
       <DayActivity :quakes="quakes" />
-      <div class="sticky top-0 z-10 stacked:top-11 flex flex-wrap items-center gap-2 bg-card px-4 py-3 lg:bg-card/90 lg:px-5 lg:backdrop-blur-xl">
+      <div class="sticky top-0 z-10 stacked:top-[44px] flex flex-wrap items-center gap-2 bg-card px-4 py-3 lg:bg-card/90 lg:px-5 lg:backdrop-blur-xl">
         <div class="flex rounded-full border border-border p-0.5" role="group" aria-label="Which earthquakes to show">
           <button
             v-for="f in FILTERS" :key="f.id" type="button" :aria-pressed="filter === f.id" :aria-label="f.name"

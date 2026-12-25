@@ -5,7 +5,8 @@ import { ArrowLeft, ChevronRight } from '@lucide/vue'
 import type { HistoryQuake } from '~/types/api'
 import { computed, inject, ref } from 'vue'
 import { NuxtLink } from '#components'
-import PlaceLink from '~/components/PlaceLink.vue'
+import ListRow from '~/components/ListRow.vue'
+import PlaceHeading from '~/components/PlaceHeading.vue'
 import { LOWER } from '~/components/panel'
 import { Button } from '~/components/ui/button'
 import { loadStationHistory, useStationHistory } from '~/composables/useStationHistory'
@@ -59,9 +60,10 @@ const gal = computed(() => strongestGal(readings.value))
       <button type="button" class="t-caption -ml-2 flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:text-foreground" @click="emit('back')">
         <ArrowLeft class="size-4" aria-hidden="true" />{{ from }}
       </button>
-      <h2 class="text-lg font-semibold leading-snug tracking-tight"><span lang="id">{{ station?.name ?? 'Station' }}</span> <span class="font-normal text-muted-foreground">{{ code }}</span></h2>
-      <p v-if="MISPLACED.has(code)" class="t-caption mt-2">{{ MISPLACED_NOTE }}</p>
-      <PlaceLink v-else-if="station" :at="station" class="mt-2" />
+      <PlaceHeading large :at="MISPLACED.has(code) ? null : station">
+        <span lang="id">{{ station?.name ?? 'Station' }}</span> <span class="font-normal text-muted-foreground">{{ code }}</span>
+        <template v-if="MISPLACED.has(code)" #description><p>{{ MISPLACED_NOTE }}</p></template>
+      </PlaceHeading>
     </div>
 
     <template v-if="history && readings.length">
@@ -77,17 +79,12 @@ const gal = computed(() => strongestGal(readings.value))
       <div>
         <ol>
           <li v-for="{ quake, mmi: level, km } in rows" :key="quake.id" @pointerenter="active = quake.id" @pointerleave="active = null">
-            <component
-              :is="canOpen(quake) ? NuxtLink : 'div'" :to="`/quake/${quake.id}`"
-              class="-mx-3 grid min-h-14 grid-cols-[2.5rem_minmax(0,1fr)_1rem] items-center gap-3 rounded-xl px-3 py-2 transition-colors" :class="active === quake.id && 'bg-foreground/5'"
-            >
-              <span class="t-body font-semibold"><span class="sr-only">MMI </span>{{ level === null ? '—' : mmiLabel(level) }}</span>
-              <span class="min-w-0">
-                <span class="t-body line-clamp-2" :lang="placeLang(quake)">{{ placeName(quake.place) }}</span>
-                <span class="t-caption block">{{ [quake.id === quakeId ? 'This quake' : wibDate(quake.time), `M${formatMag(quake.mag)}`, km !== null && formatKm(km)].filter(Boolean).join(' · ') }}</span>
-              </span>
-              <ChevronRight v-if="canOpen(quake)" class="size-4 text-muted-foreground" aria-hidden="true" />
-            </component>
+            <ListRow :as="canOpen(quake) ? NuxtLink : 'div'" :to="`/quake/${quake.id}`" :pointed="active === quake.id">
+              <template #lead><span class="t-body block w-10 font-semibold"><span class="sr-only">MMI </span>{{ level === null ? '—' : mmiLabel(level) }}</span></template>
+              <template #title><span class="line-clamp-2" :lang="placeLang(quake)">{{ placeName(quake.place) }}</span></template>
+              <template #description>{{ [quake.id === quakeId ? 'This quake' : wibDate(quake.time), `M${formatMag(quake.mag)}`, km !== null && formatKm(km)].filter(Boolean).join(' · ') }}</template>
+              <template #end><span class="block w-4"><ChevronRight v-if="canOpen(quake)" class="size-4 text-muted-foreground" aria-hidden="true" /></span></template>
+            </ListRow>
           </li>
         </ol>
         <Button v-if="!all && readings.length > FIRST" variant="outline" class="mt-4" @click="all = true">Show all {{ readings.length }}</Button>

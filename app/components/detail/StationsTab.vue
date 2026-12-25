@@ -58,9 +58,9 @@ const { activeStation } = showStations(computed<StationPin[] | null>(old => keep
     <div v-if="!stations" class="h-72 animate-pulse rounded-xl bg-muted" role="status"><span class="sr-only">Loading stations</span></div>
     <template v-else-if="first">
       <FigureRow>
-        <KeyFigure :value="shortName(first)" name class="text-first">{{ first.pSeen ? 'first station' : 'expected first' }}, {{ formatKm(first.km) }}</KeyFigure>
+        <KeyFigure :value="shortName(first)" name lang="id" class="text-first">{{ first.pSeen ? 'first station' : 'expected first' }}, {{ formatKm(first.km) }}</KeyFigure>
         <KeyFigure :value="after(first.p, origin)" :estimate="!first.pSeen">after the quake</KeyFigure>
-        <KeyFigure v-if="recorded && recorded !== first" :value="shortName(recorded)" name>first recorded, {{ after(recorded.p, origin) }}</KeyFigure>
+        <KeyFigure v-if="recorded && recorded !== first" :value="shortName(recorded)" name lang="id">first recorded, {{ after(recorded.p, origin) }}</KeyFigure>
         <KeyFigure v-else :value="wibSeconds(first.p)" :estimate="!first.pSeen">first wave, WIB</KeyFigure>
       </FigureRow>
       <div>

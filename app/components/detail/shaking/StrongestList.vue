@@ -3,6 +3,7 @@
 import type { StationShaking } from '~/types/api'
 import { ChevronRight } from '@lucide/vue'
 import { computed } from 'vue'
+import ListRow from '~/components/ListRow.vue'
 import { useStationHistory } from '~/composables/useStationHistory'
 import { formatGal, mmiLabel, mmiTone, peakGal } from '~/lib/shaking'
 import Tip from '~/components/Tip.vue'
@@ -28,21 +29,20 @@ const rows = computed(() => {
 <template>
   <ol>
     <li v-for="{ station, gal, share, bar, about } in rows" :key="station.code">
-      <button
-        type="button" class="-mx-3 grid min-h-14 w-[calc(100%+1.5rem)] grid-cols-[5.5rem_minmax(0,1fr)_1rem] items-center gap-4 rounded-xl px-3 py-3 text-left transition-colors"
-        :class="active === station.code && 'bg-foreground/5'"
+      <ListRow
+        roomy :pointed="active === station.code"
         @pointerenter="active = station.code" @pointerleave="active = null" @focus="active = station.code" @blur="active = null" @click="openStation(station.code)"
       >
-      <span>
-        <span class="t-body block font-semibold tabular-nums">{{ formatGal(gal) }} gal</span>
-        <span class="mt-1.5 block h-1.5 rounded-full bg-foreground/12" aria-hidden="true"><i class="block h-full rounded-full" :class="bar" :style="{ width: `${Math.max(4, share * 100)}%` }" /></span>
-      </span>
-      <span class="min-w-0">
-        <span class="t-body block truncate" lang="id">{{ station.name }}</span>
-        <span class="t-caption block">{{ about }}</span>
-      </span>
-      <Tip text="Place and past shaking"><span><ChevronRight class="size-4 text-muted-foreground" aria-hidden="true" /></span></Tip>
-      </button>
+        <template #lead>
+          <span class="block w-22">
+            <span class="t-body block font-semibold tabular-nums">{{ formatGal(gal) }} gal</span>
+            <span class="mt-1.5 block h-1.5 rounded-full bg-foreground/12" aria-hidden="true"><i class="block h-full rounded-full" :class="bar" :style="{ width: `${Math.max(4, share * 100)}%` }" /></span>
+          </span>
+        </template>
+        <template #title><span class="block truncate" lang="id">{{ station.name }}</span></template>
+        <template #description>{{ about }}</template>
+        <template #end><Tip text="Place and past shaking"><span><ChevronRight class="size-4 text-muted-foreground" aria-hidden="true" /></span></Tip></template>
+      </ListRow>
     </li>
   </ol>
 </template>

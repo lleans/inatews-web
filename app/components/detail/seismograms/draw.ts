@@ -64,6 +64,7 @@ export function drawTrace(canvas: HTMLCanvasElement, { segments, rate, from, to,
   g.font = `${11 * ratio}px ${style.fontFamily}`
   g.textBaseline = 'top'
   const line = Math.max(1, Math.round(ratio))
+  let letters = ''
   for (const mark of marks) {
     const at = Math.round(x(mark.t))
     if (at < 0 || at > width) continue
@@ -78,11 +79,20 @@ export function drawTrace(canvas: HTMLCanvasElement, { segments, rate, from, to,
       g.stroke()
     }
     if (!mark.label) continue
-    const w = g.measureText(mark.label).width + 6 * ratio
-    const left = at + 2 * ratio + w > width ? at - w - 2 * ratio : at + 2 * ratio
+    letters += mark.label
+    const w = g.measureText(letters).width + 6 * ratio
+    const right = at + 2 * ratio + w
+    // near the quake S follows P within seconds: no room for a letter between the lines, so both stand after the second
+    const next = marks.find(m => m.label && m.t > mark.t)
+    if (next && right > x(next.t) && x(next.t) <= width) {
+      letters += ' '
+      continue
+    }
+    const left = right > width ? at - w - 2 * ratio : at + 2 * ratio
     g.fillStyle = colour('--card')
     g.fillRect(left, 0, w, 14 * ratio)
     g.fillStyle = colour('--muted-foreground')
-    g.fillText(mark.label, left + 3 * ratio, 2 * ratio)
+    g.fillText(letters, left + 3 * ratio, 2 * ratio)
+    letters = ''
   }
 }

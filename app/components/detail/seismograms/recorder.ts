@@ -2,16 +2,20 @@
 
 import { STATIONS, type OpenStation } from '~/lib/seismo/openStations'
 import { chooseBand, leadSeconds, type Band } from '~/lib/seismo/signal'
-import { arrivalTimes, type Arrival } from '~/lib/seismo/travelTimes'
+import { arrivalTimes, TABLE_END, type Arrival } from '~/lib/seismo/travelTimes'
 import { fetchRecords, recordEnd, SETTLED, type Records } from '~/lib/seismo/waveforms'
 import { haversine } from '~/lib/geo'
 
 const MORE = 3
+const MOST = 16 // stations offered for one quake
 export const BEFORE = 60e3 // drawn before the origin time
 const RECENT = 15 * 60e3 // quakes younger than this can be followed live
 const ROLLING = 600e3 // width of "live now"
 const REFRESH = 30e3
 const LIVE_LIMIT = 30 * 60e3 // stop on our own, to be gentle with the service
+/** Seconds drawn at least. A big quake goes on shaking a near station long after the S wave: this is about when it fell
+    to a fifth of its strongest, in recordings of M6.4 to M8.7 at 110 to 650 km (2026-12-25). */
+const lasting = (mag: number | null) => ((mag ?? 0) >= 7.5 ? 720 : (mag ?? 0) >= 7 ? 420 : 180)
 
 export interface Source { id: string, time: string, lat: number, lon: number, depth: number | null, mag: number | null }
 
@@ -58,10 +62,17 @@ function place(station: OpenStation, quake: Source): Placed {
   return { km, travel, band: chooseBand(quake.mag, km), p: origin + travel.p * 1000, s: origin + travel.s * 1000 }
 }
 
+/** The stations nearest to the quake, as far away as we can say when its waves got there. */
+const nearest = (quake: Source) => STATIONS
+  .map(station => ({ station, ...place(station, quake) }))
+  .filter(({ km }) => km <= TABLE_END)
+  .sort((a, b) => a.km - b.km)
+  .slice(0, MOST)
+
 export function createRecorder(source: Source, onChange: () => void, count: number) {
   let quake = source
   let origin = Date.parse(quake.time)
-  const rows: Row[] = STATIONS.map(station => ({ station, ...place(station, quake), data: {} })).sort((a, b) => a.km - b.km)
+  let rows: Row[] = nearest(quake).map(row => ({ ...row, data: {} }))
 
   let dead = false
   let hidden = false
@@ -88,11 +99,11 @@ export function createRecorder(source: Source, onChange: () => void, count: numb
     return { shown, empty }
   }
 
-  /** Long enough for the S wave and some of its tail at the farthest station shown. */
+  /** Long enough for the S wave and some of its tail at the farthest station shown, and for the shaking of a big quake. */
   function frame(shown: Row[]) {
     if (rolling()) return { from: now - ROLLING, to: now }
     const farthest = Math.max(0, ...shown.map(r => r.travel.s))
-    const length = Math.min(1800, Math.max(180, Math.ceil((farthest * 1.4 + 60) / 30) * 30))
+    const length = Math.min(1800, Math.max(lasting(quake.mag), Math.ceil((farthest * 1.4 + 60) / 30) * 30))
     const to = origin + length * 1000
     return { from: origin - BEFORE, to: live ? Math.max(to, now) : to }
   }
@@ -186,7 +197,8 @@ export function createRecorder(source: Source, onChange: () => void, count: numb
     liveSince = Date.now()
     now = Date.now()
     for (const row of rows) {
-      for (const d of Object.values(row.data)) if (d.status === 'nodata') d.status = 'idle'
+      // one with nothing is asked again, from the start: after its end no time is left to ask for
+      for (const d of Object.values(row.data)) if (d.status === 'nodata') Object.assign(d, { status: 'idle', until: d.from })
     }
     if (on && !hidden) cycle()
     else pump()
@@ -208,8 +220,8 @@ export function createRecorder(source: Source, onChange: () => void, count: numb
     update(next: Source) {
       quake = next
       origin = Date.parse(quake.time)
-      for (const row of rows) Object.assign(row, place(row.station, quake))
-      rows.sort((a, b) => a.km - b.km)
+      const held = new Map(rows.map(row => [row.station, row.data]))
+      rows = nearest(quake).map(row => ({ ...row, data: held.get(row.station) ?? {} }))
       pump()
     },
     setHidden(next: boolean) {

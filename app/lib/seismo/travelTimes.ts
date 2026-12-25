@@ -58,6 +58,8 @@ const S = [
   [145,145.1,145.4,145.9,146.6,147.5,148.6,149.8,151.3,154.7,158.7,163.3,168.5,174.1,180.2,193.5,207.9,223.1,238.9,255.1,271.4,287.7,304.1,320.3,336.5,352.6,368.5,384.3,400,415.8,431.5,447.2,462.8,478.4,493.9,509.4,540.2,570.7,600.9,630.8,660.4,689.6,718.5,761.1,802.8,857],
 ]
 const KM_PER_DEGREE = 111.195
+/** The table ends here (km); a place farther away would get the times of this distance. */
+export const TABLE_END = DEGREES.at(-1)! * KM_PER_DEGREE
 
 /* Index and weight of `value` inside an ascending grid, clamped to its ends. */
 function bracket(grid: readonly number[], value: number): [index: number, weight: number] {

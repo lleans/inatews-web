@@ -118,7 +118,7 @@ usePageHead(`/quake/${id}`, () => {
     </div>
 
     <TabsRoot v-else v-model="tab" :unmount-on-hide="true">
-      <div class="sticky top-11 z-10 bg-card">
+      <div class="sticky top-[44px] z-10 bg-card">
         <div class="border-b border-border">
         <!-- faded where more tabs wait -->
         <div ref="bar" class="overflow-x-auto [scrollbar-width:none]" :class="[!arrivedState.left && 'mask-l-from-90%', !arrivedState.right && 'mask-r-from-85%']">

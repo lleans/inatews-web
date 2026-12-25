@@ -2,10 +2,12 @@
 
 import { readRecords } from './miniseed'
 import type { OpenStation } from './openStations'
+import type { Band } from './signal'
 
 export type Records = ReturnType<typeof readRecords>
 
 const SERVICE = 'https://service.earthscope.org/fdsnws/dataselect/1/query'
+const PICTURE = 'https://service.earthscope.org/irisws/timeseriesplot/1/query'
 const AT_ONCE = 3
 const TIMEOUT = 45e3
 /** The service answers 503 at once when it is busy, often more than half of the time; it is asked again after these pauses. */
@@ -36,10 +38,17 @@ async function limited<T>(signal: AbortSignal, task: () => Promise<T>): Promise<
 }
 
 const stamp = (ms: number) => new Date(ms).toISOString().slice(0, 19)
+const about = ({ net, sta, loc }: OpenStation, from: number, to: number) =>
+  `net=${net}&sta=${sta}&loc=${loc}&cha=BHZ&starttime=${stamp(from)}&endtime=${stamp(to)}`
+
+/** The address of the same recording as a picture drawn by EarthScope, with the same kind of filter; `band` null is none.
+    Documented at https://service.earthscope.org/irisws/timeseriesplot/1/ */
+export const pictureOf = (station: OpenStation, from: number, to: number, band: Band | null) =>
+  `${PICTURE}?${about(station, from, to)}&demean=true${band ? `&bp=${band.lo}-${band.hi}` : ''}`
 
 /** miniSEED records for one station and time range; [] when the service has none. Errors are in plain words. */
-export function fetchRecords({ net, sta, loc }: OpenStation, from: number, to: number, signal: AbortSignal): Promise<Records> {
-  const url = `${SERVICE}?net=${net}&sta=${sta}&loc=${loc}&cha=BHZ&starttime=${stamp(from)}&endtime=${stamp(to)}&nodata=404`
+export function fetchRecords(station: OpenStation, from: number, to: number, signal: AbortSignal): Promise<Records> {
+  const url = `${SERVICE}?${about(station, from, to)}&nodata=404`
   const known = cache.get(url)
   if (known) return Promise.resolve(known)
   return limited(signal, async () => {
@@ -50,7 +59,10 @@ export function fetchRecords({ net, sta, loc }: OpenStation, from: number, to: n
       let res = await fetch(url, { signal: either })
       for (const pause of PAUSES) {
         if (res.status !== 503) break
-        await new Promise(resolve => setTimeout(resolve, pause * (1 + Math.random())))
+        await new Promise((resolve) => {
+          setTimeout(resolve, pause * (1 + Math.random()))
+          either.addEventListener('abort', resolve) // others are waiting for this place
+        })
         either.throwIfAborted()
         res = await fetch(url, { signal: either })
       }

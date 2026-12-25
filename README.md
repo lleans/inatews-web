@@ -33,6 +33,7 @@ it the site works, but these are left out.
 | `components/map`, `lib/map` | the MapLibre map: `QuakeMap.vue` decides what it shows, `quakeMap.ts` draws it |
 | `components/SidePanel.vue` | the panel of every page: beside the map, or a sheet over the lower half of a phone |
 | `components/Tip.vue` | the words for an icon that has none |
+| `components/ListRow.vue`, `PlaceHeading.vue`, `OutLink.vue` | a list row, a heading and a link that leaves the site. They own their padding: something new goes into one of their slots |
 | `composables/` | state shared between parts of the page |
 | `lib/` | calculations and wording, without Vue where possible; most of `test/` is about these |
 

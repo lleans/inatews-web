@@ -1,24 +1,23 @@
 <script setup lang="ts">
 import type { Quake } from '~/types/api'
-import { ArrowUpRight, BadgeCheck, CircleDashed } from '@lucide/vue'
-import { computed } from 'vue'
+import { BadgeCheck, CircleDashed } from '@lucide/vue'
 import Magnitude from '~/components/Magnitude.vue'
+import PlaceLink from '~/components/PlaceLink.vue'
 import Tip from '~/components/Tip.vue'
 import { useArrivals } from '~/composables/useArrivals'
 import { useNow } from '~/composables/useNow'
 import { formatDepth, formatMag, since, sinceShort, wibShort } from '~/lib/format'
-import { digitsOf, formatPlace, mapsUrl } from '~/lib/geo'
 import { placeLang, placeName } from '~/lib/places'
 
 const { quake } = defineProps<{ quake: Quake }>()
 const now = useNow()
 const { revised } = useArrivals()
-const position = computed(() => formatPlace(quake, Math.min(3, digitsOf(quake))))
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-1 items-center gap-4 lg:gap-5">
-    <div data-shrink="figure" class="grid shrink-0"><Tip sign text="Magnitude, from BMKG" :label="`Magnitude ${formatMag(quake.mag)}`"><Magnitude :mag="quake.mag" size="big" /></Tip></div>
+  <!-- coordinates do not break: on the narrowest phones the number leaves them more room -->
+  <div class="flex min-w-0 flex-1 items-center gap-4 max-[339px]:gap-3 lg:gap-5">
+    <div data-shrink="figure" class="grid shrink-0"><Tip sign text="Magnitude, from BMKG" :label="`Magnitude ${formatMag(quake.mag)}`"><Magnitude :mag="quake.mag" size="big" class="max-[339px]:text-[42px]" /></Tip></div>
     <div class="min-w-0 flex-1">
       <h1 data-shrink="title" class="text-[17px] font-semibold leading-tight tracking-tight text-balance lg:text-xl" :lang="placeLang(quake)">{{ placeName(quake.place) }}</h1>
       <p data-shrink="rest" class="t-caption mt-1 tabular-nums">
@@ -30,12 +29,7 @@ const position = computed(() => formatPlace(quake, Math.min(3, digitsOf(quake)))
         <Tip v-if="quake.reviewed" sign text="Checked by BMKG staff"><BadgeCheck class="size-4 text-ok" aria-hidden="true" /></Tip>
         <Tip v-else-if="quake.reviewed === false" sign text="Automatic, not checked yet"><CircleDashed class="size-4" aria-hidden="true" /></Tip>
       </div>
-      <Tip text="Open in Google Maps" side="bottom">
-        <a
-          data-shrink="rest" :href="mapsUrl(quake)" target="_blank" rel="noopener noreferrer" :aria-label="`${position}, open in Google Maps`"
-          class="t-caption relative flex w-fit items-center gap-0.5 whitespace-nowrap tabular-nums underline-offset-4 before:absolute before:-inset-x-2 before:-bottom-2 before:top-0 hover:text-foreground hover:underline"
-        >{{ position }}<ArrowUpRight class="size-3.5" aria-hidden="true" /></a>
-      </Tip>
+      <PlaceLink data-shrink="rest" :at="quake" />
     </div>
   </div>
 </template>

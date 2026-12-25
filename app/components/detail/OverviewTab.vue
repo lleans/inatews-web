@@ -9,23 +9,24 @@ import { instructions, nearby } from '~/lib/overview'
 import { mmiLabel, mmiWord } from '~/lib/shaking'
 import { warningState } from '~/lib/tsunami/state'
 import AdviceLine from './overview/AdviceLine.vue'
+import ChangeLine from './overview/ChangeLine.vue'
 import FeltScale from './overview/FeltScale.vue'
+import Movement from './overview/Movement.vue'
 import PublishedFiles from './overview/PublishedFiles.vue'
 import TsunamiBlock from './overview/TsunamiBlock.vue'
 import FigureRow from './parts/FigureRow.vue'
 import KeyFigure from './parts/KeyFigure.vue'
 import TabSection from './parts/TabSection.vue'
+import StrongestList from './shaking/StrongestList.vue'
 
-// fetched once the text is up
+// fetched once the text is up: the rest of the tab is small, and would move what stands below it if it came later
 const FirstStation = defineAsyncComponent({
   loader: () => import('./overview/FirstStation.vue'),
   suspensible: false, // the page's Suspense would leave the loading part out
   delay: 0,
-  loadingComponent: () => h('div', { class: 'h-[303px] lg:h-[318px]' }), // its height, so nothing below it moves
+  // its height, so nothing below it moves: the title, and 1 + 5 (wide: 5.75) + 15 rem for the gap, the figures and the trace
+  loadingComponent: () => h('div', { class: 'h-[calc(22.5px+21rem)] lg:h-[calc(22.5px+21.75rem)]' }),
 })
-const StrongestList = defineAsyncComponent(() => import('./shaking/StrongestList.vue'))
-const ChangeLine = defineAsyncComponent(() => import('./overview/ChangeLine.vue'))
-const Movement = defineAsyncComponent(() => import('./overview/Movement.vue'))
 
 const { detail } = defineProps<{ detail: QuakeDetail }>()
 

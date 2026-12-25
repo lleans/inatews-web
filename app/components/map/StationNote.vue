@@ -6,7 +6,7 @@ import { computed } from 'vue'
 import { useMapOverlay, type StationPin } from '~/composables/useMapOverlay'
 import { useStationHistory } from '~/composables/useStationHistory'
 import { digitsOf, formatPlace } from '~/lib/geo'
-import { summary } from '~/lib/stationHistory'
+import { stationCode, summary } from '~/lib/stationHistory'
 import { MISPLACED, MISPLACED_NOTE } from '~/lib/stationList'
 
 const { pin } = defineProps<{ pin: StationPin }>()
@@ -21,12 +21,12 @@ const before = computed(() => past(pin.code))
 </script>
 
 <template>
-  <strong lang="id">{{ pin.title }}</strong>
+  <strong :lang="stationCode(pin.code) ? 'id' : undefined">{{ pin.title }}</strong>
   <p>{{ pin.detail }}</p>
   <p v-if="before.length">{{ summary(before) }}</p>
   <p class="tabular-nums">{{ MISPLACED.has(pin.code) ? MISPLACED_NOTE : formatPlace(pin, digitsOf(pin)) }}</p>
   <!-- without a mouse the first tap only shows this note -->
-  <button type="button" class="pointer-events-auto mt-1 hidden min-h-11 w-full items-center justify-between border-t border-border text-[13px] font-medium text-foreground [@media(hover:none)]:flex" @click="open">
+  <button v-if="stationCode(pin.code)" type="button" class="pointer-events-auto mt-1 hidden min-h-11 w-full items-center justify-between border-t border-border text-[13px] font-medium text-foreground [@media(hover:none)]:flex" @click="open">
     Open station<ChevronRight class="size-4" aria-hidden="true" />
   </button>
 </template>

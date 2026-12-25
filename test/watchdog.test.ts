@@ -51,6 +51,13 @@ describe('a webhook', () => {
   it('has an id the API takes', () => expect(newId()).toMatch(/^[a-z0-9]{32}$/))
 })
 
-it('nothing public names the hidden page', () => {
-  for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt']) expect(readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8')).not.toMatch(/watchdog/i)
+describe('the hidden page', () => {
+  it('is named in nothing public', () => {
+    for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt']) expect(readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8')).not.toMatch(/watchdog/i)
+  })
+  it('is named nowhere else on the site, so nothing links to it', () => {
+    const app = import.meta.glob<string>('../app/**/*.{vue,ts}', { query: '?raw', import: 'default', eager: true })
+    expect(Object.keys(app).length).toBeGreaterThan(100)
+    expect(Object.keys(app).filter(file => !/watchdog/i.test(file) && /watchdog/i.test(app[file]!))).toEqual([])
+  })
 })

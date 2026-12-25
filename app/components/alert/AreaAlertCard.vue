@@ -6,13 +6,11 @@ import Tip from '~/components/Tip.vue'
 import { Button } from '~/components/ui/button'
 import { allowNotifications, useAreaAlert } from '~/composables/useAreaAlert'
 import { useSound } from '~/composables/useSound'
-import { useWatchdog } from '~/composables/useWatchdog'
 import { onEscape } from '~/lib/escape'
-import { NEAR_KM, type Area } from '~/lib/area'
+import { fromMag, NEAR_KM, type Area } from '~/lib/area'
 
 const { alert, editing } = useAreaAlert()
 const { enabled: sound } = useSound()
-const { unlocked } = useWatchdog()
 
 const minMag = ref(alert.value?.minMag ?? 4)
 const drawing = ref(false)
@@ -52,7 +50,7 @@ watch(minMag, (value) => { if (alert.value) alert.value = { ...alert.value, minM
     <AreaPicker v-model:min-mag="minMag" v-model:drawing="drawing" class="mt-4" :area="alert?.area ?? null" @update:area="choose" />
 
     <div v-if="alert" class="mt-4 rounded-xl border border-ok/50 p-3">
-      <p class="font-medium" role="status">On: M{{ alert.minMag }}+ {{ alert.area.kind === 'near' ? `within ${NEAR_KM} km of you` : 'inside your box' }}</p>
+      <p class="font-medium" role="status">On: {{ fromMag(alert.minMag) }} {{ alert.area.kind === 'near' ? `within ${NEAR_KM} km of you` : 'inside your box' }}</p>
       <p class="mt-1 text-[13px] leading-snug text-muted-foreground">
         <template v-if="!sound">Sound is off. </template>
         <template v-if="permission === 'granted'">Notifications are on. </template>
@@ -62,8 +60,6 @@ watch(minMag, (value) => { if (alert.value) alert.value = { ...alert.value, minM
       <Button variant="outline" class="mt-3 w-full" @click="alert = null">Turn off</Button>
     </div>
     <p class="source mt-3">Your area stays in this browser.</p>
-    <!-- only where the owner's code is kept -->
-    <NuxtLink v-if="unlocked" to="/watchdog" class="mt-2 flex h-11 items-center justify-center rounded-full border border-border text-[13px] font-medium transition-colors hover:bg-foreground/5 lg:h-9" @click="editing = false">Watchdog</NuxtLink>
   </section>
 </template>
 

@@ -24,7 +24,9 @@ const readout = computed(() => {
 })
 
 function point(e: PointerEvent) {
-  if (e.pointerType !== 'mouse' && (e.target as Element).closest('button, a')) return
+  const own = (e.target as Element).closest('button, a')
+  if (own && e.pointerType !== 'mouse') return
+  if (own?.matches('a')) return void (cursor.value = null) // its tooltip is enough
   const box = (e.currentTarget as HTMLElement).getBoundingClientRect()
   cursor.value = clamp((e.clientX - box.left) / box.width)
   top.value = Math.max(0, e.clientY - box.top - 48)
@@ -55,14 +57,13 @@ function key(e: KeyboardEvent) {
       class="relative cursor-crosshair touch-pan-y outline-offset-4" tabindex="0" role="group"
       aria-label="Traces, nearest station first. Left and right arrow keys read the time."
       @pointermove="point" @pointerdown="point" @pointerleave="leave" @pointercancel="cursor = null"
-      @focus="focus" @blur="cursor = null" @keydown="key"
+      @focus="focus" @blur="cursor = null" @keydown.self="key"
     >
       <TimeAxis :from="view.from" :to="view.to" :origin="view.origin" :rolling="view.rolling" />
-      <div class="space-y-4 py-4">
+      <div class="space-y-6 py-6">
         <TraceRow
           v-for="row in rows" :key="row.code" :row="row" :from="view.from" :to="view.to"
           :age="view.live && row.end ? age(row.end) : ''" :class="row.code.split('.')[1] === first && 'text-first'"
-          place
           @retry="$emit('retry', row.code)" @point="active = row.code" @leave="active = null"
         />
       </div>
