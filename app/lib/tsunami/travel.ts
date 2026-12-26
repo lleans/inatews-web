@@ -150,7 +150,7 @@ export function frontOf(times: Float32Array, grid: SpeedGrid, from: LatLon): Fro
     data[cell * 2] = (time / 60) * cover
     data[cell * 2 + 1] = cover
   }
-  return { width, height, west, north, step, data, marks: marksOf(times, grid, from) }
+  return { width, height, west, north, step, data, marks: marksOf(times, data, grid, from) }
 }
 
 /** The lines on the map stand this many minutes apart, like BMKG's. */
@@ -163,12 +163,24 @@ const RAYS = 32
 const ROOM = 3
 
 /** Where straight ways out from the epicentre cross the lines of the whole hours, and that of the first half hour. */
-export function marksOf(times: Float32Array, { width, height, west, north, step }: SpeedGrid, from: LatLon): Mark[] {
+function marksOf(times: Float32Array, data: Float32Array, { width, height, west, north, step }: SpeedGrid, from: LatLon): Mark[] {
   const marks: Mark[] = []
   const open = (col: number, row: number) => {
     if (col < ROOM || row < ROOM || col >= width - ROOM || row >= height - ROOM) return false
     for (let r = row - ROOM; r <= row + ROOM; r++) for (let c = col - ROOM; c <= col + ROOM; c++) if (times[r * width + c]! === Infinity) return false
     return true
+  }
+  /** How much a cell adds to the smooth surface that the map draws (`smoothly` in seaLayer.ts), by how many cells away it is. */
+  const share = (away: number) => (away < 1 ? 2 / 3 - away ** 2 + away ** 3 / 2 : (2 - away) ** 3 / 6)
+  /** Minutes on that surface at a place, in cells. Its lines run a little beside the times of the cells themselves. */
+  function drawn(x: number, y: number) {
+    let [minutes, cover] = [0, 0]
+    for (let r = Math.floor(y) - 1; r < y + 2; r++) for (let c = Math.floor(x) - 1; c < x + 2; c++) {
+      const [cell, part] = [(r * width + c) * 2, share(Math.abs(x - c)) * share(Math.abs(y - r))]
+      minutes += part * (data[cell] ?? 0)
+      cover += part * (data[cell + 1] ?? 0)
+    }
+    return minutes / Math.max(cover, 1e-3)
   }
   for (let ray = 0; ray < RAYS; ray++) {
     const angle = (ray / RAYS) * 2 * Math.PI
@@ -184,11 +196,18 @@ export function marksOf(times: Float32Array, { width, height, west, north, step 
       const crossed = Number.isFinite(before) && now - before < LINE_EVERY / 2 && line === Math.floor(before / LINE_EVERY) + 1
       before = now
       if (!crossed || (line % 2 && line > 1) || line * LINE_EVERY > LAST_LINE || !open(col, row)) continue
-      const at = (c: number, r: number) => times[r * width + c]!
-      const across = (at(col + 1, row) - at(col - 1, row)) / Math.cos((lat * Math.PI) / 180)
-      const down = at(col, row + 1) - at(col, row - 1)
-      const turn = (Math.atan2(across, -down) * 180) / Math.PI
-      marks.push({ lat, lon, minutes: line * LINE_EVERY, turn: turn > 90 ? turn - 180 : turn <= -90 ? turn + 180 : turn })
+      // the cells only tell that a line is near: onto it as it is drawn, up or down the slope, a cell at a time at most
+      let [x, y, across, down] = [(lon - west) / step, (north - lat) / step, 0, 0]
+      for (let i = 0; i < 4; i++) {
+        [across, down] = [drawn(x + 0.5, y) - drawn(x - 0.5, y), drawn(x, y + 0.5) - drawn(x, y - 0.5)]
+        const steep = Math.max(1e-3, Math.hypot(across, down))
+        const far = Math.max(-1, Math.min(1, (line * LINE_EVERY - drawn(x, y)) / steep)) / steep
+        x += far * across
+        y += far * down
+      }
+      const place = { lat: north - y * step, lon: west + x * step }
+      const turn = (Math.atan2(across / Math.cos((place.lat * Math.PI) / 180), -down) * 180) / Math.PI
+      marks.push({ ...place, minutes: line * LINE_EVERY, turn: turn > 90 ? turn - 180 : turn <= -90 ? turn + 180 : turn })
     }
   }
   return marks

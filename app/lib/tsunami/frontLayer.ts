@@ -6,7 +6,7 @@
 import { mercatorY } from '~/lib/geo'
 import type { Theme } from '~/lib/map/style'
 import { LEVEL, setField, uploadsOf } from './fieldLayer'
-import { ALONE, LATE, RISING, TIRING, type PlacedField } from './placed'
+import { ALONE, LATE, opacityAt, RISING, TIRING, type PlacedField } from './placed'
 import { channel, createSeaLayer, SMOOTHLY, type SeaPicture } from './seaLayer'
 import { LAST_LINE, LINE_EVERY, type Front } from './travel'
 
@@ -26,13 +26,13 @@ void main() {
   vec3 v = smoothly(times, size, vec2((world.x * 360. - 180. - grid.x) / grid.z, (grid.y - lat) / grid.w));
   float time = v.r / max(v.g, 1e-3), slope = max(fwidth(time), 1e-3);
   float still = lines * step(time, ${LAST_LINE + 1}.) * max(.62 * line(time, ${LINE_EVERY * 2}., slope, .25 * ratio), .34 * line(time, ${LINE_EVERY}., slope, 0.));
-  vec2 height = level();
-  still *= risen > 0. ? smoothstep(${range(RISING)}, height.x) * height.y * mix(1., ${LATE}, smoothstep(${range(TIRING)}, time)) : 1. - smoothstep(${range(ALONE)}, time);
+  vec3 height = level();
+  still *= risen > 0. ? smoothstep(${range(RISING)}, height.x) * height.y * mix(1., ${LATE}, smoothstep(${range(TIRING)}, time)) : (1. - smoothstep(${range(ALONE)}, time)) * height.z;
   float since = now - time;
-  float pixel = max(slope, .08); // the numbers are good to a sixteenth of a minute
+  float pixel = max(slope, .08); // in 16 bits the numbers are good to a sixteenth of a minute
   float edge = smoothstep(0., pixel * 1.5, since) * (1. - smoothstep(pixel * 2., pixel * 4., since));
   float glow = smoothstep(0., pixel * 1.5, since) * exp(-max(since, 0.) / trail);
-  colour = vec4(ink, 1.) * max(still, max(.75 * edge, .3 * glow) * strength) * smoothstep(.02, .9, v.g);
+  colour = vec4(ink, 1.) * max(still, max(.75 * edge, .3 * glow) * strength * height.z) * smoothstep(.02, .9, v.g);
 }`
 
 export function createFrontLayer(id: string, theme: Theme) {
@@ -48,10 +48,11 @@ export function createFrontLayer(id: string, theme: Theme) {
     const [left, top] = [(west + 180) / 360, mercatorY(north)]
     const [right, bottom] = [left + ((width - 1) * step) / 360, mercatorY(north - (rows - 1) * step)]
     return {
-      place: () => now === null && !lines ? null : [left, top, right - left, bottom - top],
-      uploads: [gl => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, width, rows, 0, gl.RG, gl.FLOAT, data), ...uploadsOf(height)],
-      uniforms(gl, at) {
-        setField(gl, at, height, [0.45, 0.95], [1, 1])
+      place: map => (now === null && !lines) || !opacityAt(map.getZoom(), height, step)[0] ? null : [left, top, right - left, bottom - top],
+      // in 32 bits where the card can smooth these: in 16 the lines fray when zoomed in on
+      uploads: [gl => gl.texImage2D(gl.TEXTURE_2D, 0, gl.getExtension('OES_texture_float_linear') ? gl.RG32F : gl.RG16F, width, rows, 0, gl.RG, gl.FLOAT, data), ...uploadsOf(height)],
+      uniforms(gl, at, map) {
+        setField(gl, at, height, [0.45, 0.95], opacityAt(map.getZoom(), height, step))
         gl.uniform1f(at('risen'), height ? 1 : 0)
         gl.uniform2f(at('size'), width, rows)
         gl.uniform4f(at('grid'), west - step / 2, north + step / 2, width * step, rows * step) // a cell's number is that of its middle

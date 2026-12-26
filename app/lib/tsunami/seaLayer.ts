@@ -90,7 +90,6 @@ export function createSeaLayer(id: string, fragment: string, samplers: string[],
       }
       fresh = false
       gl.activeTexture(gl.TEXTURE0)
-      gl.uniformMatrix4fv(at('matrix'), false, defaultProjectionData.mainMatrix as Float32List)
       gl.uniform4f(at('place'), ...place)
       now.uniforms(gl, at, map!)
       gl.bindVertexArray(null)
@@ -102,7 +101,15 @@ export function createSeaLayer(id: string, fragment: string, samplers: string[],
       gl.disable(gl.CULL_FACE)
       gl.enable(gl.BLEND)
       gl.blendFunc(gl.DST_ALPHA, gl.ONE_MINUS_SRC_ALPHA) // nothing where nothing is painted yet: on land
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      const [left, , width] = place
+      const bounds = map!.getBounds()
+      const [west, east] = [bounds.getWest(), bounds.getEast()].map(lon => (lon + 180) / 360) as [number, number]
+      const matrix = defaultProjectionData.mainMatrix
+      // the matrix is that of one world, while the map repeats it to both sides: past the date line another one is in view
+      for (let copy = Math.ceil(west - left - width); copy <= east - left; copy++) {
+        gl.uniformMatrix4fv(at('matrix'), false, Float32Array.from(matrix, (v, i) => i < 12 ? v : v + copy * matrix[i - 12]!))
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      }
     },
     onRemove() {
       gl?.deleteProgram(shader)

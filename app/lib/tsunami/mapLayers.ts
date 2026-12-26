@@ -4,12 +4,12 @@
 import type { GeoJSONSource, Map } from 'maplibre-gl'
 import { haversine, unwrapped, type LatLon } from '~/lib/geo'
 import { createLinks } from '~/lib/map/links'
-import type { Theme } from '~/lib/map/style'
+import { TIMES, timesColours, type Theme } from '~/lib/map/style'
 import { LIMITS } from './field'
 import { createFieldLayer, type Band } from './fieldLayer'
 import { createFrontLayer } from './frontLayer'
 import { createGaugeMarks } from './gaugeMarks'
-import { lineStrength } from './placed'
+import { fadingOf, lineStrength } from './placed'
 import type { LayerName, PlacedField } from './layers'
 import type { Front } from './travel'
 import { SCALE, WATER } from './water'
@@ -26,12 +26,8 @@ function bandsOf(name: LayerName, theme: Theme): Band[] {
 /** How surely a place must be covered to be drawn, and to be drawn in full. */
 const COVER: Record<LayerName, [number, number]> = { height: [0.45, 0.95], coast: [0.5, 0.6] }
 
-/** On screen, how large a pixel of BMKG's picture may grow before the layer fades: it must not look surveyed. */
-const [LARGE, TOO_LARGE] = [28, 70]
-const opacityAt = (zoom: number, perDegree: number) => {
-  const pixel = (512 * 2 ** zoom) / 360 / perDegree
-  return Math.max(0, Math.min(1, 1 - Math.log2(pixel / LARGE) / Math.log2(TOO_LARGE / LARGE)))
-}
+/** A line of this strength or less carries no hour. */
+const FAINT = 0.25
 
 /** On the way from one event to the next, the new page is there before the old one has gone. */
 let current: { remove(): void } | null = null
@@ -54,12 +50,21 @@ export function createTsunamiLayers(map: Map, start: Theme, onChoose: (key: stri
   /** The hours along the lines, where these can be seen. */
   const names = () => ({
     type: 'FeatureCollection' as const,
-    features: (lined && front ? front.marks : []).map(mark => ({ mark, strength: lineStrength(shown.height, mark, mark.minutes) })).filter(({ strength }) => strength > 0.25)
-      .map(({ mark: { lon, lat, minutes, turn }, strength }) => ({
-        type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [lon, lat] }, properties: { name: `≈ ${minutes < 60 ? `${minutes} min` : `${minutes / 60} h`}`, minutes, turn, strength: 0.4 + 0.6 * strength },
+    features: (lined && front ? front.marks : []).map(mark => ({ mark, strength: lineStrength(shown.height, mark, mark.minutes) })).filter(({ strength }) => strength > FAINT)
+      .map(({ mark, mark: { lon, lat, minutes, turn }, strength }) => ({
+        type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [lon, lat] }, properties: { name: `≈ ${minutes < 60 ? `${minutes} min` : `${minutes / 60} h`}`, minutes, turn, strength: 0.4 + 0.6 * strength, around: lineStrength(shown.height && { ...shown.height, around: undefined }, mark, minutes) <= FAINT },
       })),
   })
-  const rename = () => map.getSource<GeoJSONSource>('times')?.setData(names())
+  function rename() {
+    map.getSource<GeoJSONSource>('times')?.setData(names())
+    const zooms = fadingOf(shown.height, front?.step)
+    for (const [i, layer] of TIMES.entries()) {
+      if (!map.getLayer(layer)) continue
+      const { ink, halo } = timesColours(theme, zooms[i]!)
+      map.setPaintProperty(layer, 'text-color', ink)
+      map.setPaintProperty(layer, 'text-halo-color', halo)
+    }
+  }
 
   function add() {
     if (map.getLayer(id('height'))) return
@@ -69,7 +74,7 @@ export function createTsunamiLayers(map: Map, start: Theme, onChoose: (key: stri
     drawn = {}
     if (sea >= 0) {
       for (const name of NAMES) {
-        const field = createFieldLayer(id(name), bandsOf(name, theme), COVER[name], opacityAt)
+        const field = createFieldLayer(id(name), bandsOf(name, theme), COVER[name])
         drawn[name] = field
         map.addLayer(field.layer, layers[sea + 1]?.id)
         field.show(shown[name])

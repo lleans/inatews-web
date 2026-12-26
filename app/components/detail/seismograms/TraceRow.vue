@@ -15,7 +15,8 @@ defineEmits<{ retry: [], point: [], leave: [] }>()
 const caption = computed(() => (row.trace ? [row.state === 'clear' ? '' : row.words, row.note, age].filter(Boolean).join(' · ') : ''))
 
 /** The service often takes 10 to 20 s; the reader should know that it is not stuck. */
-const slow = useTimeout(8000)
+const { ready: slow, start } = useTimeout(8000, { controls: true })
+watch([() => row.waiting, () => from], start) // a new load changes the words, or only the time shown if one was still running
 
 const canvas = useTemplateRef('canvas')
 function draw() {

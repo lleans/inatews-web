@@ -71,12 +71,20 @@ function ownLayers(theme: Theme): LayerSpecification[] {
   ]
 }
 
-/** The hours along the lines of a tsunami's first wave: `turn` lays each along its line. */
-const timesLayer = (theme: Theme): LayerSpecification => ({
-  id: 'times', type: 'symbol', source: 'times',
+/** The hours along the lines of a tsunami's first wave: `turn` lays each along its line. Those on BMKG's map and those
+    on the wider one `around` it are layers of their own, as they go at other zooms. */
+export const TIMES = ['times', 'times-around'] as const
+const timesLayer = (theme: Theme) => (id: typeof TIMES[number]): LayerSpecification => ({
+  id, type: 'symbol', source: 'times', filter: ['==', ['get', 'around'], id === 'times-around'],
   layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 12, 'text-rotate': ['get', 'turn'], 'text-rotation-alignment': 'map', 'text-padding': 28, 'symbol-sort-key': ['get', 'minutes'] },
-  paint: { 'text-color': PALETTE[theme].ink, 'text-halo-color': PALETTE[theme].halo, 'text-halo-width': 1.5, 'text-opacity': ['get', 'strength'] },
+  paint: { 'text-color': PALETTE[theme].ink, 'text-halo-color': PALETTE[theme].halo, 'text-halo-width': 1.5, 'text-opacity': ['get', 'strength'], 'text-color-transition': { duration: 0 }, 'text-halo-color-transition': { duration: 0 } },
 })
+/** Their colours, which go between two zooms. Not their opacity: MapLibre works out one that hangs on the zoom and on
+    the mark for whole zooms only, and leaves text of less than a tenth out. */
+export function timesColours(theme: Theme, [from, gone]: readonly [number, number]) {
+  const going = (colour: string): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], from, colour, gone, `${colour}00`]
+  return { ink: going(PALETTE[theme].ink), halo: going(PALETTE[theme].halo) }
+}
 
 const DROP = new Set(['transportation', 'transportation_name', 'building', 'aeroway', 'landuse', 'landcover', 'park', 'aerodrome_label'])
 
@@ -105,8 +113,9 @@ export async function mapStyle(theme: Theme): Promise<StyleSpecification> {
   const names = ground.findIndex(l => l.type === 'symbol')
   return {
     ...style,
-    // fault lines lie on land and water, under the place names and everything of ours; a town's name wins over an hour's
-    layers: [...ground.slice(0, names), ...faultLayers(FAULT_HUE[theme]), timesLayer(theme), ...ground.slice(names), ...ownLayers(theme)],
+    // fault lines lie on land and water, under the place names and everything of ours; a town's name wins over an hour's,
+    // and an hour on BMKG's map, which stays longer, over one around it
+    layers: [...ground.slice(0, names), ...faultLayers(FAULT_HUE[theme]), ...TIMES.map(timesLayer(theme)).reverse(), ...ground.slice(names), ...ownLayers(theme)],
     sources: { ...style.sources, ...Object.fromEntries(SOURCES.map(id => [id, empty])) },
   }
 }

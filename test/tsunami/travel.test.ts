@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { frontOf, liftedRadius, marksOf, seaAt, travelTimes, type SpeedGrid } from '~/lib/tsunami/travel'
+import { frontOf, liftedRadius, seaAt, travelTimes, type SpeedGrid } from '~/lib/tsunami/travel'
 
 /** 10 by 10 degrees around the equator, cells of 0.1 degrees, everywhere 4000 m deep. */
 const SIZE = 101
@@ -54,7 +54,7 @@ describe('the first wave', () => {
   })
   it('names the lines of the hours where there is room, along the line', () => {
     const grid = open()
-    const marks = marksOf(travelTimes(grid, middle), grid, middle)
+    const { marks } = frontOf(travelTimes(grid, middle), grid, middle)
     expect(new Set(marks.map(m => m.minutes))).toEqual(new Set([30, 60])) // the corners are 66 minutes away
     for (const { lat, lon, minutes, turn } of marks) {
       expect(Math.hypot(lat, lon - 105) / ((speed * minutes * 60) / 111195)).toBeCloseTo(1, 1)
@@ -64,8 +64,33 @@ describe('the first wave', () => {
       expect(Math.abs(turn)).toBeLessThanOrEqual(90)
     }
     for (let row = 0; row < SIZE; row++) grid.speed[cell(row, 75)] = 0
-    const beside = marksOf(travelTimes(grid, middle), grid, middle)
+    const { marks: beside } = frontOf(travelTimes(grid, middle), grid, middle)
     expect(beside.length).toBeGreaterThan(0)
     expect(beside.every(m => Math.abs((m.lon - 100) / 0.1 - 75) >= 3)).toBe(true)
+  })
+  it('puts each name on its line as the map draws it: smooth, and so a little beside the numbers of the cells', () => {
+    const [west, north, step] = [95, 10, 0.2]
+    const ridges = Uint8Array.from({ length: SIZE * SIZE }, (_, i) => deep * (0.7 + 0.3 * Math.cos(i / SIZE / 3) * Math.cos((i % SIZE) / 4)))
+    const grid: SpeedGrid = { width: SIZE, height: SIZE, west, north, step, speed: ridges }
+    const { data, marks } = frontOf(travelTimes(grid, middle), grid, middle)
+    // the cubic B-spline of the shader, from its definition
+    const share = (away: number) => [1, -4, 6, -4, 1].reduce((sum, k, i) => sum + (k * Math.max(0, away + 2 - i) ** 3) / 6, 0)
+    function drawn(x: number, y: number) {
+      let [minutes, cover] = [0, 0]
+      for (let row = Math.floor(y) - 1; row < y + 2; row++) {
+        for (let col = Math.floor(x) - 1; col < x + 2; col++) {
+          minutes += share(x - col) * share(y - row) * data[cell(row, col) * 2]!
+          cover += share(x - col) * share(y - row) * data[cell(row, col) * 2 + 1]!
+        }
+      }
+      return minutes / cover
+    }
+    expect(marks.length).toBeGreaterThan(30)
+    for (const { lat, lon, minutes, turn } of marks) {
+      const [x, y] = [(lon - west) / step, (north - lat) / step]
+      const [across, down] = [drawn(x + 0.5, y) - drawn(x - 0.5, y), drawn(x, y + 0.5) - drawn(x, y - 0.5)]
+      expect(Math.abs(drawn(x, y) - minutes) / Math.hypot(across, down)).toBeLessThan(0.02) // of a cell: 2 px where the lines go
+      expect(Math.abs(Math.sin((turn * Math.PI) / 180 - Math.atan2(across, -down)))).toBeLessThan(0.05) // and along it
+    }
   })
 })

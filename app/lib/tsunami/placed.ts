@@ -41,6 +41,18 @@ export function lineStrength(height: PlacedField | null, { lat, lon }: LatLon, m
   return smooth(...RISING, solid ? value / solid : 0) * solid * (1 - (1 - LATE) * smooth(...TIRING, minutes))
 }
 
+/** On screen, how large a pixel of BMKG's picture may grow before all that is drawn on the sea fades: it must not look surveyed. */
+const [LARGE, TOO_LARGE] = [28, 70]
+/** The zooms between which it goes: on BMKG's map, and on the wider one around it, or without one the same again. Without
+    BMKG's map the cells of our own calculation, `step` degrees wide, stand for its pixels. */
+export function fadingOf(height: PlacedField | null, step = 1) {
+  const own = height?.frame.perDegree ?? 1 / step
+  return [own, height?.around?.frame.perDegree ?? own].map(perDegree => [LARGE, TOO_LARGE].map(pixel => Math.log2((pixel * 360 * perDegree) / 512))) as [[number, number], [number, number]]
+}
+/** How much is left on each at a zoom. */
+export const opacityAt = (zoom: number, height: PlacedField | null, step?: number) =>
+  fadingOf(height, step).map(([from, gone]) => Math.max(0, Math.min(1, (gone - zoom) / (gone - from)))) as [number, number]
+
 /** How much wider a map must be to add anything. */
 const WIDER = 1.1
 /** Two maps tell the same when the sea they share differs by less than this on average, of a class of BMKG's. Two maps

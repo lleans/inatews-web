@@ -40,7 +40,7 @@ function toggle() {
 
 <template>
   <!-- the same order everywhere. On a phone it grows upward and the button stays in its corner -->
-  <div data-map-key class="surface absolute left-3 flex w-fit min-w-65 max-w-[calc(100%-1.5rem)] flex-col rounded-xl text-[11px] leading-4 text-muted-foreground bottom-[calc(var(--low-sheet)+0.75rem)] stacked:transition-[bottom] duration-350 ease-entrance side:bottom-4 side:left-[calc(1rem+env(safe-area-inset-left))] max-lg:pr-8 lg:w-65 lg:px-2.5 lg:py-1.5">
+  <div data-map-key class="surface absolute left-3 flex w-fit min-w-65 max-w-[calc(100%-1.5rem)] flex-col rounded-xl text-[11px] leading-4 text-muted-foreground bottom-[calc(var(--low-sheet)+0.75rem)] stacked:transition-[bottom] stacked:duration-350 stacked:ease-entrance side:bottom-4 side:left-[calc(1rem+env(safe-area-inset-left))] max-lg:pr-8 lg:w-65 lg:px-2.5 lg:py-1.5">
     <div class="flex min-h-8 items-center pl-2.5 lg:min-h-6 lg:pl-0">
       <p v-if="path">Fainter: older. Filled: checked.</p>
       <component :is="page.key" v-else-if="page" />
