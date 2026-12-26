@@ -109,7 +109,7 @@ export function differenceLine(focal: Focal, tensor: Focal): string {
     if (what === 'the depth') return `depth ${Math.round(tensor.depth!)} vs ${Math.round(focal.depth!)} km`
     return planeDifference(focal, tensor)
   })
-  return parts.length ? `BMKG’s two files differ: ${parts.join(', ')}.` : ''
+  return parts.length ? `BMKG’s two files differ: ${parts.join(', ')}` : ''
 }
 
 /** Plain description of one candidate plane. */
@@ -129,4 +129,4 @@ export function planeWords({ strike, dip, rake }: NodalPlane): string {
 }
 
 /** The one line shown when there is no solution. For larger quakes BMKG may still publish one for some days. */
-export const noSolution = (mag: number | null, ageMs: number) => `No fault solution from BMKG${(mag ?? 0) >= 4.5 && ageMs < 3 * 86400e3 ? ' yet' : ''}.`
+export const noSolution = (mag: number | null, ageMs: number) => `No fault solution from BMKG${(mag ?? 0) >= 4.5 && ageMs < 3 * 86400e3 ? ' yet' : ''}`

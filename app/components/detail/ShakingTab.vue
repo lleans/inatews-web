@@ -21,8 +21,8 @@ const { detail } = defineProps<{ detail: QuakeDetail }>()
 
 const REVIEWED: Partial<Record<DetailImage['kind'], string>> = {
   'shakemap-print': 'Print version. Triangles: stations.',
-  'impact': 'MMI by district, in Indonesian.',
-  'report': 'Impact sheet, in Indonesian.',
+  'impact': 'MMI by district, in Indonesian',
+  'report': 'Impact sheet, in Indonesian',
 }
 const KEY = [
   { look: 'bg-hot-solid', text: 'VII and up, damage' },
@@ -53,9 +53,9 @@ const { activeStation } = showStations(computed<StationPin[]>(old => keepIfSame(
       v-if="shakemap" :key="shakemap.url" :src="shakemap.url" alt="BMKG shaking map" ratio="612 / 717"
       caption="Pale: barely felt. Red: strongest. Star: the quake."
     />
-    <MissingNote v-else-if="!detail.incomplete">No shaking map from BMKG.</MissingNote>
+    <MissingNote v-else-if="!detail.incomplete">No shaking map from BMKG</MissingNote>
     <TabSection v-if="detail.shaking.length" title="Strongest readings">
-      <template #info>The hardest jolt recorded. 981 gal is the pull of gravity.</template>
+      <template #info>Peak ground acceleration. 981 gal = 1 g.</template>
       <StrongestList v-model:active="activeStation" :shaking="detail.shaking" />
     </TabSection>
     <div>

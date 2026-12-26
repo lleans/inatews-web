@@ -41,7 +41,7 @@ describe('the heading of a trace', () => {
   const SOURCE = 'https://example.org/recording'
   const row = (source: string) => ({
     code: 'II.KAPI', place: 'Kappang, South Sulawesi', net: 'II', lat: -5.0142, lon: 119.7517, km: 648, marks: [], trace: null, end: 0, note: '',
-    words: 'Still loading', state: 'loading', waiting: 'Loading…', label: '', source,
+    words: 'Loading', state: 'loading', waiting: 'Loading…', label: '', source,
   }) as unknown as Row
   const show = (source: string, more = {}) => mount(() => h(TraceRow, { row: row(source), from: 0, to: 1, ...more }))
 

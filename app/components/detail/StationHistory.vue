@@ -91,11 +91,11 @@ const gal = computed(() => strongestGal(readings.value))
       </div>
       <p class="t-caption">{{ basis(history) }}</p>
     </template>
-    <MissingNote v-else-if="history">No shaking readings from BMKG.</MissingNote>
+    <MissingNote v-else-if="history">No shaking readings from BMKG</MissingNote>
     <div v-else-if="failed" role="alert">
-      <MissingNote>The history did not load.</MissingNote>
+      <MissingNote>History unavailable</MissingNote>
       <Button variant="outline" class="mt-3" @click="loadStationHistory">Try again</Button>
     </div>
-    <div v-else class="h-72 animate-pulse rounded-xl bg-muted" role="status"><span class="sr-only">Loading the station’s history</span></div>
+    <div v-else class="h-72 animate-pulse rounded-xl bg-muted" role="status"><span class="sr-only">Loading station history</span></div>
   </section>
 </template>

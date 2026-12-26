@@ -15,6 +15,6 @@ const { page } = useMapOverlay()
     <component :is="page.options" v-if="page" />
     <LayerSwitch v-else v-model="follow">Follow new quakes</LayerSwitch>
     <LayerSwitch v-model="faults">Fault lines</LayerSwitch>
-    <p v-if="failed" role="alert" class="pb-1.5 text-xs text-hot">Could not load the fault lines.</p>
+    <p v-if="failed" role="alert" class="pb-1.5 text-xs text-hot">Fault lines unavailable</p>
   </div>
 </template>

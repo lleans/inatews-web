@@ -90,20 +90,20 @@ function leave() {
     <template v-if="points.length > 1">
       <div class="space-y-4">
         <FigureRow>
-          <KeyFigure v-if="first && published !== null" :value="formatMag(first.mag) === formatMag(published) ? formatMag(published) : `${formatMag(first.mag)} → ${formatMag(published)}`">magnitude{{ formatMag(first.mag) === formatMag(published) ? ', first and now' : '' }}</KeyFigure>
+          <KeyFigure v-if="first && published !== null" :value="formatMag(first.mag) === formatMag(published) ? formatMag(published) : `${formatMag(first.mag)} → ${formatMag(published)}`">magnitude{{ formatMag(first.mag) === formatMag(published) ? ', first and latest' : '' }}</KeyFigure>
           <KeyFigure :value="String(steps.length - 1)">{{ steps.length === 2 ? 'change' : 'changes' }}</KeyFigure>
           <KeyFigure v-if="move && move.km >= 0.5" :value="`${formatKm(move.km)} km`">moved {{ move.direction }}</KeyFigure>
         </FigureRow>
-        <p v-if="young" class="t-caption">New, may still change.</p>
+        <p v-if="young" class="t-caption">Preliminary</p>
       </div>
 
       <section v-if="published !== null && first" aria-label="Estimates over time">
         <div class="mb-6 flex items-center gap-3">
           <SegmentedSwitch v-model="series" :options="SERIES" label="What the chart shows" class="max-[359px]:*:px-2" />
           <InfoTip label="About the magnitudes">
-            MLv, mb and Mw measure differently. A dashed jump: BMKG switched.
-            Dotted line: BMKG’s published M{{ formatMag(published) }}.
-            <template v-if="latest && formatMag(latest.mag) !== formatMag(published)">Its log ends at M{{ formatMag(latest.mag) }}{{ latest.magType ? ` (${latest.magType})` : '' }}.</template>
+            MLv, mb, Mw: magnitude types. Dashed: type changed.
+            Dotted: published M{{ formatMag(published) }}.
+            <template v-if="latest && formatMag(latest.mag) !== formatMag(published)">Last log entry: M{{ formatMag(latest.mag) }}{{ latest.magType ? ` (${latest.magType})` : '' }}.</template>
           </InfoTip>
         </div>
         <EstimateChart :points="points" :series="series" :published="published" :active="active" @point="point" @leave="leave" />
@@ -114,13 +114,13 @@ function leave() {
         </p>
         <Button v-if="map && onMap" variant="outline" class="mt-6" @click="showPath"><MapPin aria-hidden="true" />Path on the map</Button>
       </section>
-      <MissingNote v-else>No magnitude yet.</MissingNote>
+      <MissingNote v-else>No magnitude yet</MissingNote>
 
       <TabSection title="What changed"><StepList :steps="steps" :active="active === null ? null : points[active]!" @point="pointStep" @leave="leave" /></TabSection>
     </template>
-    <MissingNote v-else-if="points.length">No changes so far.</MissingNote>
-    <MissingNote v-else-if="detail.incomplete">The log did not load.</MissingNote>
-    <MissingNote v-else>No log from BMKG{{ young ? ' yet' : '' }}.</MissingNote>
+    <MissingNote v-else-if="points.length">No changes</MissingNote>
+    <MissingNote v-else-if="detail.incomplete">Log unavailable</MissingNote>
+    <MissingNote v-else>No log from BMKG{{ young ? ' yet' : '' }}</MissingNote>
 
     <div>
       <RevisionLog v-if="points.length" :rows="detail.revisions" />

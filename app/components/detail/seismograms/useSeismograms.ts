@@ -24,10 +24,10 @@ function describe(shown: Shown, view: Snapshot, raw: boolean) {
     const failed = recording?.status === 'error'
     return {
       ...base, marks, trace: null, end: 0, note: '', source: '',
-      words: failed ? 'Could not be loaded' : 'Still loading',
+      words: failed ? 'Unavailable' : 'Loading',
       state: (failed ? 'error' : 'loading') as State,
-      waiting: failed ? 'Did not load.' : recording?.status === 'loading' ? 'Loading…' : 'Waiting its turn…',
-      label: `${station.place}: no recording yet.`,
+      waiting: failed ? 'Recording unavailable' : recording?.status === 'loading' ? 'Loading…' : 'Queued',
+      label: `${station.place}: ${failed ? 'recording unavailable' : 'loading'}`,
     }
   }
   const trace = processTrace(recording.records, shown.band, raw)
@@ -41,8 +41,8 @@ function describe(shown: Shown, view: Snapshot, raw: boolean) {
   }, 0)
   const note = [
     gaps > 0 ? `${gaps} gap${gaps > 1 ? 's' : ''} in the recording` : '',
-    !view.live && !recording.busy && covered < 0.9 * wanted ? 'part is missing' : '',
-    recording.error ? 'the latest part did not load' : '',
+    !view.live && !recording.busy && covered < 0.9 * wanted ? 'incomplete' : '',
+    recording.error ? 'latest part unavailable' : '',
   ].filter(Boolean).join(' · ')
   return {
     ...base, marks, note, words,
@@ -53,7 +53,7 @@ function describe(shown: Shown, view: Snapshot, raw: boolean) {
     source: trace.end > view.from ? pictureOf(station, view.from, Math.min(view.to, trace.end), raw || trace.offset ? null : shown.band) : '',
     state: (verdict?.state ?? 'unknown') as State,
     waiting: '',
-    label: `${station.place}, ${distance(km)} away. ${view.rolling ? 'Live recording of the last 10 minutes.' : `P expected ${span(travel.p)} and S ${span(travel.s)} after the origin time, our estimate. ${words}.`}`,
+    label: `${station.place}, ${distance(km)} away. ${view.rolling ? 'Live recording of the last 10 minutes.' : `P estimated at +${span(travel.p)}, S at +${span(travel.s)}. ${words}.`}`,
   }
 }
 
@@ -73,7 +73,7 @@ export function useSeismograms(quake: () => Quake, count = 4, paused = () => fal
 
   // the age of the newest data moves on by itself while live
   const clock = useNow({ interval: 1000 })
-  const age = (end: number) => `Newest data is ${span(Math.max(0, (clock.value.getTime() - end) / 1000))} old`
+  const age = (end: number) => `Delay ${span(Math.max(0, (clock.value.getTime() - end) / 1000))}`
 
   const visibility = useDocumentVisibility()
   watch(() => visibility.value === 'hidden' || paused(), recorder.setHidden, { immediate: true })

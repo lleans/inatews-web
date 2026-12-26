@@ -14,7 +14,7 @@ const state = ref<'loading' | 'ready' | 'failed'>('loading')
         class="w-full object-contain transition-opacity duration-300" :class="state === 'loading' && 'opacity-0'"
         :style="{ aspectRatio: ratio }" @load="state = 'ready'" @error="state = 'failed'"
       >
-      <span v-else class="grid place-items-center p-6 text-center text-[13px] text-zinc-600" :style="{ aspectRatio: ratio }">BMKG’s picture did not load. Open it here.</span>
+      <span v-else class="grid place-items-center p-6 text-center text-[13px] text-zinc-600" :style="{ aspectRatio: ratio }">Picture unavailable. Open original</span>
     </a>
     <figcaption class="t-caption mt-2">{{ caption }}</figcaption>
   </figure>

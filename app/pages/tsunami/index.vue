@@ -50,13 +50,13 @@ usePageHead('/tsunami', PAGES['/tsunami'])
       <div class="px-5 pb-3 pt-5 lg:px-6">
         <div data-shrink="title" class="text-lg">
           <!-- the live list hears of a warning a little earlier than the list of events -->
-          <p v-if="warned" class="flex items-center gap-2.5 font-semibold tracking-tight text-hot" role="alert"><TriangleAlert class="size-5 shrink-0" aria-hidden="true" />BMKG has issued a tsunami warning</p>
-          <p v-else-if="failure || cut" class="font-semibold tracking-tight" role="alert">We cannot reach BMKG’s messages now</p>
+          <p v-if="warned" class="flex items-center gap-2.5 font-semibold tracking-tight text-hot" role="alert"><TriangleAlert class="size-5 shrink-0" aria-hidden="true" />BMKG tsunami warning</p>
+          <p v-else-if="failure || cut" class="font-semibold tracking-tight" role="alert">BMKG messages unavailable</p>
           <p v-else-if="open" class="font-semibold tracking-tight">Last warning not closed by BMKG</p>
-          <p v-else-if="events && phase === 'ready' && state === 'live'" class="flex items-center gap-2.5 font-semibold tracking-tight"><Waves class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />No tsunami warning now</p>
+          <p v-else-if="events && phase === 'ready' && state === 'live'" class="flex items-center gap-2.5 font-semibold tracking-tight"><Waves class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />No active tsunami warning</p>
           <p v-else class="t-caption" role="status">Loading…</p>
         </div>
-        <p data-shrink="rest" class="t-caption mt-1.5">{{ open && !warned && !failure && !cut ? `${wibDate(open.time)}. ` : '' }}Unofficial. For warnings, go to <a :href="BMKG_TSUNAMI" target="_blank" rel="noreferrer" class="relative text-foreground underline underline-offset-4 before:absolute before:-inset-2">BMKG</a>.</p>
+        <p data-shrink="rest" class="t-caption mt-1.5">{{ open && !warned && !failure && !cut ? `${wibDate(open.time)}. ` : '' }}Unofficial. Official warnings: <a :href="BMKG_TSUNAMI" target="_blank" rel="noreferrer" class="relative text-foreground underline underline-offset-4 before:absolute before:-inset-2">BMKG</a></p>
       </div>
     </ShrinkHeader>
     <div class="space-y-8 px-5 pb-10 pt-5 lg:px-6">

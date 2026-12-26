@@ -50,5 +50,5 @@ const columns = computed(() => [
       </tr>
     </tbody>
   </table>
-  <p>Angles: strike / dip / rake.</p>
+  <p>Angles: strike / dip / rake</p>
 </template>

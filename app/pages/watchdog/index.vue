@@ -22,7 +22,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
           <BackLink />
           <h1 class="text-lg font-semibold tracking-tight">Watchdog</h1>
         </div>
-        <p class="t-caption mt-1">Sends a message when a quake happens in an area, also while no page is open.</p>
+        <p class="t-caption mt-1">Webhook alerts for earthquakes in an area</p>
       </header>
       <KeyGate v-if="!unlocked" />
       <template v-else-if="overview">
@@ -38,9 +38,9 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
             </NuxtLink>
           </li>
         </ul>
-        <p v-else class="t-caption mb-4">No alerts yet.</p>
+        <p v-else class="t-caption mb-4">No alerts</p>
         <Button class="w-full" @click="navigateTo('/watchdog/new')"><Plus />New alert</Button>
-        <Button variant="ghost" class="mt-2 w-full" @click="lock">Forget the code in this browser</Button>
+        <Button variant="ghost" class="mt-2 w-full" @click="lock">Sign out</Button>
       </template>
       <div v-else-if="problem" class="space-y-3">
         <p class="text-[13px] text-hot" role="alert">{{ problem }}</p>

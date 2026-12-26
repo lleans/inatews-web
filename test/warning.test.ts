@@ -27,7 +27,7 @@ const CLEAR = alert('tidak berpotensi TSUNAMI')
 const FELT = alert('Gempa ini dirasakan untuk diteruskan pada masyarakat')
 
 /** Every sentence of ours that sounds as if there were no warning. */
-const DENIAL = /No tsunami|not mentioned|warning (has )?ended|not closed/i
+const DENIAL = /No (active )?tsunami|not mentioned|warning ended|not closed/i
 const WARNING = /tsunami warning/i
 
 let list: Quake[]
@@ -196,10 +196,10 @@ describe('the live page', () => {
     await open('/')
     await push(over)
     expect(leading()).toBe('/quake/main')
-    expect(page()).toContain('BMKG’s tsunami warning has ended.')
+    expect(page()).toContain('BMKG tsunami warning ended')
     await push(after)
     expect(leading()).toBe('/quake/after')
-    expect(page()).toContain('No tsunami message from BMKG so far.')
+    expect(page()).toContain('No tsunami message from BMKG yet')
     expect(page()).not.toContain(HEADLINE)
   })
   it('lets go of a warning that BMKG has not closed for a day, all of it at once', async () => {
@@ -219,18 +219,18 @@ describe('a message over the page', () => {
   it('about an aftershock tells of the warning in force', async () => {
     await open('/tsunami')
     await push(after)
-    expect(popup()).toContain('New strong earthquake')
+    expect(popup()).toContain('Strong earthquake')
     expect(popup()).toContain(HEADLINE)
     expect(popup()).not.toMatch(DENIAL)
     expect(document.querySelector('#app > section a[href^="/tsunami"]')?.getAttribute('href')).toBe('/tsunami/main')
     await push(over)
-    expect(popup()).toContain('No tsunami message from BMKG so far.')
+    expect(popup()).toContain('No tsunami message from BMKG yet')
   })
   it('claims nothing while the list, which knows of the warning, does not load', async () => {
     failing = true
     await open('/tsunami')
     await push(after)
-    expect(popup()).toContain('New strong earthquake')
+    expect(popup()).toContain('Strong earthquake')
     expect(popup()).not.toMatch(DENIAL)
     failing = false
     await vi.advanceTimersByTimeAsync(10e3)
@@ -252,22 +252,22 @@ describe('a message over the page', () => {
     list = [over]
     Socket.last.say({ type: 'hello', seq: ++seq, serverTime: '', source: { state: 'ok', lastOkAt: null } })
     await settle()
-    expect(popup()).toContain('BMKG’s tsunami warning has ended.')
+    expect(popup()).toContain('BMKG tsunami warning ended')
     expect(popup()).not.toContain(HEADLINE)
   })
   it('in the browser’s own notification too', async () => {
     const { alert: area } = await open('/')
     area.value = { area: { kind: 'near', lat: -8.4, lon: 121.4 }, minMag: 4 }
     await push(after)
-    expect(Note.all).toMatchObject([{ title: 'M5.2 earthquake in your area', options: { body: 'Flores Region. BMKG has issued a tsunami warning. Unofficial: check BMKG for tsunami information.' } }])
+    expect(Note.all).toMatchObject([{ title: 'Area alert: M5.2 earthquake', options: { body: 'Flores Region. BMKG tsunami warning in force. Unofficial. Tsunami information: BMKG.' } }])
     await push(over)
     await push(quake('later', 0.1, { mag: 5.1 }))
-    expect(Note.all.at(-1)).toMatchObject({ title: 'M5.1 earthquake in your area', options: { body: 'Flores Region. Unofficial: check BMKG for tsunami information.' } })
+    expect(Note.all.at(-1)).toMatchObject({ title: 'Area alert: M5.1 earthquake', options: { body: 'Flores Region. Unofficial. Tsunami information: BMKG.' } })
   })
 })
 
 describe('the area alert', () => {
-  const [QUAKE, WARNING] = ['M7.6 earthquake in your area', 'BMKG tsunami warning']
+  const [QUAKE, WARNING] = ['Area alert: M7.6 earthquake', 'BMKG tsunami warning']
   const strong = quake('strong', 2, { mag: 7.6 })
   const alarmed = { ...strong, wibIds: ['20261224181300'], tsunami: warning }
   const titles = () => Note.all.map(n => n.title)
@@ -288,7 +288,7 @@ describe('the area alert', () => {
     await push(alarmed)
     expect(popup()).toContain(HEADLINE)
     expect(titles()).toEqual([QUAKE, WARNING])
-    expect(Note.all[1]!.options).toMatchObject({ body: 'M7.6 Flores Region. Unofficial: follow BMKG’s instructions.', data: '/quake/strong' })
+    expect(Note.all[1]!.options).toMatchObject({ body: 'M7.6 Flores Region. Unofficial. Follow BMKG instructions.', data: '/quake/strong' })
     expect(Note.all[1]!.options.tag).not.toBe(Note.all[0]!.options.tag) // or it would replace the first without a sound
     expect(play.mock.calls).toEqual([['area'], ['tsunami']])
     expect(vibrate).toHaveBeenCalledTimes(2)
@@ -340,7 +340,7 @@ describe('the area alert', () => {
   it('takes its message back when BMKG withdraws the quake', async () => {
     await wait()
     await push(strong)
-    expect(popup()).toContain('Earthquake in your area')
+    expect(popup()).toContain('Area alert')
     list = []
     Socket.last.say({ type: 'hello', seq: ++seq, serverTime: '', source: { state: 'ok', lastOkAt: null } })
     await settle()
@@ -397,11 +397,11 @@ describe('the page of another quake', () => {
   it('puts the warning before BMKG’s word that this quake brings no tsunami, and nothing green beside it', async () => {
     [list, alerts] = [[after, main], [CLEAR]]
     await open('/quake/after')
-    expect(page()).toMatch(new RegExp(`${HEADLINE}.*No tsunami expected from this quake, says BMKG`))
+    expect(page()).toMatch(new RegExp(`${HEADLINE}.*No tsunami expected from this quake. Source: BMKG`))
     expect(document.querySelector('main .text-ok')).toBeNull()
     await push(over)
     expect(page()).not.toMatch(WARNING)
-    expect(page()).toContain('No tsunami expected, says BMKG')
+    expect(page()).toContain('No tsunami expected. Source: BMKG')
     expect(document.querySelector('main .text-ok')).not.toBeNull()
   })
 })
@@ -409,19 +409,19 @@ describe('the page of another quake', () => {
 it.each<[string, Alert[], string]>([
   ['has no message', [], 'No tsunami message from BMKG'],
   ['has one that does not mention a tsunami', [FELT], 'Tsunami not mentioned by BMKG'],
-])('says "so far" in the first ten minutes of a quake that %s', async (_, its, later) => {
+])('says "yet" in the first ten minutes of a quake that %s', async (_, its, later) => {
   [list, alerts] = [[after], its]
   await open('/quake/after')
-  expect(page()).toContain('No tsunami message so far from BMKG')
+  expect(page()).toContain('No tsunami message yet from BMKG')
   await router.push('/')
   await settle()
-  expect(page()).toContain('No tsunami message from BMKG so far.')
+  expect(page()).toContain('No tsunami message from BMKG yet')
   await pass(10)
   expect(page()).toContain('No tsunami message from BMKG.')
   await router.push('/quake/after')
   await settle()
   expect(page()).toContain(later)
-  expect(page()).not.toContain('so far')
+  expect(page()).not.toContain(' yet')
 })
 
 it('says on every tab where a quake was, with the way to Google Maps, and moves with BMKG’s revision', async () => {
@@ -472,7 +472,7 @@ describe('the way to a tsunami', () => {
 })
 
 describe('while BMKG cannot be reached', () => {
-  const CUT = 'We cannot reach BMKG’s messages now'
+  const CUT = 'BMKG messages unavailable'
   const CUTS = ['late', 'down', 'offline'] as const
   async function cut(how: typeof CUTS[number]) {
     if (how === 'offline') Socket.last.onclose?.()
@@ -522,9 +522,9 @@ describe('while BMKG cannot be reached', () => {
   it.each<[string, string, Quake[], Alert[], string]>([
     ['a warning in force', '/', [main], [], HEADLINE],
     ['that of another quake', '/quake/after', [after, main], [], HEADLINE],
-    ['one that has ended', '/', [over], [], 'BMKG’s tsunami warning has ended.'],
-    ['one that has ended, on its page', '/quake/main', [over], [], 'Tsunami warning ended, says BMKG'],
-    ['BMKG’s word that a quake brings no tsunami', '/quake/after', [after], [CLEAR], 'No tsunami expected, says BMKG'],
+    ['one that has ended', '/', [over], [], 'BMKG tsunami warning ended'],
+    ['one that has ended, on its page', '/quake/main', [over], [], 'Tsunami warning ended. Source: BMKG'],
+    ['BMKG’s word that a quake brings no tsunami', '/quake/after', [after], [CLEAR], 'No tsunami expected. Source: BMKG'],
   ])('%s stays', async (_, path, quakes, its, words) => {
     [list, alerts] = [quakes, its]
     await open(path, false)

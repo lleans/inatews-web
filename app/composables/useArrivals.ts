@@ -19,9 +19,9 @@ const announced = createEventHook<Quake>()
 const revised = ref<Record<string, string>>({})
 
 function describeChange(quake: Quake, before: Quake): string | null {
-  if (quake.mag !== before.mag) return `BMKG revised it from M${formatMag(before.mag)} to M${formatMag(quake.mag)}`
-  if (quake.depth !== before.depth && quake.depth !== null && before.depth !== null && Math.abs(quake.depth - before.depth) >= 5) return `BMKG moved the depth from ${Math.round(before.depth)} to ${Math.round(quake.depth)} km`
-  if (quake.reviewed && !before.reviewed) return 'BMKG has now reviewed it'
+  if (quake.mag !== before.mag) return `Revised from M${formatMag(before.mag)} to M${formatMag(quake.mag)}`
+  if (quake.depth !== before.depth && quake.depth !== null && before.depth !== null && Math.abs(quake.depth - before.depth) >= 5) return `Depth revised from ${Math.round(before.depth)} to ${Math.round(quake.depth)} km`
+  if (quake.reviewed && !before.reviewed) return 'Reviewed by BMKG'
   return null
 }
 

@@ -299,7 +299,7 @@ describe('the row of a station, and the same recording drawn by EarthScope', () 
     return { rows, raw, view, address, time }
   }
 
-  it.each([[3, 'Waves not here yet'], [60, 'Too little data']])('says of a recording that stops before the waves, %i minutes after the quake: %s', async (minutes, words) => {
+  it.each([[3, 'Waves not arrived yet'], [60, 'Not enough data']])('says of a recording that stops before the waves, %i minutes after the quake: %s', async (minutes, words) => {
     const source = quake(minutes)
     service.stops = Date.parse(source.time) + 5e3
     const { rows } = open(source)
@@ -391,7 +391,7 @@ describe('words', () => {
 
   it('says how far above the noise a station is', () => {
     expect(verdictWords({ state: 'clear', ratio: 3.44, at: 0 })).toBe('Clear, 3.4× the noise')
-    expect(verdictWords({ state: 'weak', ratio: 1.2 })).toBe('Too weak to see here')
+    expect(verdictWords({ state: 'weak', ratio: 1.2 })).toBe('Too weak to see')
   })
 
   it('counts clear stations among those it could judge', () => {

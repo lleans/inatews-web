@@ -12,7 +12,7 @@ const NEAREST = 10
     comparing all 692 stations with GeoNames, 2026-12-23. The right places are not published. Distances and estimated
     times from there are wrong, so none of them can be the first station or a nearest one. */
 export const MISPLACED = new Set(['RTJN', 'CGJI', 'PTSN'])
-export const MISPLACED_NOTE = 'BMKG’s position looks wrong'
+export const MISPLACED_NOTE = 'Position uncertain'
 
 /** Stations with a measurement, and the nearest of those without; BMKG's hundreds of others are left out. */
 export const stationGroups = (rows: StationRow[]) => ({
@@ -50,13 +50,12 @@ export const reach = (km: number, seconds: number, seen: boolean) => `${formatKm
 
 export type GfzState = Arrivals['state'] | 'loading'
 
-/** Why there are no recorded times. `young`: GFZ may still add this quake, and we keep asking. */
+/** What to say when there are no recorded times. `young`: GFZ may still add this quake. */
 export function arrivalNote(state: GfzState, young: boolean): string {
-  if (state === 'loading') return 'Looking for recorded times…'
-  if (state === 'error') return `Recorded times did not load.${young ? ' Trying again.' : ''}`
-  if (state === 'none') return young ? 'No recorded times yet.' : 'No recorded times.'
-  if (state === 'skipped') return 'Too small for recorded times.'
-  return ''
+  if (state === 'loading') return 'Loading recorded times…'
+  if (state === 'error') return 'Recorded times unavailable'
+  if (state === 'found') return ''
+  return state === 'none' && young ? 'No recorded times yet' : 'No recorded times'
 }
 
 /** "Saumlaki · 24 s", or "Saumlaki · ≈ 24 s" for our estimate. */
@@ -65,7 +64,7 @@ const firstLabel = (r: StationRow, origin: number) => `${shortName(r)} · ${r.pS
 export const stationPins = (rows: StationRow[], origin: number, first?: StationRow): StationPin[] => rows.map(r => ({
   code: r.code, lat: r.lat, lon: r.lon, title: `${shortName(r)} (${r.code})`,
   detail: r.mmi ? `MMI ${mmiLabel(r.mmi)} here`
-    : r.pSeen ? `First wave recorded ${wibSeconds(r.p)} WIB` : `First wave about ${wibClock(r.p)} WIB, our estimate`,
+    : r.pSeen ? `First wave recorded ${wibSeconds(r.p)} WIB` : `First wave ≈ ${wibClock(r.p)} WIB`,
   reach: reach(r.km, (r.p - origin) / 1000, r.pSeen),
   recorded: r.measured,
   tone: mmiTone(r.mmi ?? 0),

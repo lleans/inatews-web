@@ -51,7 +51,7 @@ function toggle() {
       <div class="contents" :class="!open && 'max-lg:hidden'">
       <AgeKey v-if="!path && !page" />
       <p v-if="first" class="flex items-center gap-1.5 text-foreground"><FirstMark :recorded="first.recorded" />first station</p>
-      <p v-if="waves">Rings: the waves, ≈ our estimate</p>
+      <p v-if="waves">Rings: waves, ≈ estimated</p>
       <ul v-if="faults" class="flex flex-wrap items-center gap-x-2.5 gap-y-1" aria-label="Fault lines" :style="{ '--fault-light': FAULT_HUE.light, '--fault-dark': FAULT_HUE.dark }">
         <li v-for="(style, kind) in FAULT_STYLES" :key="kind" class="flex items-center gap-1 whitespace-nowrap">
           <svg width="18" height="4" viewBox="0 0 18 4" class="text-(--fault-light) dark:text-(--fault-dark)" aria-hidden="true">

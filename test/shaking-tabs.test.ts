@@ -73,7 +73,7 @@ describe('stations', () => {
     const rows = picked('S3', origin + 27_000)
     const [pin] = stationPins(stationGroups(rows).measured, origin)
     expect(pin).toMatchObject({ code: 'S3', recorded: true, tone: 'none', detail: 'First wave recorded 14:07:15 WIB', reach: '33 km, +27 s' })
-    expect(stationPins(rows, origin)[0]).toMatchObject({ detail: expect.stringContaining('our estimate'), reach: expect.stringContaining('≈') })
+    expect(stationPins(rows, origin)[0]).toMatchObject({ detail: expect.stringMatching(/^First wave ≈ \d\d:\d\d WIB$/), reach: expect.stringContaining('≈') })
     const first = stationPins(rows, origin, firstStation(rows)).filter(p => p.first)
     expect(first).toEqual([expect.objectContaining({ code: 'S0', first: { label: expect.stringMatching(/^Station 0 · ≈ \d+ s$/), recorded: false } })])
   })
@@ -97,9 +97,10 @@ describe('stations', () => {
     expect(after(27_000, 0)).toBe('+27 s')
     expect(after(125_000, 0)).toBe('+2:05 min')
     expect(arrivalNote('found', false)).toBe('')
-    expect(arrivalNote('none', true)).toBe('No recorded times yet.')
-    expect(arrivalNote('none', false)).toBe('No recorded times.')
-    expect(arrivalNote('error', false)).toBe('Recorded times did not load.')
+    expect(arrivalNote('none', true)).toBe('No recorded times yet')
+    expect(arrivalNote('none', false)).toBe('No recorded times')
+    expect(arrivalNote('skipped', true)).toBe('No recorded times')
+    expect(arrivalNote('error', false)).toBe('Recorded times unavailable')
   })
 
   it('keeps the old pins while nothing changed', () => {

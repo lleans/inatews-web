@@ -14,7 +14,7 @@ const NAMES: Record<DetailImage['kind'], string> = {
 }
 const SOURCES = [
   { what: 'Earthquake, alerts and files', from: 'BMKG' }, { what: 'Arrival times', from: 'GFZ GEOFON' },
-  { what: 'Recording', from: 'EarthScope' }, { what: 'English translations', from: 'ours' },
+  { what: 'Recording', from: 'EarthScope' }, { what: 'English translations', from: 'unofficial' },
 ]
 </script>
 
@@ -23,7 +23,7 @@ const SOURCES = [
     <!-- eslint-disable vue/no-v-html -- our API reduces BMKG's HTML to a short list of plain tags -->
     <FoldOut v-if="detail.narrativeHtml" title="BMKG’s report, in Indonesian">
       <div class="report text-foreground" lang="id" v-html="detail.narrativeHtml" />
-      <p>Figures as first written.</p>
+      <p>Original figures, not updated</p>
     </FoldOut>
     <!-- eslint-enable vue/no-v-html -->
     <FoldOut v-if="detail.alerts.length" :title="detail.alerts.length === 1 ? 'BMKG’s alert' : `BMKG’s ${detail.alerts.length} alerts`">

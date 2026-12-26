@@ -16,11 +16,10 @@ import { useTheme } from '~/composables/useTheme'
 const STATUS: Record<LiveState, { text: string, dot: string }> = {
   connecting: { text: 'Connecting', dot: 'bg-muted-foreground' },
   live: { text: 'Live', dot: 'bg-ok' },
-  late: { text: 'BMKG is slow', dot: 'bg-warm' },
-  down: { text: 'BMKG not answering', dot: 'bg-hot' },
-  offline: { text: 'Reconnecting', dot: 'bg-hot' },
+  late: { text: 'BMKG delayed', dot: 'bg-warm' },
+  down: { text: 'No BMKG data', dot: 'bg-hot' },
+  offline: { text: 'Offline', dot: 'bg-hot' },
 }
-const THEME_WORDS = { system: 'Light or dark: automatic', light: 'Light or dark: light', dark: 'Light or dark: dark' }
 
 const { state } = useQuakes()
 const { enabled: sound } = useSound()
@@ -48,7 +47,7 @@ const past = computed(() => (state.value === 'live' ? page.value?.past ?? null :
     <NuxtLink v-if="warned && !route.path.startsWith('/tsunami')" to="/tsunami" class="pointer-events-auto flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-hot-solid px-3.5 text-[13px] font-semibold text-white shadow-xl"><TriangleAlert class="size-4" aria-hidden="true" />Tsunami</NuxtLink>
     <PhoneMenu v-if="!roomy" />
     <div v-else class="surface pointer-events-auto flex h-11 items-center rounded-full px-1">
-      <Tip :text="alert ? 'Area alert on' : 'Alert me about an area'" side="bottom">
+      <Tip :text="alert ? 'Area alert on' : 'Area alert off'" side="bottom">
         <Button variant="ghost" size="icon" :aria-expanded="editing" :class="alert && 'text-ok'" @click="editing = !editing">
           <span class="relative">
             <BellRing />
@@ -60,7 +59,7 @@ const past = computed(() => (state.value === 'live' ? page.value?.past ?? null :
         <Button variant="ghost" size="icon" @click="sound = !sound"><Volume2 v-if="sound" /><VolumeX v-else /></Button>
       </Tip>
       <LayersMenu />
-      <Tip :text="THEME_WORDS[theme]" side="bottom">
+      <Tip :text="`Theme: ${theme}`" side="bottom">
         <Button variant="ghost" size="icon" @click="switchTheme"><Monitor v-if="theme === 'system'" /><Sun v-else-if="theme === 'light'" /><Moon v-else /></Button>
       </Tip>
     </div>

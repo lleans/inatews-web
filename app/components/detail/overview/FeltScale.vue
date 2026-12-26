@@ -20,7 +20,7 @@ const rows = computed(() => (all.value ? detail.felt : detail.felt.slice(0, FIRS
 
 <template>
   <TabSection v-if="detail.felt.length" title="Felt" to="shaking">
-    <template #info>MMI: I (not felt) to X (extreme).</template>
+    <template #info>MMI: I (not felt) to X (extreme)</template>
     <ul>
       <li v-for="(row, i) in rows" :key="`${row.lo}-${row.hi}`">
         <ListRow roomy :aria-expanded="open === i" @click="open = open === i ? null : i">

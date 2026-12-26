@@ -12,7 +12,7 @@ export const FILTERS = [
   { id: 'week', label: '7d', name: '7 days' },
   { id: 'month', label: '30d', name: '30 days' },
   { id: 'felt', label: 'Felt', name: 'Felt, 7 days' },
-  { id: 'strong', label: 'M5+', name: 'M5 and up, 7 days' },
+  { id: 'strong', label: 'M5+', name: 'M5+, 7 days' },
 ] as const
 export type FilterId = typeof FILTERS[number]['id']
 

@@ -21,15 +21,19 @@ export function useStationData(id: string, quake: () => Quake) {
   let request: AbortController | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
 
-  api.stations(leaving.signal).then(
-    (list) => { stations.value = list.stations },
-    (e) => {
+  async function load() {
+    stations.value = null
+    failed.value = false
+    try {
+      stations.value = (await api.stations(leaving.signal)).stations
+    } catch (e) {
       if (leaving.signal.aborted) return
       console.warn('station list', e)
       failed.value = true
       stations.value = []
-    },
-  )
+    }
+  }
+  load()
 
   async function ask() {
     clearTimeout(timer)
@@ -55,5 +59,5 @@ export function useStationData(id: string, quake: () => Quake) {
     request?.abort()
     leaving.abort()
   })
-  return { stations, failed, arrivals, young }
+  return { stations, failed, retry: load, arrivals, young }
 }

@@ -38,7 +38,7 @@ function key(e: KeyboardEvent) {
 <template>
   <div
     ref="holder" class="relative cursor-crosshair touch-pan-y select-none rounded-sm" :style="{ height: `${CHART.total}px` }"
-    tabindex="0" role="group" aria-label="Estimates over time. Left and right arrow keys read them one by one; the full log below has the same figures."
+    tabindex="0" role="group" aria-label="Estimates over time. Left and right arrow keys read them one by one."
     @pointermove="pointer" @pointerdown="pointer" @pointerleave="leave" @blur="emit('leave')" @keydown="key"
   >
     <svg v-if="layout" :key="series" :width="Math.floor(width)" :height="CHART.total" class="block overflow-visible text-[13px] tabular-nums" aria-hidden="true">

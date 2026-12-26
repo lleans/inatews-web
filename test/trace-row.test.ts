@@ -42,7 +42,7 @@ afterEach(() => {
 
 const wait = (seconds: number) => vi.advanceTimersByTimeAsync(seconds * 1000)
 /** How many of the four boxes say that they are loading, and how many that the service is slow. */
-const boxes = () => ['Loading…', 'Slow service, still waiting…'].map(words => document.body.textContent!.split(words).length - 1)
+const boxes = () => ['Loading…', 'Slow response'].map(words => document.body.textContent!.split(words).length - 1)
 function press(label: string) {
   [...document.querySelectorAll('button')].find(b => b.textContent === label)!.click()
   return nextTick()

@@ -108,11 +108,10 @@ usePageHead(`/quake/${id}`, () => {
     </ShrinkHeader>
 
     <div v-if="failure && !detail" class="px-5 pb-8 lg:px-8" role="alert">
-      <h2 class="font-semibold">{{ failure.kind === 'not-found' ? 'Earthquake not found' : 'The details did not load' }}</h2>
+      <h2 class="font-semibold">{{ failure.kind === 'not-found' ? 'Earthquake not found' : 'Details unavailable' }}</h2>
       <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
-        <template v-if="failure.kind === 'not-found'">Withdrawn by BMKG, or a wrong link.</template>
-        <template v-else>We try again when the connection is back.</template>
-        For anything urgent, <a :href="BMKG_TSUNAMI" class="text-foreground underline underline-offset-4">check BMKG</a>.
+        <template v-if="failure.kind === 'not-found'">Withdrawn by BMKG or invalid link. </template>
+        <a :href="BMKG_TSUNAMI" class="text-foreground underline underline-offset-4">Check BMKG</a>
       </p>
       <Button v-if="failure.kind !== 'not-found'" class="mt-3" @click="retry">Try again</Button>
     </div>
@@ -137,7 +136,7 @@ usePageHead(`/quake/${id}`, () => {
       </NuxtLink>
       <div ref="panes" class="min-h-[calc(var(--showing,0px)-7.05rem)] touch-pan-y" :style="side ? { '--pane-x': `${side * 30}%`, '--pane-y': '0px' } : undefined">
       <TabsContent v-for="t in TABS" :key="t.id" :value="t.id" class="tab-pane px-5 pb-12 pt-6 -outline-offset-2 lg:px-8 lg:pt-8">
-        <p v-if="detail?.incomplete" class="t-caption mb-6" role="status">Some files did not load. Trying again.</p>
+        <p v-if="detail?.incomplete" class="t-caption mb-6" role="status">Some data unavailable</p>
         <StationHistory v-if="station" :key="station" :code="station" :quake-id="quake?.id ?? id" :from="t.label" class="tab-pane" @back="closeStation" />
         <!-- stays, so the map keeps its stations and the tab its place -->
         <div v-if="detail" v-show="!station"><component :is="t.view" :detail="detail" /></div>

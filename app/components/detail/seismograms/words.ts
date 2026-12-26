@@ -16,9 +16,9 @@ export function verdictWords(v: Verdict): string {
     const times = v.ratio >= 100 ? 'over 100' : v.ratio >= 10 ? Math.round(v.ratio) : v.ratio.toFixed(1)
     return `Clear, ${times}× the noise`
   }
-  if (v.state === 'weak') return 'Too weak to see here'
-  if (v.state === 'waiting') return 'Waves not here yet'
-  return 'Too little data'
+  if (v.state === 'weak') return 'Too weak to see'
+  if (v.state === 'waiting') return 'Waves not arrived yet'
+  return 'Not enough data'
 }
 
 export type State = Verdict['state'] | 'loading' | 'error'

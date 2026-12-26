@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
     <MapChips :class="track && 'mt-6'" @accept="accept" @far="map!.moveTo(farAway!.quake, 5.4)" @home="map!.goHome()" />
     <div v-if="failed" class="absolute inset-x-0 top-24 flex justify-center px-4 side:right-[calc(min(50%,420px)+2rem)]">
       <p class="surface flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-xs">
-        The map did not load. The list still works.
+        Map unavailable
         <button type="button" class="rounded-full bg-primary px-3 py-1.5 font-medium text-primary-foreground" @click="load">Try again</button>
       </p>
     </div>

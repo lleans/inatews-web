@@ -50,11 +50,11 @@ function view(quake: Quake) {
       <div class="flex items-center gap-3">
         <Magnitude :mag="shown.quake.mag" />
         <div class="min-w-0 flex-1">
-          <p class="eyebrow">{{ shown.area ? 'Earthquake in your area' : 'New strong earthquake' }}</p>
+          <p class="eyebrow">{{ shown.area ? 'Area alert' : 'Strong earthquake' }}</p>
           <p class="truncate font-semibold" :lang="placeLang(shown.quake)">{{ placeName(shown.quake.place) }}</p>
           <p class="text-[13px] text-muted-foreground">{{ since(shown.quake.time, now) }} · {{ formatDepth(shown.quake.depth) }}</p>
         </div>
-        <Tip text="Close this message"><Button variant="ghost" size="icon" class="-mr-2 self-start" @click="close"><X /></Button></Tip>
+        <Tip text="Close"><Button variant="ghost" size="icon" class="-mr-2 self-start" @click="close"><X /></Button></Tip>
       </div>
       <TsunamiLine :quake="shown.quake" class="mt-2" />
       <Button class="mt-3 w-full" @click="view(shown.quake)">Show details</Button>

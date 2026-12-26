@@ -112,7 +112,7 @@ const chart = useTemplateRef('chart')
       </PlaceHeading>
       <WaterPicture v-if="silent" :level="highest.height" :highest="highest.height" />
     </section>
-    <MissingNote v-else>{{ event.state !== 'active' ? 'No gauge reported a height.' : unheard ? 'We cannot reach BMKG’s messages now.' : 'No gauge has reported yet.' }}</MissingNote>
+    <MissingNote v-else>{{ event.state !== 'active' ? 'No gauge heights reported' : unheard ? 'BMKG messages unavailable' : 'No gauge heights yet' }}</MissingNote>
 
     <p v-if="event.state === 'active'" class="t-body font-medium">Calm water at a gauge does not mean the coast is safe.</p>
 
@@ -136,14 +136,14 @@ const chart = useTemplateRef('chart')
         <div class="relative">
           <WaterPicture :level="drawn" :lowest="range.lowest" :highest="range.highest" />
           <div class="pointer-events-none absolute left-4 top-3 max-w-[56%] lg:left-5 lg:top-4">
-            <p class="t-figure"><EstimateMark v-if="level !== null" class="pointer-events-auto mr-1.5" why="Recorded by the gauge. We took the tide out ourselves." />{{ figure }}</p>
+            <p class="t-figure"><EstimateMark v-if="level !== null" class="pointer-events-auto mr-1.5" why="Recorded, tide removed" />{{ figure }}</p>
             <p class="t-caption mt-1 tabular-nums">{{ when }}</p>
           </div>
         </div>
         <SeaLevelChart ref="chart" v-model="moment" :readings="readings!" :quake-at="quakeAt" />
       </div>
-      <p v-else-if="failed" class="t-caption flex flex-wrap items-center gap-3" role="status">The gauge network does not answer. <Button variant="outline" @click="load">Try again</Button></p>
-      <MissingNote v-else-if="readings">This gauge sent nothing at the time.</MissingNote>
+      <p v-else-if="failed" class="t-caption flex flex-wrap items-center gap-3" role="status">Recording unavailable <Button variant="outline" @click="load">Try again</Button></p>
+      <MissingNote v-else-if="readings">No recording from this time</MissingNote>
       <!-- while it loads, the room of the recording -->
       <p v-else class="t-caption min-h-92 lg:min-h-108" role="status">Loading…</p>
     </section>

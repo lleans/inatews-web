@@ -67,14 +67,14 @@ export function revisionSteps(points: RevisionPoint[]): RevisionStep[] {
       if (p.manual) changes.push('checked by an analyst')
     } else {
       if (p.manual !== told.manual) {
-        changes.push(p.manual ? 'An analyst checked it' : 'Back to an automatic estimate')
+        changes.push(p.manual ? 'Checked by an analyst' : 'Automatic again')
         tell.manual = p.manual
       }
       if (p.mag !== null) {
         const jump = told.mag !== null && Math.abs(round1(p.mag) - round1(told.mag)) >= 0.099
         if (told.mag === null) changes.push(`First magnitude: M${formatMag(p.mag)}`)
-        else if (jump) changes.push(`Magnitude ${formatMag(told.mag)} → ${formatMag(p.mag)}${p.magType !== told.magType ? `, now measured as ${p.magType}` : ''}`)
-        else if (newType) changes.push(`Now also measured as ${p.magType}: M${formatMag(p.mag)}`)
+        else if (jump) changes.push(`Magnitude ${formatMag(told.mag)} → ${formatMag(p.mag)}${p.magType !== told.magType ? `, measured as ${p.magType}` : ''}`)
+        else if (newType) changes.push(`Also measured as ${p.magType}: M${formatMag(p.mag)}`)
         if (told.mag === null || jump || newType) Object.assign(tell, { mag: p.mag, magType: p.magType })
       }
       if (p.depth !== null && told.depth !== null && Math.abs(p.depth - told.depth) >= 5) {

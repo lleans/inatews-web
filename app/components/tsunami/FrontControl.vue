@@ -37,7 +37,7 @@ function press() {
     </Tip>
     <div class="min-w-0 flex-1">
       <p class="flex items-baseline justify-between gap-3">
-        <span class="t-body font-semibold">First wave <span class="t-caption font-normal"><EstimateMark v-if="state !== 'failed'" why="Our calculation from the depth of the sea, not BMKG’s. Often 5 to 15 minutes off." class="mr-1" />{{ state === 'failed' ? 'could not be loaded' : 'calculated' }}</span></span>
+        <span class="t-body font-semibold">First wave <span class="t-caption font-normal"><EstimateMark v-if="state !== 'failed'" why="Calculated, ±15 min" class="mr-1" />{{ state === 'failed' ? 'unavailable' : 'calculated' }}</span></span>
         <span v-if="minutes !== null" class="t-body tabular-nums">{{ clock }}</span>
       </p>
       <input

@@ -44,22 +44,22 @@ watch(minMag, (value) => { if (alert.value) alert.value = { ...alert.value, minM
       <Tip text="Close (Esc)"><Button variant="ghost" size="icon" class="-mr-2 -mt-2" @click="editing = false"><X /></Button></Tip>
     </div>
     <p class="text-[13px] leading-snug text-muted-foreground">
-      Sounds an alarm for a new earthquake in your area. Works only while this page is open, and is not an early warning: BMKG’s first figures come about 2 minutes after a quake.
+      Alarm for new earthquakes in an area, active while the page is open. Not an early warning.
     </p>
 
     <AreaPicker v-model:min-mag="minMag" v-model:drawing="drawing" class="mt-4" :area="alert?.area ?? null" @update:area="choose" />
 
     <div v-if="alert" class="mt-4 rounded-xl border border-ok/50 p-3">
-      <p class="font-medium" role="status">On: {{ fromMag(alert.minMag) }} {{ alert.area.kind === 'near' ? `within ${NEAR_KM} km of you` : 'inside your box' }}</p>
+      <p class="font-medium" role="status">On: {{ fromMag(alert.minMag) }} {{ alert.area.kind === 'near' ? `within ${NEAR_KM} km` : 'inside the box' }}</p>
       <p class="mt-1 text-[13px] leading-snug text-muted-foreground">
-        <template v-if="!sound">Sound is off. </template>
-        <template v-if="permission === 'granted'">Notifications are on. </template>
-        <template v-else>No notifications: keep this page in view. </template>
-        After a reload, tap once for sound.
+        <template v-if="!sound">Sound off. </template>
+        <template v-if="permission === 'granted'">Notifications on. </template>
+        <template v-else>Notifications off. </template>
+        <template v-if="sound">Sound needs a tap after a reload.</template>
       </p>
       <Button variant="outline" class="mt-3 w-full" @click="alert = null">Turn off</Button>
     </div>
-    <p class="source mt-3">Your area stays in this browser.</p>
+    <p class="source mt-3">Saved in this browser only</p>
   </section>
 </template>
 

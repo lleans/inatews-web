@@ -25,7 +25,7 @@ function openAlert() {
     <PopoverContent side="bottom" align="end" :side-offset="8" :collision-padding="12" aria-label="Menu" class="surface z-50 w-64 rounded-xl px-2 py-2 outline-none data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95">
       <button type="button" class="entry" @click="openAlert"><BellRing />Area alert<span :class="alert && 'text-ok'">{{ alert ? 'On' : 'Off' }}</span></button>
       <button type="button" class="entry" :aria-pressed="sound" @click="sound = !sound"><Volume2 v-if="sound" /><VolumeX v-else />Sound<span>{{ sound ? 'On' : 'Off' }}</span></button>
-      <button type="button" class="entry" :aria-label="`Colours: ${theme}. Switch to ${nextTheme}`" @click="switchTheme"><Monitor v-if="theme === 'system'" /><Sun v-else-if="theme === 'light'" /><Moon v-else />Colours<span class="capitalize">{{ theme }}</span></button>
+      <button type="button" class="entry" :aria-label="`Theme: ${theme}. Switch to ${nextTheme}`" @click="switchTheme"><Monitor v-if="theme === 'system'" /><Sun v-else-if="theme === 'light'" /><Moon v-else />Theme<span class="capitalize">{{ theme }}</span></button>
       <button type="button" class="entry" :aria-expanded="layers" @click="layers = !layers"><Layers />Map layers<span><ChevronDown class="transition-transform" :class="layers && 'rotate-180'" /></span></button>
       <LayerOptions v-if="layers" class="pb-1 pl-10 pr-3" />
     </PopoverContent>

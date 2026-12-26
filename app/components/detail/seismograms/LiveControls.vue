@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/* This quake or live, filtered or raw, the key to the marks, and one line on what is still to come. */
+/* This quake or live, filtered or raw, the key to the marks, and one line on how far the recordings are. */
 import { computed } from 'vue'
 import EstimateMark from '~/components/EstimateMark.vue'
 import SegmentedSwitch from '~/components/detail/parts/SegmentedSwitch.vue'
@@ -15,13 +15,13 @@ const modes = computed<{ id: 'quake' | 'live', label: string }[]>(() => [
 ])
 
 const note = computed(() => {
-  if (waiting) return `Waiting for ${waiting} of ${total} recordings.`
+  if (waiting) return `Loading recordings, ${total - waiting} of ${total}`
   if (view.live) {
-    if (view.hidden) return 'Paused.'
-    return view.rolling ? 'Last 10 minutes, WIB.' : 'Updates every 30 s.'
+    if (view.hidden) return 'Paused'
+    return view.rolling ? 'Last 10 minutes, WIB' : ''
   }
-  if (view.stopped) return 'Live stopped after 30 minutes.'
-  return view.to > view.now ? 'The rest is still to come.' : ''
+  if (view.stopped) return 'Live stopped'
+  return view.to > view.now ? 'Recording in progress' : ''
 })
 </script>
 
@@ -33,7 +33,7 @@ const note = computed(() => {
         <input v-model="raw" type="checkbox" class="size-4 accent-foreground">Raw (no filter)
       </label>
     </div>
-    <p class="t-caption mt-4 flex flex-wrap gap-x-4"><span><b>P</b> first wave</span><span><b>S</b> strong wave</span><span>dashed or <EstimateMark /> our estimate</span><span>scales differ</span></p>
+    <p class="t-caption mt-4 flex flex-wrap gap-x-4"><span><b>P</b> first wave</span><span><b>S</b> strong wave</span><span>dashed or <EstimateMark /> estimated</span><span>scales differ</span></p>
     <p class="t-caption mt-2 min-h-[1lh]" role="status">{{ note }}</p>
   </div>
 </template>

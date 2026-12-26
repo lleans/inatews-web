@@ -5,12 +5,11 @@ import { useQuakes } from '~/composables/useQuakes'
 import { wibClock } from '~/lib/format'
 
 const { state, source } = useQuakes()
-const last = computed(() => (source.value.lastOkAt ? ` since ${wibClock(source.value.lastOkAt)} WIB` : ''))
 const text = computed(() => {
-  if (state.value === 'late') return `BMKG has not answered${last.value}. New quakes may be late.`
-  if (state.value === 'down') return `BMKG has not answered${last.value}. The list may be old.`
-  if (state.value === 'offline') return 'No live connection. New quakes may be late.'
-  return ''
+  if (state.value === 'offline') return 'No connection. List may be outdated.'
+  if (state.value !== 'late' && state.value !== 'down') return ''
+  const { lastOkAt } = source.value
+  return `${lastOkAt ? `No new data from BMKG since ${wibClock(lastOkAt)} WIB` : 'No data from BMKG'}. List may be outdated.`
 })
 </script>
 

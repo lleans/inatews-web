@@ -1,7 +1,7 @@
 # Earthquake page
 
 The site: a live map and list of earthquakes in Indonesia, a page for each quake, and the tsunami pages. Static files,
-built with Nuxt. Most of what it shows comes from our API, whose answers are described in
+built with Nuxt. Most of what it shows comes from the API, whose answers are described in
 [`app/types/api.ts`](app/types/api.ts). Unofficial: for warnings, go to [BMKG](https://inatews.bmkg.go.id).
 
 ## Run, test, build
@@ -42,11 +42,11 @@ it the site works, but these are left out.
 - **Live changes** come over one WebSocket (`lib/liveConnection.ts`, `composables/useQuakes.ts`); after 30 s without
   it, a visible page loads the list once a minute. The browser never asks
   BMKG for its lists; it only loads its pictures. Recordings come from EarthScope, straight to the browser.
-- **Our own estimates** (arrival times without a recording, wave rings) are marked with `≈`, "expected" or a hollow
+- **Estimates** (arrival times without a recording, wave rings) are marked with `≈`, "expected" or a hollow
   mark, and never shown as BMKG's.
 - **The tsunami map** (`lib/tsunami/`): the colours are BMKG's model, read out of its small pictures by `picture.ts` and
-  `field.ts` in a worker and drawn by `fieldLayer.ts`. The lines of the first wave and the moving front are ours (≈,
-  `travel.ts`, `frontLayer.ts`), from the depth of the sea in `public/data/sea-speed-*.webp`: NOAA's ETOPO1, a byte a
+  `field.ts` in a worker and drawn by `fieldLayer.ts`. The lines of the first wave and the moving front are calculated (≈,
+  `travel.ts`, `frontLayer.ts`) from the depth of the sea in `public/data/sea-speed-*.webp`: NOAA's ETOPO1, a byte a
   cell, sqrt(metres) x 0.7, 0 for land. Chips are what BMKG's gauges measured.
 - **Phone or wide:** use the `side:` and `stacked:` variants for where the panel is, `lg:` for sizes
   (`assets/css/main.css`, `lib/layout.ts`).

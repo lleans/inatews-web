@@ -220,7 +220,7 @@ describe('the map of an event', () => {
 describe('the map key', () => {
   const { on, state } = useLayerSwitches()
   type State = typeof state.height
-  const [WAITING, NOT_HERE, COLOURS, CHIPS] = ['Waiting for BMKG’s map…', 'BMKG’s map is not available here.', 'BMKG model', 'height at the gauge']
+  const [WAITING, NOT_HERE, COLOURS, CHIPS] = ['BMKG map not published yet', 'BMKG map unavailable', 'BMKG model', 'height at the gauge']
   /** Which of these the key says. */
   function says(coastOn: boolean, height: State, coast: State) {
     Object.assign(on, { height: true, coast: coastOn })

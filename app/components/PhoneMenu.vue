@@ -14,7 +14,7 @@ const wanted = ref(false)
 
 <template>
   <PopoverRoot v-model:open="menuOpen" @update:open="wanted = true">
-    <PopoverTrigger class="surface pointer-events-auto relative ml-auto grid size-11 shrink-0 place-items-center rounded-full" :aria-label="alert ? 'Menu. Area alert is on' : 'Menu'">
+    <PopoverTrigger class="surface pointer-events-auto relative ml-auto grid size-11 shrink-0 place-items-center rounded-full" :aria-label="alert ? 'Menu. Area alert on' : 'Menu'">
       <X v-if="menuOpen" class="size-5" /><Menu v-else class="size-5" />
       <span v-if="alert" class="absolute right-0 top-0 size-3 rounded-full border-2 border-card bg-ok" />
     </PopoverTrigger>

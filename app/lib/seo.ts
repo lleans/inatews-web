@@ -41,7 +41,7 @@ export function jsonLd(site: string): string {
       },
       {
         '@type': 'Dataset', '@id': `${site}/#dataset`, 'name': 'BMKG earthquakes and tsunami messages for Indonesia',
-        'description': 'Earthquakes and tsunami messages published by BMKG through InaTEWS, Indonesia’s tsunami early warning system. The data is BMKG’s; this site only displays it.',
+        'description': 'Earthquakes and tsunami messages published by BMKG through InaTEWS, Indonesia’s tsunami early warning system.',
         'url': 'https://inatews.bmkg.go.id', 'creator': BMKG,
         'keywords': ['earthquake', 'gempa', 'tsunami', 'Indonesia', 'BMKG', 'InaTEWS', 'seismogram', 'shaking intensity'],
         'spatialCoverage': { '@type': 'Place', 'name': 'Indonesia' }, 'isAccessibleForFree': true,

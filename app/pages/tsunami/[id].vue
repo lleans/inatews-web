@@ -68,13 +68,13 @@ showQuake(computed<Quake | null>((before) => {
 const recording = computed(() => (event.value ? recordingOf(event.value, gauges.value, gauge.value) : null))
 const { front, pointed, choose } = useEventMap(event, step, gauges, chosen, recording)
 
-const FRONT = { what: '≈ First wave and its arrival times', from: 'our calculation from sea depths, NOAA ETOPO1 (Amante and Eakins 2009)', url: 'https://doi.org/10.7289/V5C8276M' }
+const FRONT = { what: '≈ First wave and arrival times', from: 'calculated from sea depths, NOAA ETOPO1 (Amante and Eakins 2009)', url: 'https://doi.org/10.7289/V5C8276M' }
 const SOURCES = [
   { what: 'Warnings and gauge heights', from: 'BMKG', url: BMKG_TSUNAMI },
-  { what: 'Sea height and warned coasts on the map, a model and not a measurement', from: 'BMKG', url: BMKG_TSUNAMI },
-  { what: '≈ Sea under the print on BMKG’s map', from: 'filled by us from around it' },
+  { what: 'Sea height and warned coasts (model)', from: 'BMKG', url: BMKG_TSUNAMI },
+  { what: '≈ Sea height under map labels', from: 'interpolated' },
   FRONT,
-  { what: '≈ Tide taken out of the recording, short gaps joined', from: 'our calculation' },
+  { what: '≈ Sea level without tide, short gaps filled', from: 'calculated' },
   { what: 'Recorded sea level', from: 'Flanders Marine Institute (VLIZ); Intergovernmental Oceanographic Commission (IOC) (2026): Sea level station monitoring facility. DOI 10.14284/482', url: 'https://doi.org/10.14284/482' },
 ]
 usePageHead(`/tsunami/${id}`, () => {
@@ -99,20 +99,20 @@ usePageHead(`/tsunami/${id}`, () => {
           </NuxtLink>
           <template v-else>Earthquake M{{ formatMag(event.mag) }}, {{ placeName(event.place) }}</template>
         </p>
-        <p data-shrink="rest" class="t-caption mt-1">Unofficial. For warnings, go to <a :href="BMKG_TSUNAMI" target="_blank" rel="noreferrer" class="relative text-foreground underline underline-offset-4 before:absolute before:-inset-2">BMKG</a>.</p>
+        <p data-shrink="rest" class="t-caption mt-1">Unofficial. Official warnings: <a :href="BMKG_TSUNAMI" target="_blank" rel="noreferrer" class="relative text-foreground underline underline-offset-4 before:absolute before:-inset-2">BMKG</a></p>
       </div>
     </div>
     </ShrinkHeader>
 
-    <NuxtLink v-if="elsewhere" to="/tsunami" class="mb-6 flex min-h-14 items-center gap-3 bg-hot-solid px-5 font-semibold text-white lg:px-8" role="alert"><TriangleAlert class="size-5" aria-hidden="true" />BMKG tsunami warning now</NuxtLink>
+    <NuxtLink v-if="elsewhere" to="/tsunami" class="mb-6 flex min-h-14 items-center gap-3 bg-hot-solid px-5 font-semibold text-white lg:px-8" role="alert"><TriangleAlert class="size-5" aria-hidden="true" />BMKG tsunami warning</NuxtLink>
 
     <div v-if="!event" class="space-y-6 px-5 pb-8 lg:px-8">
       <WarningBlock v-if="warned" :headline="warned.tsunami!.headline" />
-      <p v-if="events && mine" class="t-caption" role="status">{{ unheard ? 'We cannot reach BMKG’s messages now.' : 'No coasts or heights yet.' }}</p>
+      <p v-if="events && mine" class="t-caption" role="status">{{ unheard ? 'BMKG messages unavailable' : 'No coasts or heights yet' }}</p>
       <p v-else-if="!events && !failure" class="t-caption" role="status">Loading…</p>
       <div v-else role="alert">
-        <h2 class="font-semibold">{{ events ? 'Tsunami not found' : 'The messages did not load' }}</h2>
-        <p class="t-caption mt-1">For anything urgent, <a :href="BMKG_TSUNAMI" class="text-foreground underline underline-offset-4">check BMKG</a>.</p>
+        <h2 class="font-semibold">{{ events ? 'Tsunami not found' : 'BMKG messages unavailable' }}</h2>
+        <p class="t-caption mt-1"><a :href="BMKG_TSUNAMI" class="text-foreground underline underline-offset-4">Check BMKG</a></p>
         <Button v-if="!events" class="mt-3" @click="retry">Try again</Button>
       </div>
     </div>
@@ -121,17 +121,17 @@ usePageHead(`/tsunami/${id}`, () => {
       <WarningBlock v-if="active" :headline="event.messages[0]!.headline" />
       <!-- a warning in force: which coasts and when, before any picture of the water -->
       <section v-if="active">
-        <h2 class="t-body mb-4 font-semibold">The warning</h2>
+        <h2 class="t-body mb-4 font-semibold">Warning messages</h2>
         <WarningSteps v-model="current" :steps="steps" />
       </section>
-      <MissingNote v-if="event.state === 'unknown'">{{ unheard ? 'We cannot reach BMKG’s messages now.' : 'No closing message from BMKG.' }}</MissingNote>
+      <MissingNote v-if="event.state === 'unknown'">{{ unheard ? 'BMKG messages unavailable' : 'No closing message from BMKG' }}</MissingNote>
       <EventWater v-model:pointed="pointed" :event="event" :gauges="gauges" :recorded="recording!" :unheard="unheard" @name="choose"><FrontControl v-if="front.available.value" :front="front" /></EventWater>
       <section v-if="gauges.length">
         <h2 class="t-body mb-2 font-semibold">Highest at each gauge</h2>
         <GaugeList v-model:pointed="pointed" :chosen="chosen" :gauges="gauges" :reported="reported" @choose="choose" />
       </section>
       <section v-if="!active">
-        <h2 class="t-body mb-4 font-semibold">The warning</h2>
+        <h2 class="t-body mb-4 font-semibold">Warning messages</h2>
         <WarningSteps v-model="current" :steps="steps" />
       </section>
       <SourceList :sources="front.available.value ? SOURCES : SOURCES.filter(s => s !== FRONT)" />

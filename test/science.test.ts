@@ -80,7 +80,9 @@ describe('revisions', () => {
     const { times, moved: move } = golden.updates[id]
     // The prototype wrote 5.35 as "5.3" while counting it as 5.4, and so said "Magnitude 5.3 → 5.3". Here both are 5.4.
     const fixed: Record<string, string> = { 'Magnitude 5.3 → 5.3': 'Magnitude 5.3 → 5.4', 'Magnitude 5.3 → 5.0, now measured as Mw(mB)': 'Magnitude 5.4 → 5.0, now measured as Mw(mB)' }
-    const expected = golden.updates[id].steps.map((s: { changes?: string[] }) => (s.changes ? { ...s, changes: s.changes.map(c => fixed[c] ?? c) } : s))
+    // the same steps, in the words of today
+    const reworded = (text: string) => text.replace('now measured', 'measured').replace('Now also', 'Also').replace('An analyst checked it', 'Checked by an analyst')
+    const expected = golden.updates[id].steps.map((s: { changes?: string[] }) => (s.changes ? { ...s, changes: s.changes.map(c => reworded(fixed[c] ?? c)) } : s))
     expect(points.map(p => p.t)).toEqual(times)
     expect(steps).toEqual(expected)
     expect(moved(placeOf(points[0]!)!, placeOf(points.at(-1)!)!)).toEqual({ km: move.km, direction: move.dir })

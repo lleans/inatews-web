@@ -36,16 +36,16 @@ describe('the one line about the difference', () => {
     expect(line('bmg2026yrvr')).toBe('')
   })
   it('gives both values, the analysis file first', () => {
-    expect(line('20261208080640')).toBe('BMKG’s two files differ: fault direction 109° vs 120°.')
-    expect(differenceLine(one, { ...one, mw: 5, depth: 16 })).toBe('BMKG’s two files differ: Mw 5.0 vs 5.2, depth 16 vs 10 km.')
+    expect(line('20261208080640')).toBe('BMKG’s two files differ: fault direction 109° vs 120°')
+    expect(differenceLine(one, { ...one, mw: 5, depth: 16 })).toBe('BMKG’s two files differ: Mw 5.0 vs 5.2, depth 16 vs 10 km')
   })
   it('names the movement when that is what changes', () => {
     const sideways: Focal = { ...one, np1: { strike: 100, dip: 90, rake: 0 }, np2: { strike: 190, dip: 90, rake: 180 } }
-    expect(differenceLine(sideways, one)).toBe('BMKG’s two files differ: movement thrust vs strike-slip.')
+    expect(differenceLine(sideways, one)).toBe('BMKG’s two files differ: movement thrust vs strike-slip')
   })
   it('pairs the planes before comparing, whatever their order', () => {
     const swapped: Focal = { ...one, np1: one.np2, np2: { ...one.np1, dip: 40 } }
-    expect(differenceLine(swapped, one)).toBe('BMKG’s two files differ: fault tilt 30° vs 40°.')
+    expect(differenceLine(swapped, one)).toBe('BMKG’s two files differ: fault tilt 30° vs 40°')
   })
 })
 
@@ -75,7 +75,7 @@ it('describes a plane in words', () => {
 })
 
 it('says in one short line whether a solution may still come', () => {
-  expect(noSolution(2.9, 0)).toBe('No fault solution from BMKG.')
-  expect(noSolution(5.2, 3600e3)).toBe('No fault solution from BMKG yet.')
-  expect(noSolution(5.2, 10 * 86400e3)).toBe('No fault solution from BMKG.')
+  expect(noSolution(2.9, 0)).toBe('No fault solution from BMKG')
+  expect(noSolution(5.2, 3600e3)).toBe('No fault solution from BMKG yet')
+  expect(noSolution(5.2, 10 * 86400e3)).toBe('No fault solution from BMKG')
 })

@@ -37,7 +37,7 @@ function point(e: PointerEvent) {
 </script>
 
 <template>
-  <div ref="holder" class="h-[140px] touch-pan-y" role="img" :aria-label="`When the waves reached ${rows.length} stations. The list below has the times.`" @pointermove="point" @pointerdown="point" @pointerleave="active = null">
+  <div ref="holder" class="h-[140px] touch-pan-y" role="img" :aria-label="`Wave arrival times at ${rows.length} stations, listed below`" @pointermove="point" @pointerdown="point" @pointerleave="active = null">
     <svg v-if="width" :width="width" height="140" class="block overflow-visible text-[13px]" aria-hidden="true">
       <g v-for="tick in ticks" :key="tick.s" class="fill-muted-foreground">
         <line :x1="x(tick.s)" :x2="x(tick.s)" y1="24" y2="112" class="stroke-border" />

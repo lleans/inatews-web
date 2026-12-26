@@ -32,8 +32,8 @@ async function notify(quake: Quake, another: boolean) {
   const [mag, place] = [`M${formatMag(quake.mag)}`, placeName(quake.place)]
   // a notification with the tag of an earlier one would replace it without a sound
   const [title, body, tag] = warned(quake)
-    ? ['BMKG tsunami warning', `${mag} ${place}. Unofficial: follow BMKG’s instructions.`, `tsunami-${quake.wibIds[0]}`]
-    : [`${mag} earthquake in your area`, `${place}. ${another ? 'BMKG has issued a tsunami warning. ' : ''}Unofficial: check BMKG for tsunami information.`, quake.id]
+    ? ['BMKG tsunami warning', `${mag} ${place}. Unofficial. Follow BMKG instructions.`, `tsunami-${quake.wibIds[0]}`]
+    : [`Area alert: ${mag} earthquake`, `${place}. ${another ? 'BMKG tsunami warning in force. ' : ''}Unofficial. Tsunami information: BMKG.`, quake.id]
   const options = { body, tag, icon: '/favicon.svg', data: `/quake/${quake.id}` }
   // Phones only show notifications through a service worker.
   const worker = await navigator.serviceWorker?.getRegistration()

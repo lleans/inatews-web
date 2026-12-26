@@ -19,8 +19,8 @@ const SHORT = ['< 0.5', '0.5–3', '> 3 m']
         <i class="h-2.5 rounded-[3px]" :class="on.height ? 'w-3.5' : 'w-2.5'" :style="{ background: on.height ? waterScale(step as 0 | 1 | 2) : waterFill(step as 0 | 1 | 2) }" /><span aria-hidden="true">{{ SHORT[step] }}</span><span class="sr-only">{{ text }}</span>
       </span>
     </p>
-    <p v-if="missing.length">{{ missing.includes('waiting') ? 'Waiting for BMKG’s map…' : 'BMKG’s map is not available here.' }}</p>
-    <p v-if="state.lines === 'shown'" class="flex items-center gap-2"><i class="h-px w-4 bg-foreground/70" aria-hidden="true" /><span>First wave, <span aria-hidden="true">≈</span> our calculation</span></p>
+    <p v-if="missing.length">{{ missing.includes('waiting') ? 'BMKG map not published yet' : 'BMKG map unavailable' }}</p>
+    <p v-if="state.lines === 'shown'" class="flex items-center gap-2"><i class="h-px w-4 bg-foreground/70" aria-hidden="true" /><span>First wave, <span aria-hidden="true">≈</span> calculated</span></p>
     <p v-if="!states.length"><span class="font-medium text-foreground">Chips</span> height at the gauge</p>
   </div>
 </template>

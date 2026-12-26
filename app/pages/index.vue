@@ -56,11 +56,10 @@ usePageHead('/', PAGES['/'])
     <div ref="body" class="min-h-[calc(var(--showing,0px)-5rem)] touch-pan-y">
     <LiveNotice v-if="phase === 'ready'" />
 
-    <div v-if="phase === 'loading'" class="p-6 text-sm text-muted-foreground" role="status">Loading the latest earthquakes…</div>
+    <div v-if="phase === 'loading'" class="p-6 text-sm text-muted-foreground" role="status">Loading…</div>
     <div v-else-if="phase === 'failed'" class="p-6" role="alert">
-      <h2 class="font-semibold">The list did not load</h2>
-      <p class="mt-1 text-sm text-muted-foreground">We keep trying.</p>
-      <p class="mt-3 text-sm">If you just felt shaking, <a :href="BMKG_TSUNAMI" class="underline underline-offset-4">go to BMKG directly</a>.</p>
+      <h2 class="font-semibold">Earthquakes unavailable</h2>
+      <p class="mt-1 text-sm"><a :href="BMKG_TSUNAMI" class="underline underline-offset-4">Check BMKG</a></p>
     </div>
 
     <template v-else>
@@ -82,16 +81,16 @@ usePageHead('/', PAGES['/'])
         </label>
       </div>
       <div v-if="filter === 'month'" class="flex items-center gap-2 px-4 pb-2 text-xs text-muted-foreground lg:px-5" role="status">
-        <template v-if="monthState === 'failed'">Older ones did not load.<Button variant="outline" @click="loadMonth">Try again</Button></template>
-        <template v-else-if="monthState === 'loading'">Loading 30 days…</template>
+        <template v-if="monthState === 'failed'">Older earthquakes unavailable<Button variant="outline" @click="loadMonth">Try again</Button></template>
+        <template v-else-if="monthState === 'loading'">Loading…</template>
         <template v-else>
-          <span>{{ !everySize ? 'M4.5 and up' : partSince ? `All sizes since ${partSince}, M4.5 and up before` : 'All sizes' }}</span>
+          <span>{{ !everySize ? 'M4.5+' : partSince ? `All sizes since ${partSince}, M4.5+ before` : 'All sizes' }}</span>
           <Button variant="outline" class="ml-auto h-9 px-3 text-xs lg:h-7" @click="everySize = !everySize">{{ everySize ? 'Only M4.5+' : 'Show all sizes' }}</Button>
         </template>
       </div>
       <QuakeList v-if="shown.length" v-model:limit="limit" :quakes="shown" />
       <p v-else class="px-6 py-8 text-center text-sm text-muted-foreground">
-        {{ search ? 'No match for that place.' : filter === 'day' ? 'None in the last 24 hours.' : filter === 'month' ? 'None to show.' : 'None in the last 7 days.' }}
+        {{ search ? 'No results' : filter === 'day' ? 'None in the last 24 hours' : filter === 'month' ? 'No earthquakes' : 'None in the last 7 days' }}
       </p>
     </template>
     </div>

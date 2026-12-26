@@ -35,7 +35,7 @@ watch(address, (now) => {
 })
 function pick(name: string) {
   const chosen = overview.presets.find(p => p.name === name)
-  if (chosen && (preset.value || !template.value.trim() || confirm('Replace your message with this one?'))) template.value = chosen.text
+  if (chosen && (preset.value || !template.value.trim() || confirm('Replace message?'))) template.value = chosen.text
 }
 
 const EVENTS: { id: WatchEvent, label: string }[] = [{ id: 'quake', label: 'Quake' }, { id: 'tsunami', label: 'Tsunami' }]
@@ -75,9 +75,9 @@ watch(result, (now) => { if (now?.ok) message.value = now.message })
     <div>
       <div class="mb-1.5 flex items-center justify-between gap-2">
         <span class="eyebrow">Message (JSON)</span>
-        <label class="t-caption flex items-center gap-1.5">Start from
+        <label class="t-caption flex items-center gap-1.5">Template
           <select class="h-9 rounded-full border border-border bg-card px-3 text-foreground lg:h-7" :value="preset" @change="pick(($event.target as HTMLSelectElement).value); ($event.target as HTMLSelectElement).value = preset">
-            <option value="" disabled>Your own</option>
+            <option value="" disabled>Custom</option>
             <option v-for="p in overview.presets" :key="p.name" :value="p.name">{{ p.name }}</option>
           </select>
         </label>
@@ -87,7 +87,7 @@ watch(result, (now) => { if (now?.ok) message.value = now.message })
     </div>
 
     <details class="group rounded-lg border border-border">
-      <summary class="flex h-11 items-center px-3 text-[13px] font-medium lg:h-9">Insert a value</summary>
+      <summary class="flex h-11 items-center px-3 text-[13px] font-medium lg:h-9">Insert value</summary>
       <ul class="max-h-64 overflow-y-auto border-t border-border p-1">
         <li v-for="v in names" :key="v.name">
           <button type="button" class="flex w-full items-baseline gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-foreground/5 lg:py-1" @click="editor!.insert(v.insert)">
@@ -99,13 +99,13 @@ watch(result, (now) => { if (now?.ok) message.value = now.message })
       <div class="t-caption space-y-1 border-t border-border p-3">
         <p>Conditions: <code class="text-foreground">{{ CONDITION }}</code></p>
         <p>Loops: <code class="text-foreground">{{ LOOP }}</code></p>
-        <p>After a value: <code class="text-foreground">| upper</code>, <code class="text-foreground">| lower</code>, <code class="text-foreground">| round</code>, <code class="text-foreground">| json</code></p>
+        <p>Filters: <code class="text-foreground">| upper</code>, <code class="text-foreground">| lower</code>, <code class="text-foreground">| round</code>, <code class="text-foreground">| json</code></p>
       </div>
     </details>
 
     <div>
       <div class="mb-1.5 flex items-center justify-between gap-2">
-        <span class="eyebrow">What is sent, with a recent quake</span>
+        <span class="eyebrow">Preview</span>
         <SegmentedSwitch v-model="event" :options="EVENTS" label="Example" />
       </div>
       <pre class="max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-muted/40 px-3 py-2 font-mono text-[12px] leading-5 [overflow-wrap:anywhere]" :class="mistake && 'opacity-50'">{{ message }}</pre>

@@ -27,8 +27,8 @@ const waiting = computed(() => rows.value.filter(r => r.state === 'loading').len
 
 function pin(row: Row, pending: boolean): StationPin {
   const seen = !row.trace
-    ? (pending ? 'Recording not loaded yet' : 'No recording loaded')
-    : row.state === 'clear' ? 'Recorded, shaking visible' : row.state === 'weak' ? 'Recorded, too weak to see' : 'Recording loaded'
+    ? (pending ? 'Loading' : 'No recording')
+    : row.state === 'clear' ? 'Recorded, shaking visible' : row.state === 'weak' ? 'Recorded, too weak to see' : 'Recorded'
   return { code: row.code, lat: row.lat, lon: row.lon, title: `${row.place} (${row.code})`, detail: seen, reach: reach(row.km, row.travel.p, false), recorded: Boolean(row.trace), tone: 'none' }
 }
 
@@ -54,7 +54,7 @@ const { activeStation } = showStations(pins)
     <section aria-label="Recordings">
       <LiveControls v-model:raw="raw" :view="view" :waiting="waiting" :total="rows.length" @follow="follow" />
       <TraceStack v-if="rows.length" v-model:active="activeStation" class="mt-2" :rows="rows" :view="view" :age="age" :first="first?.code" @retry="retry" />
-      <MissingNote v-else class="mt-2">No recording for this time.</MissingNote>
+      <MissingNote v-else class="mt-2">No recording for this time</MissingNote>
       <Button v-if="view.hasMore" variant="outline" class="mt-6" @click="showMore">Show more stations</Button>
     </section>
 

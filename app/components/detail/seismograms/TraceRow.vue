@@ -41,7 +41,7 @@ watch(pixelRatio, draw)
     <div :inert="covered">
       <canvas v-if="row.trace" ref="canvas" role="img" :aria-label="row.label" class="trace block h-28 w-full font-mono" />
       <div v-else class="t-caption flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl bg-muted/50 px-4 py-2 text-center">
-        <span>{{ slow && row.state === 'loading' ? 'Slow service, still waiting…' : row.waiting }}</span>
+        <span>{{ slow && row.state === 'loading' ? 'Slow response' : row.waiting }}</span>
         <Button v-if="row.state === 'error'" variant="outline" @click="$emit('retry')">Try again</Button>
       </div>
       <p class="t-caption mt-1 min-h-[1lh]">{{ caption }}</p>

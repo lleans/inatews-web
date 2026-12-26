@@ -42,7 +42,7 @@ const facts = computed(() => {
   <dl>
     <div v-for="fact in facts" :key="fact.name" class="flex min-h-14 items-center justify-between gap-4 border-t border-border">
       <dt>{{ fact.name }}</dt>
-      <dd class="text-foreground tabular-nums" :class="fact.ours && 'font-light'"><EstimateMark v-if="fact.ours" why="Our calculation from BMKG’s tensor." class="mr-1" />{{ fact.value }}</dd>
+      <dd class="text-foreground tabular-nums" :class="fact.ours && 'font-light'"><EstimateMark v-if="fact.ours" why="Calculated" class="mr-1" />{{ fact.value }}</dd>
     </div>
   </dl>
   <div v-if="main.tensor">

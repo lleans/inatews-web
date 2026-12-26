@@ -54,7 +54,7 @@ const pictures = computed(() => detail.images.flatMap(i => (PICTURES[i.kind] ? [
       </div>
       <MovementPicture :planes="main.planes" />
     </template>
-    <MissingNote v-else>{{ detail.incomplete ? 'The fault solution did not load.' : noSolution(detail.quake.mag, now - Date.parse(detail.quake.time)) }}</MissingNote>
+    <MissingNote v-else>{{ detail.incomplete ? 'Fault solution unavailable' : noSolution(detail.quake.mag, now - Date.parse(detail.quake.time)) }}</MissingNote>
     <div>
       <FoldOut v-if="differ" title="Compare the two solutions">
         <Comparison :focal="detail.focal!" :tensor="detail.tensor!" />
@@ -67,7 +67,7 @@ const pictures = computed(() => detail.images.flatMap(i => (PICTURES[i.kind] ? [
           <BmkgImage v-for="picture in pictures" :key="picture.url" :src="picture.url" :alt="picture.caption" :caption="picture.caption" ratio="1 / 1" />
         </div>
       </FoldOut>
-      <SourceList :sources="[{ what: 'Fault solution', from: 'BMKG' }, { what: 'Drawings, not to scale', from: 'ours' }]" />
+      <SourceList :sources="[{ what: 'Fault solution', from: 'BMKG' }, { what: 'Drawings', from: 'simplified, not to scale' }]" />
     </div>
   </div>
 </template>

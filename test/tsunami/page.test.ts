@@ -15,7 +15,7 @@ const october = events.find(e => e.id === '20251010085144')!
 const first = october.messages.at(-1)!
 const FIRST: TsunamiEvent = { ...october, state: 'active', messages: [first] }
 const SENT = Date.parse(first.sentAt!)
-const CUT = 'We cannot reach BMKG’s messages now.'
+const CUT = 'BMKG messages unavailable'
 
 let known: TsunamiEvent[]
 /** The list of tsunamis does not load. */
@@ -90,9 +90,9 @@ async function open() {
 
 describe('while BMKG cannot be reached, the page of a tsunami', () => {
   it.each<[string, string, () => void]>([
-    ['no gauge has reported', 'No gauge has reported yet.', () => {}],
-    ['no coast is named', 'No coasts or heights yet.', () => { known = [] }],
-    ['BMKG has not closed the warning', 'No closing message from BMKG.', () => { vi.setSystemTime(SENT + 25 * HOUR) }],
+    ['no gauge has reported', 'No gauge heights yet', () => {}],
+    ['no coast is named', 'No coasts or heights yet', () => { known = [] }],
+    ['BMKG has not closed the warning', 'No closing message from BMKG', () => { vi.setSystemTime(SENT + 25 * HOUR) }],
   ])('does not say that %s', async (_, claim, given) => {
     given()
     await open()
@@ -119,7 +119,7 @@ describe('while BMKG cannot be reached, the page of a tsunami', () => {
     for (const cut of [() => {}, ...Object.values(CUTS)]) {
       cut()
       await settle()
-      expect(page()).toContain('No gauge reported a height.')
+      expect(page()).toContain('No gauge heights reported')
       expect(page()).not.toContain(CUT)
     }
   })

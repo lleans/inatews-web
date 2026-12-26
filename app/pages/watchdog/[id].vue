@@ -11,7 +11,8 @@ import HookEditor from '~/components/watchdog/HookEditor.vue'
 import KeyGate from '~/components/watchdog/KeyGate.vue'
 import { showArea } from '~/composables/useMapOverlay'
 import { useWatchdog } from '~/composables/useWatchdog'
-import { NEAR_KM, type Area } from '~/lib/area'
+import { fromMag, NEAR_KM, type Area } from '~/lib/area'
+import { round1 } from '~/lib/format'
 import { newId, type WantedHook, type WatchEvent } from '~/lib/watchdog/api'
 
 const MAX_HOOKS = 3
@@ -38,7 +39,8 @@ const justSaved = useState('watchdog-just-saved', () => '')
 if (justSaved.value === id) done.value = { on: 'save', text: 'Saved' }
 justSaved.value = ''
 
-const early = computed(() => (overview.value?.early ? `BMKG’s first value counts from ${overview.value.early} below.` : ''))
+/** BMKG's first value of a quake counts from a little below the chosen minimum. */
+const early = computed(() => (draft.value && overview.value?.early ? `Preliminary values: ${fromMag(round1(draft.value.minMag - overview.value.early))}` : ''))
 
 const newHook = (): WantedHook => ({ id: newId(), address: '', template: overview.value!.presets[0]!.text })
 function begin() {
@@ -56,16 +58,16 @@ showArea(() => draft.value?.area ?? null)
 const dirty = computed(() => draft.value !== null && JSON.stringify(draft.value) !== clean.value)
 watch(dirty, (now) => { if (now) done.value = null })
 watch(event, () => { if (done.value?.on === 'test') done.value = null })
-onBeforeRouteLeave(() => !dirty.value || !unlocked.value || confirm('Leave without saving?'))
+onBeforeRouteLeave(() => !dirty.value || !unlocked.value || confirm('Discard changes?'))
 
 /** What still has to be filled in, said before the API has to refuse it. */
 const missing = computed(() => {
   const d = draft.value
   if (!d) return ''
-  if (!d.name.trim()) return 'Give it a name.'
-  if (!d.area) return 'Choose an area.'
+  if (!d.name.trim()) return 'Name required'
+  if (!d.area) return 'Area required'
   const without = d.hooks.findIndex(h => h.address !== undefined && !/^https:\/\//i.test(h.address))
-  return without < 0 ? '' : `Webhook ${without + 1} needs an address that starts with https://.`
+  return without < 0 ? '' : `Webhook ${without + 1}: https:// address required`
 })
 
 async function store() {
@@ -118,7 +120,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
       </header>
 
       <KeyGate v-if="!unlocked" />
-      <p v-else-if="overview && !draft" class="t-body">This alert does not exist any more.</p>
+      <p v-else-if="overview && !draft" class="t-body">Alert not found</p>
       <p v-else-if="!draft" class="t-caption" role="status">{{ problem || 'Loading…' }}</p>
 
       <form v-else class="space-y-6" @submit.prevent="store">
@@ -129,7 +131,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
 
         <div>
           <AreaPicker v-model:area="draft.area" v-model:min-mag="draft.minMag" v-model:drawing="drawing" :note="early" />
-          <p class="t-caption mt-2" role="status">{{ !draft.area ? 'No area yet.' : draft.area.kind === 'near' ? `Within ${NEAR_KM} km of ${draft.area.lat}, ${draft.area.lon}. It is outlined on the map.` : 'Inside the box on the map.' }}</p>
+          <p class="t-caption mt-2" role="status">{{ !draft.area ? 'No area selected' : draft.area.kind === 'near' ? `Within ${NEAR_KM} km of ${draft.area.lat}, ${draft.area.lon}` : 'Inside the box on the map' }}</p>
         </div>
 
         <section aria-labelledby="hooks-title">
@@ -140,7 +142,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
               class="h-11 rounded-full border border-border px-4 text-[13px] font-medium transition-colors aria-pressed:bg-foreground aria-pressed:text-background lg:h-9" @click="open = i"
             >{{ i + 1 }}</button>
             <Button v-if="draft.hooks.length < MAX_HOOKS" variant="outline" @click="addHook"><Plus />Add</Button>
-            <Tip v-if="draft.hooks.length > 1" text="Remove this webhook"><Button variant="ghost" size="icon" class="ml-auto" @click="dropHook"><Trash2 /></Button></Tip>
+            <Tip v-if="draft.hooks.length > 1" text="Remove webhook"><Button variant="ghost" size="icon" class="ml-auto" @click="dropHook"><Trash2 /></Button></Tip>
           </div>
           <HookEditor
             v-if="overview" :key="draft.hooks[open]!.id" v-model:address="draft.hooks[open]!.address" v-model:template="draft.hooks[open]!.template" v-model:event="event"

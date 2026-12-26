@@ -34,13 +34,13 @@ export async function askWatchdog<T>(key: string, method: string, path = '', bod
       signal: AbortSignal.timeout(40e3),
     })
   } catch {
-    throw new WatchdogError('unreachable', 'The service did not answer. Try again.')
+    throw new WatchdogError('unreachable', 'Service unavailable')
   }
   if (res.ok) return await res.json() as T
   const said = (await res.json().catch(() => null))?.error?.message as string | undefined
-  if (res.status === 401) throw new WatchdogError('key', 'This code is not right.')
-  if (res.status === 404) throw new WatchdogError('off', 'The service has no secret code yet. Set WATCHDOG_KEY in its settings.')
-  throw new WatchdogError('refused', said ?? `The service answered ${res.status}.`)
+  if (res.status === 401) throw new WatchdogError('key', 'Wrong code')
+  if (res.status === 404) throw new WatchdogError('off', 'No secret code set (WATCHDOG_KEY)')
+  throw new WatchdogError('refused', said ?? `Service error ${res.status}`)
 }
 
 /** Letters and digits, as the API asks for. */

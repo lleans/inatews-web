@@ -18,9 +18,9 @@ const { detail, own } = defineProps<{
 }>()
 
 const LINE = {
-  'ended': 'Tsunami warning ended, says',
+  'ended': 'Tsunami warning ended. Source:',
   'unknown': 'Tsunami warning not closed by',
-  'clear': 'No tsunami expected, says',
+  'clear': 'No tsunami expected. Source:',
   'silent': 'Tsunami not mentioned by',
   'no-alert': 'No tsunami message from',
 } as const
@@ -33,13 +33,13 @@ const state = computed(() => tsunamiState({ ...detail, quake: quake.value }, now
 const line = computed<[words: string, link: string] | null>(() => {
   const { kind } = state.value
   if (kind === 'active') return null
-  if (kind === 'clear' && warned.value) return ['No tsunami expected from this quake, says', 'BMKG']
+  if (kind === 'clear' && warned.value) return ['No tsunami expected from this quake. Source:', 'BMKG']
   if (kind === 'silent' || kind === 'no-alert') {
     if (warned.value) return null // beside a warning, "no message" would sound as if there were none
-    if (cut.value) return ['We cannot reach BMKG’s messages now.', 'Check BMKG']
+    if (cut.value) return ['BMKG messages unavailable.', 'Check BMKG']
     // until we hear BMKG and have the list, which knows of other quakes' warnings, silence says nothing
     if (phase.value !== 'ready' || connection.value !== 'live') return ['', 'Check BMKG']
-    if (isEarly(quake.value, now.value)) return ['No tsunami message so far from', 'BMKG']
+    if (isEarly(quake.value, now.value)) return ['No tsunami message yet from', 'BMKG']
   }
   return [LINE[kind], 'BMKG']
 })

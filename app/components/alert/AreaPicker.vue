@@ -41,7 +41,7 @@ function nearMe() {
     map.value?.moveTo(place, 5.5)
   }, () => {
     locating.value = false
-    problem.value = 'No location. Allow it, or draw a box.'
+    problem.value = 'Location blocked or unavailable'
   }, { timeout: 15e3, maximumAge: 600e3 })
 }
 
@@ -70,8 +70,8 @@ const useView = () => choose({ kind: 'box', ...map.value!.view() })
     <MagnitudeSlider v-model="minMag" :note="note" />
 
     <fieldset class="mt-4 grid gap-2">
-      <legend class="eyebrow mb-1.5">Where</legend>
-      <Button variant="outline" :disabled="locating" @click="nearMe"><LocateFixed />{{ locating ? 'Finding you…' : `Near me, within ${NEAR_KM} km` }}</Button>
+      <legend class="eyebrow mb-1.5">Area</legend>
+      <Button variant="outline" :disabled="locating" @click="nearMe"><LocateFixed />{{ locating ? 'Locating…' : `Current location, within ${NEAR_KM} km` }}</Button>
       <div class="grid grid-cols-2 gap-2">
         <Button variant="outline" :disabled="!map" @click="draw"><SquareDashedMousePointer />Draw a box</Button>
         <Button variant="outline" :disabled="!map" @click="useView"><ScanLine />Use this view</Button>
