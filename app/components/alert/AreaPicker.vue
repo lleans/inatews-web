@@ -9,7 +9,7 @@ import { useMapHandle } from '~/composables/useMapHandle'
 import { NEAR_KM, type Area } from '~/lib/area'
 import { onEscape } from '~/lib/escape'
 
-/** `note`: a few words about the magnitude. */
+/** `note`: a few words about the magnitude. The slot is for another limit, below it. */
 defineProps<{ note?: string }>()
 const area = defineModel<Area | null>('area', { required: true })
 const minMag = defineModel<number>('minMag', { required: true })
@@ -67,7 +67,10 @@ const useView = () => choose({ kind: 'box', ...map.value!.view() })
       </div>
     </Teleport>
 
-    <MagnitudeSlider v-model="minMag" :note="note" />
+    <div class="space-y-4">
+      <MagnitudeSlider v-model="minMag" :note="note" />
+      <slot />
+    </div>
 
     <fieldset class="mt-4 grid gap-2">
       <legend class="eyebrow mb-1.5">Area</legend>

@@ -8,19 +8,18 @@ import { mmiLabel, mmiTone } from './shaking'
 
 const NEAREST = 10
 
-/** BMKG places these 110 to 210 km from the town they are named after: Probolinggo, Cigeulis and Kasiguncu. Found by
-    comparing all 692 stations with GeoNames, 2026-12-23. The right places are not published. Distances and estimated
-    times from there are wrong, so none of them can be the first station or a nearest one. */
-export const MISPLACED = new Set(['RTJN', 'CGJI', 'PTSN'])
-export const MISPLACED_NOTE = 'Position uncertain'
+/** Said of a doubtful place, instead of its coordinates. */
+export const DOUBTFUL = 'Position uncertain'
+/** Where some of BMKG's stations stand, cited as https://www.isc.ac.uk/registries/citing.php asks. */
+export const ISC = { what: 'Some station positions', from: 'International Seismological Centre (2026), International Seismograph Station Registry (IR)', url: 'https://doi.org/10.31905/EL3FQQ40' }
 
 /** Stations with a measurement, and the nearest of those without; BMKG's hundreds of others are left out. */
 export const stationGroups = (rows: StationRow[]) => ({
   measured: rows.filter(r => r.measured),
-  expected: rows.filter(r => !r.measured && !MISPLACED.has(r.code)).slice(0, NEAREST),
+  expected: rows.filter(r => !r.measured && !r.doubtful).slice(0, NEAREST),
 })
 
-const earliest = (rows: StationRow[]) => rows.filter(r => !MISPLACED.has(r.code)).reduce<StationRow | undefined>((a, b) => (a && a.p <= b.p ? a : b), undefined)
+const earliest = (rows: StationRow[]) => rows.filter(r => !r.doubtful).reduce<StationRow | undefined>((a, b) => (a && a.p <= b.p ? a : b), undefined)
 /** Our estimates are good to about this many ms. */
 const TIE = 3000
 
@@ -62,7 +61,7 @@ export function arrivalNote(state: GfzState, young: boolean): string {
 const firstLabel = (r: StationRow, origin: number) => `${shortName(r)} · ${r.pSeen ? '' : '≈ '}${after(r.p, origin).slice(1)}`
 
 export const stationPins = (rows: StationRow[], origin: number, first?: StationRow): StationPin[] => rows.map(r => ({
-  code: r.code, lat: r.lat, lon: r.lon, title: `${shortName(r)} (${r.code})`,
+  code: r.code, lat: r.lat, lon: r.lon, elevation: r.elevation, doubtful: r.doubtful, title: `${shortName(r)} (${r.code})`,
   detail: r.mmi ? `MMI ${mmiLabel(r.mmi)} here`
     : r.pSeen ? `First wave recorded ${wibSeconds(r.p)} WIB` : `First wave ≈ ${wibClock(r.p)} WIB`,
   reach: reach(r.km, (r.p - origin) / 1000, r.pSeen),

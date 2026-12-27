@@ -21,7 +21,7 @@ export function verdictWords(v: Verdict): string {
   return 'Not enough data'
 }
 
-export type State = Verdict['state'] | 'loading' | 'error'
+export type State = Verdict['state'] | 'loading' | 'error' | 'none'
 
 /** How many of the stations we could judge show the quake. null while any may still change that. */
 export function clearCount(rows: { state: State }[]): { clear: number, of: number } | null {

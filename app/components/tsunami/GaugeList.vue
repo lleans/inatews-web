@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* What the gauges measured, highest first. Choosing one shows where it stands, and its recording, where there is one.
    BMKG gives a gauge's name, place, height and time, and nothing more. */
-import type { TsunamiGauge } from '~/types/api'
+import type { OpenGauge, TsunamiGauge } from '~/types/api'
 import { AudioWaveform } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import ListRow from '~/components/ListRow.vue'
@@ -14,7 +14,7 @@ import { openGaugeAt } from '~/lib/tsunami/gauges'
 import { waterFill } from '~/lib/tsunami/water'
 import { gaugeName } from '~/lib/tsunami/words'
 
-const { gauges, reported, chosen } = defineProps<{ gauges: TsunamiGauge[], reported: Set<string>, chosen: string | null }>()
+const { gauges, open, reported, chosen } = defineProps<{ gauges: TsunamiGauge[], open?: OpenGauge[], reported: Set<string>, chosen: string | null }>()
 const emit = defineEmits<{ choose: [key: string] }>()
 /** Here or on the map. */
 const pointed = defineModel<string | null>('pointed', { required: true })
@@ -23,7 +23,7 @@ function leave(key: string) {
 }
 
 const all = ref(false)
-const rows = computed(() => (all.value ? gauges : gauges.slice(0, 5)).map(g => ({ ...g, key: gaugeKey(g), title: gaugeName(g.name), open: openGaugeAt(g) })))
+const rows = computed(() => (all.value ? gauges : gauges.slice(0, 5)).map(g => ({ ...g, key: gaugeKey(g), title: gaugeName(g.name), open: openGaugeAt(g, open) })))
 const highest = computed(() => gauges[0]?.height || 1)
 </script>
 

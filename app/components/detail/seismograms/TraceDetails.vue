@@ -1,24 +1,24 @@
 <script setup lang="ts">
 /* Station by station as text, and whose recordings they are. */
+import type { Seismographs } from '~/types/api'
 import { computed } from 'vue'
-import { NETWORKS } from '~/lib/seismo/openStations'
-import { after } from '~/lib/stationList'
+import { stationCode } from '~/lib/stationHistory'
+import { after, ISC } from '~/lib/stationList'
 import EstimateMark from '~/components/EstimateMark.vue'
 import FoldOut from '../parts/FoldOut.vue'
 import SourceList from '../parts/SourceList.vue'
 import type { Row } from './useSeismograms'
 import { distance } from './words'
 
-const { rows, rolling } = defineProps<{ rows: Row[], rolling: boolean }>()
+const { rows, without, networks, rolling } = defineProps<{ rows: Row[], without: Row[], networks: Seismographs['networks'], rolling: boolean }>()
 
 const WAVES = [{ key: 'p', label: 'P' }, { key: 's', label: 'S' }] as const
 /** Each network asks to be credited, some by DOI. */
 const sources = computed(() => [
   { what: 'Recordings', from: 'EarthScope', url: 'https://service.earthscope.org' },
-  ...[...new Set(rows.map(r => r.net))].map((code) => {
-    const { name, by, doi } = NETWORKS[code]!
-    return { what: name, from: by, url: doi ? `https://doi.org/${doi}` : `https://www.fdsn.org/networks/detail/${code}/` }
-  }),
+  ...Object.entries(networks).filter(([code]) => rows.some(r => r.code.startsWith(`${code}.`))).map(([code, { name, doi }]) => (
+    { what: `Network ${code}`, from: name, url: doi ? `https://doi.org/${doi}` : `https://www.fdsn.org/networks/detail/${code}/` })),
+  ...(without.some(r => stationCode(r.code)) ? [ISC] : []),
 ])
 </script>
 

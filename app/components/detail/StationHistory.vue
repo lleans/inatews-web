@@ -2,7 +2,7 @@
 /* Where one station stands, and how strongly it has shaken in past earthquakes. Shown in place of the tab the reader
    came from. */
 import { ArrowLeft, ChevronRight } from '@lucide/vue'
-import type { HistoryQuake } from '~/types/api'
+import type { HistoryQuake, Station } from '~/types/api'
 import { computed, inject, ref } from 'vue'
 import { NuxtLink } from '#components'
 import ListRow from '~/components/ListRow.vue'
@@ -16,7 +16,7 @@ import { placeLang, placeName } from '~/lib/places'
 import { formatGal, mmiLabel } from '~/lib/shaking'
 import { showOpenStation, useMapOverlay } from '~/composables/useMapOverlay'
 import { basis, strongestGal, strongestMmi } from '~/lib/stationHistory'
-import { formatKm, MISPLACED, MISPLACED_NOTE, shortName } from '~/lib/stationList'
+import { DOUBTFUL, formatKm, shortName } from '~/lib/stationList'
 import FigureRow from './parts/FigureRow.vue'
 import HistoryChart from './parts/HistoryChart.vue'
 import KeyFigure from './parts/KeyFigure.vue'
@@ -35,11 +35,11 @@ const { history, failed, past } = useStationHistory()
 loadStationHistory()
 /** From its history; a station without one is still among the tab's pins. */
 const { stations } = useMapOverlay()
-const station = computed(() => {
+const station = computed<Omit<Station, 'code'> | null>(() => {
   const known = history.value?.stations[code]
   if (known) return known
   const pin = stations.value?.find(s => s.code === code)
-  return pin ? { name: pin.title.replace(` (${code})`, ''), lat: pin.lat, lon: pin.lon } : null
+  return pin ? { ...pin, name: pin.title.replace(` (${code})`, '') } : null
 })
 showOpenStation(() => (station.value ? { code, name: shortName(station.value), lat: station.value.lat, lon: station.value.lon } : null))
 
@@ -60,9 +60,9 @@ const gal = computed(() => strongestGal(readings.value))
       <button type="button" class="t-caption -ml-2 flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:text-foreground" @click="emit('back')">
         <ArrowLeft class="size-4" aria-hidden="true" />{{ from }}
       </button>
-      <PlaceHeading large :at="MISPLACED.has(code) ? null : station">
+      <PlaceHeading large :at="station?.doubtful ? null : station">
         <span lang="id">{{ station?.name ?? 'Station' }}</span> <span class="font-normal text-muted-foreground">{{ code }}</span>
-        <template v-if="MISPLACED.has(code)" #description><p>{{ MISPLACED_NOTE }}</p></template>
+        <template v-if="station?.doubtful" #description><p>{{ DOUBTFUL }}</p></template>
       </PlaceHeading>
     </div>
 

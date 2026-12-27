@@ -12,7 +12,7 @@ import { Button } from '~/components/ui/button'
 import { showStations, type StationPin } from '~/composables/useMapOverlay'
 import { stationRows } from '~/lib/arrivals'
 import { wibSeconds } from '~/lib/format'
-import { after, arrivalNote, firstRecorded, firstStation, formatKm, keepIfSame, shortName, stationGroups, stationPins, type GfzState } from '~/lib/stationList'
+import { after, arrivalNote, firstRecorded, firstStation, formatKm, ISC, keepIfSame, shortName, stationGroups, stationPins, type GfzState } from '~/lib/stationList'
 import SourceList from '~/components/detail/parts/SourceList.vue'
 import StationTable from './stations/StationTable.vue'
 import { useStationData } from './stations/useStationData'
@@ -45,6 +45,7 @@ const gfz = computed<GfzState>(() => {
 })
 const sources = computed(() => [
   { what: 'Stations and shaking', from: 'BMKG' },
+  ISC,
   ...(arrivals.value?.gfzId && timed.value ? [{ what: 'Arrival times', from: 'GFZ GEOFON', url: `https://geofon.gfz.de/eqinfo/event.php?id=${encodeURIComponent(arrivals.value.gfzId)}` }] : []),
   { what: 'Times marked ≈', from: 'estimated (IASP91)' },
 ])

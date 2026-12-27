@@ -41,7 +41,7 @@ useIntersectionObserver(useTemplateRef('strip'), (seen) => {
     <!-- the height of a trace, so nothing below it moves -->
     <div ref="strip" class="grid transition-[grid-template-rows,opacity] duration-300" :class="none ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr]'">
       <div class="min-h-0 overflow-hidden">
-        <div class="min-h-60 pt-4"><Seismograph v-if="wanted && !none" :quake="detail.quake" :paused="!visible" @none="none = true" /></div>
+        <div class="min-h-60 pt-4"><Seismograph v-if="wanted && !none" :detail="detail" :paused="!visible" @none="none = true" /></div>
       </div>
     </div>
   </div>

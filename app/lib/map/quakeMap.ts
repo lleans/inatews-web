@@ -64,7 +64,8 @@ export async function createQuakeMap(container: HTMLElement, theme: Theme, paddi
 
   /* ----- pointing at things ----- */
 
-  const popup = () => new Popup({ closeButton: false, closeOnClick: false, offset: 12, className: 'map-note', maxWidth: '260px', padding })
+  // it tells of what is pointed at, also in a list beside the map, so the keyboard's focus stays there
+  const popup = () => new Popup({ closeButton: false, closeOnClick: false, focusAfterOpen: false, offset: 12, className: 'map-note', maxWidth: '260px', padding })
   const note = popup()
   function showNote(at: LatLon, title: string, lines: string[], on = note) {
     const box = document.createElement('div')

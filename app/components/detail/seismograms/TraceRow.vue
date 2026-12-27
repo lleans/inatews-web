@@ -1,9 +1,10 @@
 <script setup lang="ts">
-/* One station. The box has the same height before and after its recording arrives. */
+/* One station. The box has the same height before and after its recording arrives. One without a recording has no box. */
 import { useDevicePixelRatio, useMutationObserver, useResizeObserver, useTimeout } from '@vueuse/core'
 import { computed, useTemplateRef, watch, watchPostEffect } from 'vue'
 import PlaceHeading from '~/components/PlaceHeading.vue'
 import { Button } from '~/components/ui/button'
+import { stationCode } from '~/lib/stationHistory'
 import { drawTrace } from './draw'
 import type { Row } from './useSeismograms'
 import { distance } from './words'
@@ -31,14 +32,15 @@ watch(pixelRatio, draw)
 
 <template>
   <div class="space-y-3" @pointerenter="$emit('point')" @pointerleave="$emit('leave')">
-    <PlaceHeading as="h3" :source="row.source" source-tip="Open this recording at EarthScope" :at="row">
+    <PlaceHeading as="h3" :source="row.source" source-tip="Open this recording at EarthScope" :at="row.state === 'none' ? null : row">
       <span v-if="covered" class="block truncate">{{ row.place }}</span>
       <button v-else type="button" class="relative flex max-w-full before:absolute before:-bottom-1 before:-left-2 before:-top-5 before:right-0" @focus.stop="$emit('point')" @blur="$emit('leave')" @click="$emit('point')">
-        <span class="relative truncate" :title="row.place">{{ row.place }}</span>
+        <span class="relative truncate" :title="row.place" :lang="stationCode(row.code) ? 'id' : undefined">{{ row.place }}</span>
       </button>
+      <template v-if="row.state === 'none'" #description>{{ row.words }}</template>
       <template #end>{{ distance(row.km) }}</template>
     </PlaceHeading>
-    <div :inert="covered">
+    <div v-if="row.state !== 'none'" :inert="covered">
       <canvas v-if="row.trace" ref="canvas" role="img" :aria-label="row.label" class="trace block h-28 w-full font-mono" />
       <div v-else class="t-caption flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl bg-muted/50 px-4 py-2 text-center">
         <span>{{ slow && row.state === 'loading' ? 'Slow response' : row.waiting }}</span>

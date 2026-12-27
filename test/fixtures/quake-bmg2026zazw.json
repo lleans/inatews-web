@@ -24,5 +24,198 @@
  "focal": null,
  "tensor": null,
  "images": [],
- "narrativeHtml": null
+ "narrativeHtml": null,
+ "seismographs": {
+  "stations": [
+   {
+    "code": "DBNFM",
+    "name": "Donggo Bima Nusa Tenggara Barat",
+    "lat": -8.424,
+    "lon": 118.595,
+    "publicData": false
+   },
+   {
+    "code": "WBNI",
+    "name": "Wera, Bima",
+    "lat": -8.303,
+    "lon": 118.887,
+    "publicData": false
+   },
+   {
+    "code": "DBNI",
+    "name": "Dompu Bima Nusa Tenggara Barat",
+    "lat": -8.5019,
+    "lon": 118.3121,
+    "publicData": false
+   },
+   {
+    "code": "II.KAPI",
+    "name": "Kappang, Sulawesi, Indonesia",
+    "lat": -5.0142,
+    "lon": 119.7517,
+    "elevation": 300.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "S1.AUBRM",
+    "name": "Broome Senior High School",
+    "lat": -17.9565,
+    "lon": 122.2321,
+    "elevation": 20.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.FITZ",
+    "name": "Fitzroy Crossing",
+    "lat": -18.0982,
+    "lon": 125.6403,
+    "elevation": 110.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.SBM",
+    "name": "Sibu",
+    "lat": 2.4529,
+    "lon": 112.214,
+    "elevation": 237.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.KNRA",
+    "name": "Kununurra, WA",
+    "lat": -15.6769,
+    "lon": 128.7628,
+    "elevation": 126.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "MY.KSM",
+    "name": "Kuching",
+    "lat": 1.4733,
+    "lon": 110.3083,
+    "elevation": 66.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "S1.AUKAR",
+    "name": "St Luke's College",
+    "lat": -20.752,
+    "lon": 116.8178,
+    "elevation": 45.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "S1.AUDHS",
+    "name": "Darwin High School",
+    "lat": -12.44,
+    "lon": 130.833,
+    "elevation": 26.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.XMI",
+    "name": "Christmas Island Airport",
+    "lat": -10.4501,
+    "lon": 105.6884,
+    "elevation": 252.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.MTN",
+    "name": "Manton Dam, Northern Territory",
+    "lat": -12.8436,
+    "lon": 131.1327,
+    "elevation": 137.4,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.PSAC1",
+    "name": "Pilbara Seismic Array Element C1",
+    "lat": -21.5337,
+    "lon": 119.8093,
+    "elevation": 303.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.KDU",
+    "name": "Kakadu, NT",
+    "lat": -12.6869,
+    "lon": 132.4727,
+    "elevation": 46.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "S1.AUKAT",
+    "name": "Katherine High School",
+    "lat": -14.4624,
+    "lon": 132.2829,
+    "elevation": 122.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.GIRL",
+    "name": "Giralia, WA",
+    "lat": -22.643,
+    "lon": 114.234,
+    "elevation": 111.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "IU.DAV",
+    "name": "Davao, Philippines",
+    "lat": 7.0697,
+    "lon": 125.5791,
+    "elevation": 151.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "MS.UBIN",
+    "name": "Ubin",
+    "lat": 1.4179,
+    "lon": 103.9538,
+    "elevation": 26.0,
+    "publicData": true,
+    "location": ""
+   }
+  ],
+  "networks": {
+   "AU": {
+    "name": "Australian National Seismograph Network",
+    "doi": "10.26186/144675"
+   },
+   "II": {
+    "name": "Global Seismograph Network - II",
+    "doi": "10.7914/SN/II"
+   },
+   "IU": {
+    "name": "Global Seismograph Network (GSN - IRIS/USGS)",
+    "doi": "10.7914/SN/IU"
+   },
+   "MS": {
+    "name": "Singapore Seismological Network"
+   },
+   "MY": {
+    "name": "Malaysian National Seismic Network"
+   },
+   "S1": {
+    "name": "Australian Seismometers in Schools",
+    "doi": "10.7914/SN/S1"
+   }
+  }
+ }
 }

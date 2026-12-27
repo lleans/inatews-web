@@ -125,10 +125,10 @@ usePageHead(`/tsunami/${id}`, () => {
         <WarningSteps v-model="current" :steps="steps" />
       </section>
       <MissingNote v-if="event.state === 'unknown'">{{ unheard ? 'BMKG messages unavailable' : 'No closing message from BMKG' }}</MissingNote>
-      <EventWater v-model:pointed="pointed" :event="event" :gauges="gauges" :recorded="recording!" :unheard="unheard" @name="choose"><FrontControl v-if="front.available.value" :front="front" /></EventWater>
+      <EventWater v-model:pointed="pointed" :event="event" :gauges="gauges" :recorded="recording" :unheard="unheard" @name="choose"><FrontControl v-if="front.available.value" :front="front" /></EventWater>
       <section v-if="gauges.length">
         <h2 class="t-body mb-2 font-semibold">Highest at each gauge</h2>
-        <GaugeList v-model:pointed="pointed" :chosen="chosen" :gauges="gauges" :reported="reported" @choose="choose" />
+        <GaugeList v-model:pointed="pointed" :chosen="chosen" :gauges="gauges" :open="event.openGauges" :reported="reported" @choose="choose" />
       </section>
       <section v-if="!active">
         <h2 class="t-body mb-4 font-semibold">Warning messages</h2>

@@ -1,13 +1,13 @@
 /* Which stations are shown, what is asked for them, and the live follow mode. No Vue, no DOM. */
 
-import { STATIONS, type OpenStation } from '~/lib/seismo/openStations'
+import type { Seismograph } from '~/types/api'
 import { chooseBand, leadSeconds, type Band } from '~/lib/seismo/signal'
 import { arrivalTimes, TABLE_END, type Arrival } from '~/lib/seismo/travelTimes'
 import { fetchRecords, recordEnd, SETTLED, type Records } from '~/lib/seismo/waveforms'
 import { haversine } from '~/lib/geo'
 
 const MORE = 3
-const MOST = 16 // stations offered for one quake
+const WITHOUT = 3 // stations without a recording, at most
 export const BEFORE = 60e3 // drawn before the origin time
 const RECENT = 15 * 60e3 // quakes younger than this can be followed live
 const ROLLING = 600e3 // width of "live now"
@@ -31,8 +31,8 @@ export interface Recording {
 }
 
 interface Placed { km: number, band: Band, travel: Arrival, p: number, s: number }
-interface Row extends Placed { station: OpenStation, data: { quake?: Recording, live?: Recording } }
-export interface Shown extends Placed { station: OpenStation, recording: Recording | null }
+interface Row extends Placed { station: Seismograph, data: { quake?: Recording, live?: Recording } }
+export interface Shown extends Placed { station: Seismograph, recording: Recording | null }
 
 export interface Snapshot {
   live: boolean
@@ -47,32 +47,31 @@ export interface Snapshot {
   from: number
   to: number
   shown: Shown[]
-  /** Passed over: the service has nothing for this time. */
-  empty: Shown[]
+  /** Nearer than all of these, but without a recording: none is public, or the service has nothing for this time. */
+  without: Shown[]
   hasMore: boolean
 }
 
 /** Quakes whose reader switched live off, so a new visit leaves it off. */
 const switchedOff = new Set<string>()
 
-function place(station: OpenStation, quake: Source): Placed {
+function place(station: Seismograph, quake: Source): Placed {
   const km = haversine(quake, station)
   const travel = arrivalTimes(station.code, km, quake.depth)
   const origin = Date.parse(quake.time)
   return { km, travel, band: chooseBand(quake.mag, km), p: origin + travel.p * 1000, s: origin + travel.s * 1000 }
 }
 
-/** The stations nearest to the quake, as far away as we can say when its waves got there. */
-const nearest = (quake: Source) => STATIONS
-  .map(station => ({ station, ...place(station, quake) }))
+/** Nearest first, as far away as we can say when the waves got there. Those in `held` keep their recordings. */
+const nearest = (stations: Seismograph[], quake: Source, held: Row[] = []): Row[] => stations
+  .map(station => ({ station, ...place(station, quake), data: held.find(row => row.station.code === station.code)?.data ?? {} }))
   .filter(({ km }) => km <= TABLE_END)
   .sort((a, b) => a.km - b.km)
-  .slice(0, MOST)
 
-export function createRecorder(source: Source, onChange: () => void, count: number) {
+export function createRecorder(source: Source, stations: Seismograph[], onChange: () => void, count: number) {
   let quake = source
   let origin = Date.parse(quake.time)
-  let rows: Row[] = nearest(quake).map(row => ({ ...row, data: {} }))
+  let rows = nearest(stations, quake)
 
   let dead = false
   let hidden = false
@@ -87,16 +86,11 @@ export function createRecorder(source: Source, onChange: () => void, count: numb
   const rolling = () => live && !isRecent()
   const mode = () => (rolling() ? 'live' : 'quake')
 
-  /** The nearest stations, skipping those that turned out to have nothing for this time. */
+  /** The nearest stations with a recording, as far as is known yet, and those without one that are nearer still. */
   function choose() {
-    const shown: Row[] = []
-    const empty: Row[] = []
-    for (const row of rows) {
-      if (shown.length >= count) break
-      const list = row.data[mode()]?.status === 'nodata' ? empty : shown
-      list.push(row)
-    }
-    return { shown, empty }
+    const open = rows.filter(row => row.station.publicData && row.data[mode()]?.status !== 'nodata')
+    const nearer = rows.slice(0, open[0] && rows.indexOf(open[0]))
+    return { shown: open.slice(0, count), without: nearer.slice(0, WITHOUT), hasMore: open.length > count }
   }
 
   /** Long enough for the S wave and some of its tail at the farthest station shown, and for the shaking of a big quake. */
@@ -216,12 +210,11 @@ export function createRecorder(source: Source, onChange: () => void, count: numb
       else switchedOff.add(quake.id)
       setLive(on)
     },
-    /** BMKG revised the quake: keep what is already held, ask for the rest. */
-    update(next: Source) {
+    /** BMKG revised the quake, or other stations are the nearest: keep what is already held, ask for the rest. */
+    update(next: Source, stations: Seismograph[]) {
       quake = next
       origin = Date.parse(quake.time)
-      const held = new Map(rows.map(row => [row.station, row.data]))
-      rows = nearest(quake).map(row => ({ ...row, data: held.get(row.station) ?? {} }))
+      rows = nearest(stations, quake, rows)
       pump()
     },
     setHidden(next: boolean) {
@@ -246,15 +239,15 @@ export function createRecorder(source: Source, onChange: () => void, count: numb
       stopRequests()
     },
     snapshot(): Snapshot {
-      const { shown, empty } = choose()
+      const { shown, without, hasMore } = choose()
       const view = frame(shown)
       const copy = ({ data, ...row }: Row): Shown => ({ ...row, recording: data[mode()] ? { ...data[mode()]! } : null })
       return {
         live, rolling: rolling(), stopped, hidden, origin, now, ...view,
         recent: Date.now() - origin < RECENT,
         shown: shown.map(copy),
-        empty: empty.map(copy),
-        hasMore: shown.length + empty.length < rows.length,
+        without: without.map(copy),
+        hasMore,
       }
     },
   }

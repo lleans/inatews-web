@@ -1004,6 +1004,19 @@
      ],
      "gauges": []
     }
+   ],
+   "openGauges": [
+    {
+     "code": "lemba",
+     "name": "Lembar",
+     "lat": -8.731,
+     "lon": 116.072,
+     "sensors": [
+      "rad",
+      "prs",
+      "ras"
+     ]
+    }
    ]
   },
   {
@@ -2009,6 +2022,39 @@
      ],
      "gauges": []
     }
+   ],
+   "openGauges": [
+    {
+     "code": "davo",
+     "name": "Davao PH",
+     "lat": 7.154,
+     "lon": 125.663,
+     "sensors": [
+      "rad",
+      "prs",
+      "ra2"
+     ]
+    },
+    {
+     "code": "TBSSI",
+     "name": "Talengen Tourism Pier, North Sulawesi",
+     "lat": 3.59,
+     "lon": 125.567,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "bitu",
+     "name": "Bitung",
+     "lat": 1.439,
+     "lon": 125.19,
+     "sensors": [
+      "rad",
+      "prs",
+      "ras"
+     ]
+    }
    ]
   },
   {
@@ -2462,6 +2508,28 @@
      ],
      "gauges": []
     }
+   ],
+   "openGauges": [
+    {
+     "code": "bitu",
+     "name": "Bitung",
+     "lat": 1.439,
+     "lon": 125.19,
+     "sensors": [
+      "rad",
+      "prs",
+      "ras"
+     ]
+    },
+    {
+     "code": "KMMSI",
+     "name": "Port of Kema Fishing, North Sulawesi",
+     "lat": 1.358,
+     "lon": 125.077,
+     "sensors": [
+      "rad"
+     ]
+    }
    ]
   },
   {
@@ -2835,6 +2903,46 @@
       }
      ],
      "gauges": []
+    }
+   ],
+   "openGauges": [
+    {
+     "code": "davo",
+     "name": "Davao PH",
+     "lat": 7.154,
+     "lon": 125.663,
+     "sensors": [
+      "rad",
+      "prs",
+      "ra2"
+     ]
+    },
+    {
+     "code": "BETSI",
+     "name": "Port of Beo, North Sulawesi",
+     "lat": 4.23,
+     "lon": 126.788,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "TBSSI",
+     "name": "Talengen Tourism Pier, North Sulawesi",
+     "lat": 3.59,
+     "lon": 125.567,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "MRTMI",
+     "name": "Port of Bere-Bere, North Maluku",
+     "lat": 2.389,
+     "lon": 128.667,
+     "sensors": [
+      "rad"
+     ]
     }
    ]
   },
@@ -3837,6 +3945,131 @@
        "height": 0.1,
        "at": "2025-07-30T00:00:00.000Z"
       }
+     ]
+    }
+   ],
+   "openGauges": [
+    {
+     "code": "petr",
+     "name": "Petropavlovsk",
+     "lat": 53.017,
+     "lon": 158.65,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "nksk",
+     "name": "Nikol'skoe",
+     "lat": 55.2,
+     "lon": 166.02,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "hana",
+     "name": "Hanasaki",
+     "lat": 43.28,
+     "lon": 145.57,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "kush",
+     "name": "Kushiro",
+     "lat": 42.98,
+     "lon": 144.37,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "ofun",
+     "name": "Ofunato",
+     "lat": 39.02,
+     "lon": 141.75,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "chij",
+     "name": "Chichijima",
+     "lat": 27.09,
+     "lon": 142.19,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "saip",
+     "name": "Saipan",
+     "lat": 15.227,
+     "lon": 145.742,
+     "sensors": [
+      "rad",
+      "prs",
+      "ra2"
+     ]
+    },
+    {
+     "code": "hanl",
+     "name": "Hanalei, HI",
+     "lat": 22.213,
+     "lon": -159.498,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "halei",
+     "name": "Haleiwa Hbr",
+     "lat": 21.593,
+     "lon": -158.106,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "lega",
+     "name": "Legaspi",
+     "lat": 13.146,
+     "lon": 123.758,
+     "sensors": [
+      "rad",
+      "prs",
+      "ra2"
+     ]
+    },
+    {
+     "code": "lomb",
+     "name": "Lombrum Manus Is PG",
+     "lat": -2.042,
+     "lon": 147.374,
+     "sensors": [
+      "aqu"
+     ]
+    },
+    {
+     "code": "SRMPI",
+     "name": "Port of Sarmi, Papua",
+     "lat": -1.858,
+     "lon": 138.753,
+     "sensors": [
+      "rad"
+     ]
+    },
+    {
+     "code": "bitu",
+     "name": "Bitung",
+     "lat": 1.439,
+     "lon": 125.19,
+     "sensors": [
+      "rad",
+      "prs",
+      "ras"
      ]
     }
    ]

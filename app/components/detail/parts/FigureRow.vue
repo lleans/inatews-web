@@ -24,5 +24,5 @@ useMutationObserver(row, fit, { childList: true, characterData: true, subtree: t
 </script>
 
 <template>
-  <dl ref="row" class="flex justify-between gap-4 lg:justify-start lg:gap-12"><slot /></dl>
+  <dl ref="row" class="flex justify-between gap-4 lg:justify-start lg:gap-8"><slot /></dl>
 </template>

@@ -1,18 +1,18 @@
 <script setup lang="ts">
 /* One trace: live while the quake is recent, else its recording. */
-import type { Quake } from '~/types/api'
+import type { QuakeDetail } from '~/types/api'
 import { ChevronRight } from '@lucide/vue'
 import { useNow } from '@vueuse/core'
 import { computed, watch } from 'vue'
 import TraceRow from '~/components/detail/seismograms/TraceRow.vue'
 import { useSeismograms } from '~/components/detail/seismograms/useSeismograms'
 
-const { quake, paused } = defineProps<{ quake: Quake, paused: boolean }>()
+const { detail, paused } = defineProps<{ detail: QuakeDetail, paused: boolean }>()
 const emit = defineEmits<{ none: [] }>()
 
 /** Older than this, the newest data is no longer called live. */
 const FRESH = 120e3
-const { view, rows } = useSeismograms(() => quake, 1, () => paused)
+const { view, rows } = useSeismograms(() => detail, 1, () => paused)
 const row = computed(() => rows.value[0])
 watch(row, now => (!now || now.state === 'error') && emit('none'), { immediate: true })
 const now = useNow({ interval: 5000 })

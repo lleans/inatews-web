@@ -60,6 +60,8 @@ export interface QuakeDetail {
   tensor: MomentTensor | null;
   images: DetailImage[];        // only files that exist
   narrativeHtml: string | null; // BMKG HTML, sanitised by the API to a small allowlist
+  /** Without any stations until the service has read its lists, minutes after its first start. */
+  seismographs?: Seismographs;
   /** Only present when some BMKG file could not be fetched: a null or empty part may then be our failure, not a gap
       in what BMKG published. Ask again after a few seconds. */
   incomplete?: true;
@@ -99,6 +101,20 @@ export interface DetailImage {
   url: string; // straight to BMKG's bucket, never through this API
 }
 
+/** The 16 nearest with public recordings and the 3 nearest without, 25 km or more apart and at most 5,560 km away. */
+export interface Seismographs {
+  stations: Seismograph[]; // nearest first
+  networks: Record<string, { name: string; doi?: string }>; // of those with public recordings, by the "II" of "II.KAPI"
+}
+/** How high a station stands, in metres, as its network publishes it. */
+export interface Elevated { elevation?: number }
+export interface Seismograph extends Elevated {
+  code: string; // "II.KAPI", or "RNFM" for one of BMKG's
+  name: string; lat: number; lon: number;
+  /** Whether EarthScope hands out its recordings, and from which `location` ("" when it has none), channel BHZ. */
+  publicData: boolean; location?: string;
+}
+
 /** GET /v1/quakes/{id}/arrivals  Separate because GFZ can take several seconds. */
 export interface Arrivals {
   /** found: picks below. none: GFZ has nothing (yet). skipped: too small for GFZ. error: GFZ did not answer. */
@@ -107,9 +123,9 @@ export interface Arrivals {
   picks: { code: string; p: string | null; s: string | null; manual: boolean }[]; // BMKG/GEOFON stations only
 }
 
-/** GET /v1/stations  BMKG's 411 stations. 34 are 10 to 380 km off in BMKG's file and are given at corrected positions:
-    BBJI, BNDI and PLAI from GFZ, 31 from BMKG's own reviewed station lists. */
-export interface Station { code: string; name: string; lat: number; lon: number }
+/** GET /v1/stations  BMKG's stations, each where the newest of its sources puts it. `doubtful`: probably not there, as
+    the town in its name is far away. Distances and times from there are wrong, so it is never the first or a nearest one. */
+export interface Station extends Elevated { code: string; name: string; lat: number; lon: number; doubtful?: true }
 export interface StationList { stations: Station[] }
 
 /** GET /v1/station-history  How strongly each station has shaken before, for every station in one answer.
@@ -118,7 +134,7 @@ export interface StationHistory {
   generatedAt: string;
   quakes: HistoryQuake[]; // one entry per real quake, newest first, however many alert ids it had
   /** Keyed by station code. Includes stations that are not in /v1/stations. */
-  stations: Record<string, { name: string; lat: number; lon: number; readings: HistoryReading[] }>;
+  stations: Record<string, Omit<Station, 'code'> & { readings: HistoryReading[] }>;
 }
 export interface HistoryQuake {
   id: string; time: string; mag: number | null; depth: number | null; place: string; placeLang: 'en' | 'id';
@@ -144,7 +160,12 @@ export interface TsunamiEvent {
   time: string; lat: number; lon: number; depth: number | null; mag: number | null;
   place: string; placeLang: 'en' | 'id';
   messages: TsunamiMessage[]; // newest first
+  /** Those within 3 km of a gauge in the messages, and the one nearest to the earthquake, which comes first.
+      None until the service has read its list. */
+  openGauges?: OpenGauge[];
 }
+/** A tide gauge whose readings IOC hands out under this `code`. `sensors`: the best kind first. */
+export interface OpenGauge { code: string; name: string; lat: number; lon: number; sensors: string[] }
 export interface TsunamiMessage {
   wibId: WibId;
   /** "PD-1" first warning, "PD-2" update, "PD-3.x" seen at gauges, "PD-4" ended. As published. */
@@ -163,7 +184,12 @@ export interface TsunamiZone { province: string; district: string; level: 'awas'
 export interface TsunamiGauge { name: string; lat: number; lon: number; height: number; at: string | null }
 
 /** GET /v1/health */
-export interface Health { ok: boolean; source: SourceStatus; clients: number; seq: number }
+export interface Health {
+  ok: boolean; source: SourceStatus;
+  /** When each list of stations was last read, or found unchanged. null: not yet. */
+  lists: Record<'stations' | 'registry' | 'seismographs' | 'streams' | 'gauges', string | null>;
+  clients: number; seq: number;
+}
 
 /** Every non-2xx answer. */
 export interface ApiError { error: { code: string; message: string } }

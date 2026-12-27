@@ -41,9 +41,11 @@ it the site works, but these are left out.
   and it is cleared when that page goes away.
 - **Live changes** come over one WebSocket (`lib/liveConnection.ts`, `composables/useQuakes.ts`); after 30 s without
   it, a visible page loads the list once a minute. The browser never asks
-  BMKG for its lists; it only loads its pictures. Recordings come from EarthScope, straight to the browser.
-- **Estimates** (arrival times without a recording, wave rings) are marked with `≈`, "expected" or a hollow
-  mark, and never shown as BMKG's.
+  BMKG for its lists; it only loads its pictures. Recordings come from EarthScope and IOC, straight to the browser.
+- **Stations and tide gauges** come from the API, which keeps their lists up to date: BMKG's stations in one answer, open
+  seismographs and gauges with the quake or tsunami they are near. The code holds no list (`test/seismographs.test.ts`).
+- **Estimates** (arrival times without a recording, wave rings) are marked with `≈`,
+  "expected" or a hollow mark, and never shown as BMKG's.
 - **The tsunami map** (`lib/tsunami/`): the colours are BMKG's model, read out of its small pictures by `picture.ts` and
   `field.ts` in a worker and drawn by `fieldLayer.ts`. The lines of the first wave and the moving front are calculated (≈,
   `travel.ts`, `frontLayer.ts`) from the depth of the sea in `public/data/sea-speed-*.webp`: NOAA's ETOPO1, a byte a

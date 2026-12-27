@@ -9,7 +9,7 @@ import { useMapHandle } from '~/composables/useMapHandle'
 import { useMapOverlay } from '~/composables/useMapOverlay'
 import { gaugeKey, type Step } from '~/lib/tsunami/events'
 import { createGaugeMarks, type GaugeView, type MapGauge } from '~/lib/tsunami/gaugeMarks'
-import { recordingOf } from '~/lib/tsunami/gauges'
+import { loadLevel, recordingOf } from '~/lib/tsunami/gauges'
 import { loadLayer } from '~/lib/tsunami/layers'
 import type { PlacedField } from '~/lib/tsunami/placed'
 import type { QuakeMapHandle } from '~/lib/map/quakeMap'
@@ -30,11 +30,13 @@ vi.mock('~/lib/tsunami/layers', () => ({ loadFront: vi.fn(async () => { throw ne
 vi.mock('~/components/tsunami/TsunamiOptions.vue', () => ({ default: {} }))
 
 const gauge = (name: string, lat: number, lon: number, height: number): TsunamiGauge => ({ name, lat, lon, height, at: '2026-08-14T22:58:00.000Z' })
-// August: none of BMKG's gauges is open, and Lembar on Lombok is the nearest that is
+// August: none of BMKG's gauges is open, and Lembar on Lombok is the nearest that is. The other two were for other events
 const MAUROLE = gauge('MAUROLE-ENDE', -8.5, 121.81, 0.94)
 const BULUKUMBA = gauge('BULUKUMBA', -5.54, 120.21, 0.54)
 const ENDS = [gauge('DOMPU', -8.3, 118.38, 0.17), gauge('BAKALANG-ALOR', -8.26, 124.23, 0.14)]
-const AUGUST = { id: 'a', state: 'ended', time: '2026-08-14T21:58:24.000Z', lat: -8.41, lon: 121.39, mag: 7.7, messages: [] } as unknown as TsunamiEvent
+const AUGUST = { id: 'a', state: 'ended', time: '2026-08-14T21:58:24.000Z', lat: -8.41, lon: 121.39, mag: 7.7, messages: [], openGauges: [
+  { code: 'TBSSI', name: 'Talengen', lat: 3.59, lon: 125.567, sensors: ['rad'] }, { code: 'lemba', name: 'Lembar', lat: -8.731, lon: 116.072, sensors: ['rad', 'prs', 'ras'] }, { code: 'bitu', name: 'Bitung', lat: 1.439, lon: 125.19, sensors: ['rad', 'prs', 'ras'] },
+] } as unknown as TsunamiEvent
 
 describe('marks on the map', () => {
   let marks: ReturnType<typeof createGaugeMarks>
@@ -155,7 +157,7 @@ describe('the map of an event', () => {
     choose('IOC lemba')
     await nextTick()
     expect(chosen.value).toBeNull()
-    expect(layers.setLine).toHaveBeenLastCalledWith(expect.objectContaining({ name: 'Lembar harbour, Lombok', height: null }), AUGUST, false)
+    expect(layers.setLine).toHaveBeenLastCalledWith(expect.objectContaining({ name: 'Lembar', height: null }), AUGUST, false)
     scope.stop()
     await open([MAUROLE]) // the box of the event is so small that Lembar would shrink it badly
     expect(page.value!.frame).toHaveLength(2)
@@ -253,8 +255,24 @@ describe('the recording', () => {
     const bitung = gauge('BITUNG', 1.45, 125.21, 0.29)
     expect(recordingOf(AUGUST, [talengen, bitung], bitung)).toMatchObject({ own: true, name: 'Bitung', key: gaugeKey(bitung) })
     expect(recordingOf(AUGUST, [MAUROLE, talengen], MAUROLE)).toMatchObject({ own: true, key: gaugeKey(talengen) })
-    const far = recordingOf(AUGUST, [MAUROLE], MAUROLE)
-    expect(far).toMatchObject({ own: false, name: 'Lembar harbour, Lombok' })
+    const far = recordingOf(AUGUST, [MAUROLE], MAUROLE)!
+    expect(far).toMatchObject({ own: false, name: 'Lembar' })
     expect(Math.round(far.km)).toBe(586)
+  })
+  it('is none while the service has no list of gauges yet', () => {
+    for (const openGauges of [undefined, []]) expect(recordingOf({ ...AUGUST, openGauges }, [MAUROLE], null)).toBeNull()
+  })
+  it.each([
+    ['the first sensor', 600, 1080, 600],
+    ['the other, where the first sent less than half as much', 500, 1080, 1080],
+    ['the only one that sent anything', 1080, 0, 1080],
+  ])('is that of %s', async (_, rad, prs, shown) => {
+    const quakeAt = Date.parse(AUGUST.time) + rad // each time another earthquake, as recordings are kept
+    const send = (sensor: string, count: number) => Array.from({ length: count }, (_, i) => ({ sensor, slevel: 1, stime: new Date(quakeAt - 8 * 3600e3 + i * 60e3).toISOString().slice(0, 19).replace('T', ' ') }))
+    const ask = vi.fn(async (_: string) => Response.json([...send('prs', prs), ...send('rad', rad), ...send('ras', 1080)]))
+    vi.stubGlobal('fetch', ask)
+    expect(await loadLevel(AUGUST.openGauges![1]!, quakeAt, false)).toHaveLength(shown)
+    expect(new URL(ask.mock.lastCall![0]).searchParams.getAll('includesensors[]')).toEqual(['rad', 'prs'])
+    vi.unstubAllGlobals()
   })
 })

@@ -1,15 +1,14 @@
 /* What the map should show besides the quakes. Pages and tabs say what they want here;
    QuakeMap.vue draws it, whenever it has loaded. Everything clears itself when the caller goes away. */
 
-import type { Quake } from '~/types/api'
+import type { Quake, Station } from '~/types/api'
 import { computed, onScopeDispose, ref, shallowRef, toValue, watchEffect, type Component, type MaybeRefOrGetter } from 'vue'
 import { loadStationHistory } from './useStationHistory'
 import type { Area } from '~/lib/area'
 import type { LatLon } from '~/lib/geo'
 import type { MmiTone } from '~/lib/shaking'
 
-export interface StationPin extends LatLon {
-  code: string
+export interface StationPin extends Omit<Station, 'name'> {
   title: string
   /** This quake at the station. */
   detail: string

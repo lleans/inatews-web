@@ -23,7 +23,7 @@ import WaterPicture from './WaterPicture.vue'
 const { event, gauges, recorded, unheard } = defineProps<{
   event: TsunamiEvent
   gauges: TsunamiGauge[]
-  recorded: Recording
+  recorded: Recording | null
   /** BMKG's newest messages may not have reached this page. */
   unheard: boolean
 }>()
@@ -31,25 +31,24 @@ const emit = defineEmits<{ name: [key: string] }>()
 /** On the map: the recording's gauge, while its heading or chart is pointed at. */
 const pointed = defineModel<string | null>('pointed', { required: true })
 function leave() {
-  if (pointed.value === recorded.key) pointed.value = null
+  if (pointed.value === recorded!.key) pointed.value = null
 }
 /** A finger points at nothing, so its tap keeps the name. */
 function tap(e: MouseEvent) {
-  if (e instanceof PointerEvent && e.pointerType === 'touch') emit('name', recorded.key)
+  if (e instanceof PointerEvent && e.pointerType === 'touch') emit('name', recorded!.key)
 }
 
 const quakeAt = computed(() => Date.parse(event.time))
 /** Named at the top, whatever else the reader points at or chooses. */
 const highest = computed(() => gauges[0] ?? null)
 /** Few recordings are public, so the one shown is not always the highest gauge's. Then it says so. */
-const other = computed(() => !highest.value || recorded.key !== gaugeKey(highest.value))
+const other = computed(() => !highest.value || recorded?.key !== gaugeKey(highest.value))
+/** The highest gauge as IOC lists it, which gives its place more exactly than BMKG. */
+const open = computed(() => highest.value && openGaugeAt(highest.value, event.openGauges))
 const note = computed(() => {
-  if (!other.value || (highest.value && openGaugeAt(highest.value))) return null
+  if (!recorded || !other.value || open.value) return null
   return `${recorded.own ? 'Public' : 'Nearest public'} recording, ${Math.round(recorded.km).toLocaleString('en')} km away`
 })
-
-/** IOC gives its gauges' places more exactly than BMKG. */
-const spot = computed(() => highest.value && (openGaugeAt(highest.value) ?? highest.value))
 
 const place = useTemplateRef('place')
 const visible = useElementVisibility(place)
@@ -62,7 +61,7 @@ async function load() {
   const mine = ++asked
   failed.value = false
   try {
-    const next = await loadLevel(recorded.gauge, quakeAt.value, event.state === 'active')
+    const next = await loadLevel(recorded!.gauge, quakeAt.value, event.state === 'active')
     if (mine === asked) readings.value = next
   } catch {
     if (mine === asked) failed.value = true
@@ -70,7 +69,7 @@ async function load() {
 }
 const wanted = ref(false)
 watch(visible, (now) => { if (now) wanted.value = true }, { immediate: true })
-watch([wanted, () => recorded.gauge.code, quakeAt, () => event.state === 'active'], ([now]) => {
+watch([wanted, () => recorded?.gauge.code, quakeAt, () => event.state === 'active'], ([now]) => {
   readings.value = null
   moment.value = null
   if (now) load()
@@ -82,7 +81,7 @@ useIntervalFn(() => { if (event.state === 'active' && visible.value && shown.val
 nameSources(() => (readings.value?.length ? [{ name: 'IOC', url: 'https://www.ioc-sealevelmonitoring.org' }] : []))
 
 const after = computed(() => (readings.value ?? []).filter(r => r.at >= quakeAt.value))
-const silent = computed(() => failed.value || (readings.value !== null && after.value.length < 2))
+const silent = computed(() => !recorded || failed.value || (readings.value !== null && after.value.length < 2))
 /** Its highest water, which the picture shows at rest. */
 const peak = computed(() => after.value.reduce<Reading | null>((best, r) => (best && best.level >= r.level ? best : r), null))
 const range = computed(() => ({ lowest: Math.min(0, ...after.value.map(r => r.level)), highest: peak.value?.level ?? 0 }))
@@ -106,7 +105,7 @@ const chart = useTemplateRef('chart')
         <p class="shrink-0 text-[52px] font-semibold leading-none tracking-tight tabular-nums lg:text-[68px]">{{ highest.height.toFixed(2) }} m</p>
         <p class="t-caption max-w-40 pb-1 text-right lg:pb-2">At the gauge, not on land</p>
       </div>
-      <PlaceHeading as="p" :at="spot">
+      <PlaceHeading as="p" :at="open ?? highest">
         <span lang="id">{{ gaugeName(highest.name) }}</span>
         <template v-if="highest.at" #description><p class="tabular-nums">{{ wibClock(highest.at) }} WIB</p></template>
       </PlaceHeading>
@@ -116,7 +115,8 @@ const chart = useTemplateRef('chart')
 
     <p v-if="event.state === 'active'" class="t-body font-medium">Calm water at a gauge does not mean the coast is safe.</p>
 
-    <section ref="place" class="space-y-4" @pointerenter="pointed = recorded.key" @pointerleave="leave" @focusin="byTab() && (pointed = recorded.key)" @focusout="leave" @click="tap">
+    <MissingNote v-if="!recorded">Recording unavailable</MissingNote>
+    <section v-else ref="place" class="space-y-4" @pointerenter="pointed = recorded.key" @pointerleave="leave" @focusin="byTab() && (pointed = recorded.key)" @focusout="leave" @click="tap">
       <!-- the highest gauge has its place at the top -->
       <PlaceHeading :at="other ? recorded.gauge : null">
         Recorded sea level

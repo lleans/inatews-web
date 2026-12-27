@@ -932,5 +932,194 @@
    "url": "https://bmkg-content-inatews.storage.googleapis.com/mt.bmg2026xzcq.png"
   }
  ],
- "narrativeHtml": "<p><strong>GEMPABUMI TEKTONIK M5,3 DI PULAUPANJANG, NUSA TENGGARA BARAT</strong><br><strong>TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p><br><br>Hari Selasa, 8 Desember 2026, pukul 08:03:46 WIB wilayah Pulau Panjang - Nusa Tenggara Barat diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter update dengan magnitudo <strong>M5,2</strong> pada kedalaman <strong>10 km</strong>. Episenter gempa bumi terletak pada koordinat 8,32° LS; 116,71° BT, atau tepatnya berlokasi di <strong>laut</strong> pada jarak 7 km utara SAMBELIA. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI</strong>.<br><br>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas sesar aktif. Hasil analisis mekanisme sumber menunjukkan bahwa gempabumi memiliki mekanisme sesar naik (<em>thrust fault</em>).<br><br>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:</p>\n<ol>\n<li>III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Kab. Lombok Utara, Kab. Lombok Timur, Kota Mataram, Kab.Lombok Barat, Kab. Sumbawa Barat dan Kab. Sumbawa</li>\n<li>II-III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Lombok Tengah dan Bima</li>\n</ol>\n<p><br>Hingga pukul 08:35 WIB, hasil monitoring BMKG menunjukkan tidak adanya aktivitas gempa bumi susulan (<em>aftershock</em>).<br><br>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat.<br><br>Himbauan kepada masyarakat:<br>1. Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.<br>2. Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.<br><br>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi seperti media sosial @infoBMKG, website www.bmkg.go.id atau https://inatews.bmkg.go.id/, dan Mobile Apps infobmkg atau wrs-bmkg.<br><br>Jakarta, 8 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG<br><br>Dr. WIJAYANTO, S.T., M.Sc.</p>"
+ "narrativeHtml": "<p><strong>GEMPABUMI TEKTONIK M5,3 DI PULAUPANJANG, NUSA TENGGARA BARAT</strong><br><strong>TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p><br><br>Hari Selasa, 8 Desember 2026, pukul 08:03:46 WIB wilayah Pulau Panjang - Nusa Tenggara Barat diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter update dengan magnitudo <strong>M5,2</strong> pada kedalaman <strong>10 km</strong>. Episenter gempa bumi terletak pada koordinat 8,32° LS; 116,71° BT, atau tepatnya berlokasi di <strong>laut</strong> pada jarak 7 km utara SAMBELIA. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI</strong>.<br><br>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas sesar aktif. Hasil analisis mekanisme sumber menunjukkan bahwa gempabumi memiliki mekanisme sesar naik (<em>thrust fault</em>).<br><br>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:</p>\n<ol>\n<li>III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Kab. Lombok Utara, Kab. Lombok Timur, Kota Mataram, Kab.Lombok Barat, Kab. Sumbawa Barat dan Kab. Sumbawa</li>\n<li>II-III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Lombok Tengah dan Bima</li>\n</ol>\n<p><br>Hingga pukul 08:35 WIB, hasil monitoring BMKG menunjukkan tidak adanya aktivitas gempa bumi susulan (<em>aftershock</em>).<br><br>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat.<br><br>Himbauan kepada masyarakat:<br>1. Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.<br>2. Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.<br><br>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi seperti media sosial @infoBMKG, website www.bmkg.go.id atau https://inatews.bmkg.go.id/, dan Mobile Apps infobmkg atau wrs-bmkg.<br><br>Jakarta, 8 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG<br><br>Dr. WIJAYANTO, S.T., M.Sc.</p>",
+ "seismographs": {
+  "stations": [
+   {
+    "code": "BYLI",
+    "name": "Bayan Nusa Tenggara Barat",
+    "lat": -8.227,
+    "lon": 116.42,
+    "publicData": false
+   },
+   {
+    "code": "WLTFM",
+    "name": "Wanasaba Lombok Timur NTB",
+    "lat": -8.518,
+    "lon": 116.541,
+    "publicData": false
+   },
+   {
+    "code": "USFM",
+    "name": "Utan Sumbawa Nusa Tenggara Barat",
+    "lat": -8.412,
+    "lon": 117.141,
+    "publicData": false
+   },
+   {
+    "code": "II.KAPI",
+    "name": "Kappang, Sulawesi, Indonesia",
+    "lat": -5.0142,
+    "lon": 119.7517,
+    "elevation": 300.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.XMI",
+    "name": "Christmas Island Airport",
+    "lat": -10.4501,
+    "lon": 105.6884,
+    "elevation": 252.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "S1.AUBRM",
+    "name": "Broome Senior High School",
+    "lat": -17.9565,
+    "lon": 122.2321,
+    "elevation": 20.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.SBM",
+    "name": "Sibu",
+    "lat": 2.4529,
+    "lon": 112.214,
+    "elevation": 237.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.KSM",
+    "name": "Kuching",
+    "lat": 1.4733,
+    "lon": 110.3083,
+    "elevation": 66.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "S1.AUKAR",
+    "name": "St Luke's College",
+    "lat": -20.752,
+    "lon": 116.8178,
+    "elevation": 45.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.FITZ",
+    "name": "Fitzroy Crossing",
+    "lat": -18.0982,
+    "lon": 125.6403,
+    "elevation": 110.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.PSAC1",
+    "name": "Pilbara Seismic Array Element C1",
+    "lat": -21.5337,
+    "lon": 119.8093,
+    "elevation": 303.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.KNRA",
+    "name": "Kununurra, WA",
+    "lat": -15.6769,
+    "lon": 128.7628,
+    "elevation": 126.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "S1.AUDHS",
+    "name": "Darwin High School",
+    "lat": -12.44,
+    "lon": 130.833,
+    "elevation": 26.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.GIRL",
+    "name": "Giralia, WA",
+    "lat": -22.643,
+    "lon": 114.234,
+    "elevation": 111.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.MTN",
+    "name": "Manton Dam, Northern Territory",
+    "lat": -12.8436,
+    "lon": 131.1327,
+    "elevation": 137.4,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "MS.UBIN",
+    "name": "Ubin",
+    "lat": 1.4179,
+    "lon": 103.9538,
+    "elevation": 26.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.KDU",
+    "name": "Kakadu, NT",
+    "lat": -12.6869,
+    "lon": 132.4727,
+    "elevation": 46.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "MY.KOM",
+    "name": "Kota Tinggi",
+    "lat": 1.7922,
+    "lon": 103.8467,
+    "elevation": 49.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "S1.AUKAT",
+    "name": "Katherine High School",
+    "lat": -14.4624,
+    "lon": 132.2829,
+    "elevation": 122.0,
+    "publicData": true,
+    "location": ""
+   }
+  ],
+  "networks": {
+   "AU": {
+    "name": "Australian National Seismograph Network",
+    "doi": "10.26186/144675"
+   },
+   "II": {
+    "name": "Global Seismograph Network - II",
+    "doi": "10.7914/SN/II"
+   },
+   "MS": {
+    "name": "Singapore Seismological Network"
+   },
+   "MY": {
+    "name": "Malaysian National Seismic Network"
+   },
+   "S1": {
+    "name": "Australian Seismometers in Schools",
+    "doi": "10.7914/SN/S1"
+   }
+  }
+ }
 }

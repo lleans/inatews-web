@@ -78,11 +78,17 @@ describe('stations', () => {
     expect(first).toEqual([expect.objectContaining({ code: 'S0', first: { label: expect.stringMatching(/^Station 0 · ≈ \d+ s$/), recorded: false } })])
   })
 
-  it('never takes a station that BMKG puts in the wrong place for the first or a nearest one', () => {
-    const rows = estimated.map((r, i) => (i ? r : { ...r, code: 'RTJN' }))
-    expect(firstStation(rows)?.code).toBe(estimated[1]!.code)
-    expect(stationGroups(rows).expected.map(r => r.code)).not.toContain('RTJN')
-    expect(firstRecorded([{ ...estimated[0]!, code: 'RTJN', pSeen: true }])).toBeUndefined()
+  it('never takes a station whose place is doubtful for the first or a nearest one, also when it has shaken', () => {
+    const [near, ...others] = stations as [Station, ...Station[]]
+    const doubtful: Station = { ...near, doubtful: true }
+    const rows = stationRows(quake, [doubtful, ...others], [], [])
+    expect(firstStation(rows)?.code).toBe('S1')
+    expect(stationGroups(rows).expected.map(r => r.code)).not.toContain('S0')
+    const { shaking: [shaken] } = quakeFile('20261208080640')
+    const recorded = stationRows(quake, [doubtful], [{ code: 'S0', p: quake.time, s: null, manual: false }], [{ ...shaken!, code: 'S0' }])
+    expect(recorded).toMatchObject([{ ...doubtful, name: shaken!.name, pSeen: true, measured: true }])
+    expect(firstRecorded(recorded)).toBeUndefined()
+    expect(stationPins(recorded, origin)).toMatchObject([{ code: 'S0', doubtful: true }])
   })
 
   it('drops the province from a station name', () => {

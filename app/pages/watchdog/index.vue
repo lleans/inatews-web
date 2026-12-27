@@ -32,7 +32,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
               <span class="size-2 shrink-0 rounded-full" :class="!a.on ? 'bg-muted-foreground/50' : a.hooks.some(h => h.last?.ok === false) ? 'bg-hot' : 'bg-ok'" aria-hidden="true" />
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-base font-semibold tracking-tight">{{ a.name }}</span>
-                <span class="t-caption block">{{ a.on ? '' : 'Off. ' }}{{ fromMag(a.minMag) }} {{ a.area.kind === 'near' ? `within ${NEAR_KM} km` : 'in a box' }}, {{ a.hooks.length }} {{ a.hooks.length === 1 ? 'webhook' : 'webhooks' }}<span v-if="a.on && a.hooks.some(h => h.last?.ok === false)" class="text-hot">. Last message failed</span></span>
+                <span class="t-caption block">{{ a.on ? '' : 'Off. ' }}{{ fromMag(a.minMag) }} {{ a.area.kind === 'near' ? `within ${NEAR_KM} km` : 'in a box' }}{{ a.maxDepth ? `, up to ${a.maxDepth} km deep` : '' }}, {{ a.hooks.length }} {{ a.hooks.length === 1 ? 'webhook' : 'webhooks' }}<span v-if="a.on && a.hooks.some(h => h.last?.ok === false)" class="text-hot">. Last message failed</span></span>
               </span>
               <ChevronRight class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </NuxtLink>

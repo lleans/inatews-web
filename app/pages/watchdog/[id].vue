@@ -3,6 +3,7 @@
 import { Check, Plus, Trash2 } from '@lucide/vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import AreaPicker from '~/components/alert/AreaPicker.vue'
+import DepthSlider from '~/components/alert/DepthSlider.vue'
 import BackLink from '~/components/BackLink.vue'
 import SidePanel from '~/components/SidePanel.vue'
 import Tip from '~/components/Tip.vue'
@@ -23,7 +24,7 @@ const fresh = route.params.id === 'new'
 const id = fresh ? newId() : String(route.params.id)
 const stored = computed(() => overview.value?.alerts.find(a => a.id === id))
 
-interface Draft { name: string, area: Area | null, minMag: number, on: boolean, hooks: WantedHook[] }
+interface Draft { name: string, area: Area | null, minMag: number, maxDepth?: number, on: boolean, hooks: WantedHook[] }
 const draft = ref<Draft | null>(null)
 const clean = ref('')
 const open = ref(0)
@@ -47,8 +48,8 @@ function begin() {
   const s = stored.value
   if (!overview.value || (!s && !fresh)) return
   draft.value = s
-    ? { name: s.name, area: s.area, minMag: s.minMag, on: s.on, hooks: s.hooks.map(h => ({ id: h.id, template: h.template })) }
-    : { name: '', area: null, minMag: 4, on: true, hooks: [newHook()] }
+    ? { name: s.name, area: s.area, minMag: s.minMag, maxDepth: s.maxDepth ?? undefined, on: s.on, hooks: s.hooks.map(h => ({ id: h.id, template: h.template })) }
+    : { name: '', area: null, minMag: 4, maxDepth: undefined, on: true, hooks: [newHook()] }
   clean.value = JSON.stringify(draft.value)
 }
 onMounted(() => { if (unlocked.value && !overview.value) load() })
@@ -130,7 +131,7 @@ useHead({ title: 'Watchdog', meta: [{ name: 'robots', content: 'noindex, nofollo
         </div>
 
         <div>
-          <AreaPicker v-model:area="draft.area" v-model:min-mag="draft.minMag" v-model:drawing="drawing" :note="early" />
+          <AreaPicker v-model:area="draft.area" v-model:min-mag="draft.minMag" v-model:drawing="drawing" :note="early"><DepthSlider v-model="draft.maxDepth" /></AreaPicker>
           <p class="t-caption mt-2" role="status">{{ !draft.area ? 'No area selected' : draft.area.kind === 'near' ? `Within ${NEAR_KM} km of ${draft.area.lat}, ${draft.area.lon}` : 'Inside the box on the map' }}</p>
         </div>
 

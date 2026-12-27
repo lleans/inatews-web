@@ -6,9 +6,8 @@ import { createRecorder, type Source } from '~/components/detail/seismograms/rec
 import { processTrace } from '~/components/detail/seismograms/trace'
 import { useSeismograms } from '~/components/detail/seismograms/useSeismograms'
 import { clearCount, span, verdictWords, type State } from '~/components/detail/seismograms/words'
-import { STATIONS } from '~/lib/seismo/openStations'
 import { fetchRecords, pictureOf } from '~/lib/seismo/waveforms'
-import type { Quake } from '~/types/api'
+import type { Quake, Seismograph } from '~/types/api'
 
 // the made-up service answers records as JSON instead of miniSEED
 vi.mock('~/lib/seismo/miniseed', async original => ({
@@ -17,6 +16,11 @@ vi.mock('~/lib/seismo/miniseed', async original => ({
 }))
 
 const NOW = Date.parse('2026-12-23T10:00:00Z')
+const station = (code: string, lat: number, lon: number, publicData = true): Seismograph => ({ code, name: code, lat, lon, publicData, ...(publicData && { location: '00' }) })
+const STATIONS = [
+  station('II.KAPI', -5.0142, 119.7517), station('MY.SBM', 2.4529, 112.214), station('MY.KSM', 1.4733, 110.3083), station('IU.DAV', 7.0697, 125.5791),
+  station('AU.KNRA', -15.6769, 128.7628), station('PS.KOR', 7.3436, 134.4741),
+]
 const kapi = STATIONS[0]!
 const never = new AbortController().signal
 
@@ -24,9 +28,10 @@ interface Request { sta: string, start: number, end: number, at: number, signal:
 let requests: Request[] = []
 let open = 0
 let mostOpen = 0
-/** How the service answers: after how long, with which status, which stations have nothing, the level of the samples, and
-    when the recordings stop. */
-let service = { delay: 2000, status: 200, empty: new Set<string>(), level: 0, stops: Infinity }
+/** How the service answers: after how long, with which status, which stations have nothing, the level of the samples, how
+    many different values they have, and when the recordings stop. */
+const USUAL = { delay: 2000, status: 200, empty: new Set<string>(), level: 0, values: 101, stops: Infinity }
+let service = USUAL
 
 function serve(input: string | URL, init?: RequestInit) {
   const query = new URL(input).searchParams
@@ -35,12 +40,12 @@ function serve(input: string | URL, init?: RequestInit) {
   const request = { sta: query.get('sta')!, start, end, at: Date.now(), signal }
   requests.push(request)
   mostOpen = Math.max(mostOpen, ++open)
-  const { delay, status, empty, level, stops } = service
+  const { delay, status, empty, level, values, stops } = service
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       open -= 1
       const until = Math.min(end, stops, Date.now() - 20e3) // data reaches the service 20 s late
-      const records = empty.has(request.sta) || until <= start ? [] : [{ start, rate: 1, samples: Array(Math.floor((until - start) / 1000)).fill(level) }]
+      const records = empty.has(request.sta) || until <= start ? [] : [{ start, rate: 1, samples: Array.from({ length: (until - start) / 1000 }, (_, i) => level + (37 * i) % values) }]
       const answer = end > start ? status : 400 // as EarthScope does
       resolve({ status: answer, ok: answer === 200, arrayBuffer: async () => new TextEncoder().encode(JSON.stringify(records)).buffer })
     }, delay)
@@ -60,7 +65,7 @@ beforeEach(() => {
   requests = []
   open = 0
   mostOpen = 0
-  service = { delay: 2000, status: 200, empty: new Set(), level: 0, stops: Infinity }
+  service = { ...USUAL }
 })
 afterEach(() => {
   vi.useRealTimers()
@@ -96,7 +101,7 @@ describe('fetching', () => {
   })
 
   it('makes at most 3 requests at once', async () => {
-    const all = STATIONS.slice(0, 8).map((s, i) => fetchRecords(s, ...window(2000 + i), never))
+    const all = Array.from({ length: 8 }, (_, i) => fetchRecords(kapi, ...window(2000 + i), never))
     await wait(10)
     await Promise.all(all)
     expect(requests).toHaveLength(8)
@@ -115,6 +120,22 @@ describe('fetching', () => {
     await expect(ask(500, 3001)).rejects.toThrow('the data service answered 500')
     vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')))
     await expect(fetchRecords(kapi, ...window(3002), never)).rejects.toThrow('could not be reached')
+  })
+
+  it.each([
+    ['a flat line, which a dead instrument goes on sending', 17, 2400, 0],
+    ['a quiet instrument', 54, 2400, 1],
+    ['too little to tell', 1, 199, 1],
+  ])('answers for %s: %i different values in %i samples, %i record', async (_, values, seconds, records) => {
+    service.values = values
+    const start = NOW - 20_000e3 - values * 1000
+    const got = fetchRecords(kapi, start, start + seconds * 1000, never)
+    await wait(2)
+    await expect(got).resolves.toHaveLength(records)
+  })
+
+  it('writes the location code of a station without one as EarthScope does', () => {
+    expect(new URL(pictureOf({ ...kapi, location: '' }, NOW - 600e3, NOW, null)).searchParams.get('loc')).toBe('--')
   })
 
   it('asks a busy service again after a pause', async () => {
@@ -159,7 +180,7 @@ describe('fetching', () => {
 describe('following a quake live', () => {
   const made: ReturnType<typeof createRecorder>[] = []
   function record(source: Source) {
-    const recorder = createRecorder(source, () => {}, 4)
+    const recorder = createRecorder(source, STATIONS, () => {}, 4)
     made.push(recorder)
     recorder.start()
     return recorder
@@ -239,7 +260,7 @@ describe('following a quake live', () => {
     const recorder = record(source)
     await wait(30)
     const before = recorder.snapshot().shown[0]!
-    recorder.update({ ...source, time: new Date(Date.parse(source.time) - 20e3).toISOString() })
+    recorder.update({ ...source, time: new Date(Date.parse(source.time) - 20e3).toISOString() }, STATIONS)
     const after = recorder.snapshot().shown[0]!
     expect(after.p).toBe(before.p - 20e3)
     expect(after.recording).toMatchObject({ busy: true, status: 'ok' })
@@ -250,11 +271,20 @@ describe('following a quake live', () => {
     const source = quake(60)
     const recorder = record(source)
     await wait(30)
-    recorder.update({ ...source, lat: 6, lon: 125 })
+    recorder.update({ ...source, lat: 6, lon: 125 }, STATIONS.slice(1).map(s => ({ ...s }))) // from a new answer
     const [davao, koror] = recorder.snapshot().shown
-    expect([davao, koror].map(s => s!.station.sta)).toEqual(['DAV', 'KOR'])
+    expect([davao, koror].map(s => s!.station.code)).toEqual(['IU.DAV', 'PS.KOR'])
     expect(davao!.recording).toMatchObject({ status: 'ok' }) // was among the four nearest to the first place
     expect(koror!.recording).toMatchObject({ status: 'loading' })
+  })
+
+  it('asks nothing of a station whose recordings are not public', async () => {
+    const recorder = createRecorder(quake(60), [station('RNFM', -5.1, 120.1, false), ...STATIONS], () => {}, 4)
+    made.push(recorder)
+    recorder.start()
+    await wait(30)
+    expect(recorder.snapshot().without.map(s => [s.station.code, s.recording])).toEqual([['RNFM', null]])
+    expect(requests.map(r => r.sta)).toEqual(['KAPI', 'SBM', 'KSM', 'DAV'])
   })
 
   it('passes over a station with nothing and takes the next, until Live is pressed again', async () => {
@@ -263,18 +293,18 @@ describe('following a quake live', () => {
     await wait(30)
     const view = recorder.snapshot()
     expect(view.live).toBe(false)
-    expect(view.empty.map(s => s.station.sta)).toEqual(['KAPI'])
+    expect(view.without.map(s => s.station.code)).toEqual(['II.KAPI'])
     expect(view.shown).toHaveLength(4)
     service.empty = new Set()
     recorder.follow(true)
     await wait(30)
-    expect(recorder.snapshot().shown[0]!.station.sta).toBe('KAPI')
+    expect(recorder.snapshot().shown[0]!.station.code).toBe('II.KAPI')
   })
 
   it('passes over it again, back at the quake after Live', async () => {
     service.empty = new Set(['KAPI'])
     const recorder = record(quake(60))
-    const seen = () => recorder.snapshot().shown.map(s => [s.station.sta, s.recording!.status])
+    const seen = () => recorder.snapshot().shown.map(s => [s.station.code, s.recording!.status])
     await wait(30)
     const before = seen()
     recorder.follow(true)
@@ -293,7 +323,7 @@ describe('the row of a station, and the same recording drawn by EarthScope', () 
   function open(source: Source) {
     const made = effectScope()
     scope.stop = () => made.stop()
-    const { rows, raw, view } = made.run(() => useSeismograms(() => source as Quake, 1))!
+    const { rows, raw, view } = made.run(() => useSeismograms(() => ({ quake: source as Quake, seismographs: { stations: STATIONS, networks: {} } }), 1))!
     const address = () => new URL(rows.value[0]!.source).searchParams
     const time = (name: string) => Date.parse(`${address().get(name)}Z`)
     return { rows, raw, view, address, time }

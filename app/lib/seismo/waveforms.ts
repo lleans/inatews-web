@@ -1,7 +1,7 @@
-/* Recordings of the open stations, straight from EarthScope (BMKG's own need an account). */
+/* Public recordings, straight from EarthScope (BMKG's own need an account). */
 
+import type { Seismograph } from '~/types/api'
 import { readRecords } from './miniseed'
-import type { OpenStation } from './openStations'
 import type { Band } from './signal'
 
 export type Records = ReturnType<typeof readRecords>
@@ -38,16 +38,23 @@ async function limited<T>(signal: AbortSignal, task: () => Promise<T>): Promise<
 }
 
 const stamp = (ms: number) => new Date(ms).toISOString().slice(0, 19)
-const about = ({ net, sta, loc }: OpenStation, from: number, to: number) =>
-  `net=${net}&sta=${sta}&loc=${loc}&cha=BHZ&starttime=${stamp(from)}&endtime=${stamp(to)}`
+const about = ({ code, location }: Seismograph, from: number, to: number) =>
+  `net=${code.replace('.', '&sta=')}&loc=${location || '--'}&cha=BHZ&starttime=${stamp(from)}&endtime=${stamp(to)}`
 
 /** The address of the same recording as a picture drawn by EarthScope, with the same kind of filter; `band` null is none.
     Documented at https://service.earthscope.org/irisws/timeseriesplot/1/ */
-export const pictureOf = (station: OpenStation, from: number, to: number, band: Band | null) =>
+export const pictureOf = (station: Seismograph, from: number, to: number, band: Band | null) =>
   `${PICTURE}?${about(station, from, to)}&demean=true${band ? `&bp=${band.lo}-${band.hi}` : ''}`
 
-/** miniSEED records for one station and time range; [] when the service has none. Errors are in plain words. */
-export function fetchRecords(station: OpenStation, from: number, to: number, signal: AbortSignal): Promise<Records> {
+/** A dead instrument goes on sending: a flat line, with 17 different values or fewer among the first 2,400. A quiet one has
+    54 or more among the first 200 already (228 recordings, 2026-12-26). */
+function isFlat(records: Records): boolean {
+  const first = records.flatMap(r => [...r.samples]).slice(0, 2400)
+  return first.length >= 200 && new Set(first).size < 30
+}
+
+/** miniSEED records for one station and time range; [] when there are none, or only a flat line. Errors are in plain words. */
+export function fetchRecords(station: Seismograph, from: number, to: number, signal: AbortSignal): Promise<Records> {
   const url = `${SERVICE}?${about(station, from, to)}&nodata=404`
   const known = cache.get(url)
   if (known) return Promise.resolve(known)
@@ -69,6 +76,7 @@ export function fetchRecords(station: OpenStation, from: number, to: number, sig
       if (res.status !== 404 && res.status !== 204) {
         if (!res.ok) throw new Error(`the data service answered ${res.status}`)
         records = readRecords(await res.arrayBuffer())
+        if (isFlat(records)) records = []
       }
     } catch (e) {
       if (signal.aborted) throw e

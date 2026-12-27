@@ -750,5 +750,194 @@
    "url": "https://bmkg-content-inatews.storage.googleapis.com/mt.bmg2026yzik.png"
   }
  ],
- "narrativeHtml": "<p></p>\n<p><strong>GEMPABUMI TEKTONIK M5,1 DI SELAT SUNDA, LAMPUNG, TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p> </p>\n<p>Hari Selasa, 22 Desember 2026, pukul 16.30.16 WIB, wilayah Selat Sunda diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter <em>update</em> dengan magnitudo <strong>M5,1</strong> pada kedalaman <strong>48 km</strong>. Episenter gempa bumi terletak pada koordinat 6,26° LS ; 104,24° BT, atau tepatnya berlokasi di <strong>laut</strong> 99 km barat daya Tanggamus, Lampung. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI</strong>.</p>\n<p>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas subduksi Lempeng Indo-Australia yang menunjam di bawah Lempeng Eurasia. Hasil analisis mekanisme sumber menunjukkan bahwa gempa bumi memiliki mekanisme sesar naik (<em>thrust fault</em>).</p>\n<p>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:</p>\n<ol>\n<li>III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Bengkunat, Pematang Sawa, Lemong, Liwa.</li>\n<li>II MMI (<strong>Getaran dirasakan oleh beberapa orang, benda-benda ringan yang digantung bergoyang</strong>) di Semaka.</li>\n</ol>\n<p>Hingga pukul 16.50.00 WIB, hasil monitoring BMKG belum menunjukkan adanya aktivitas gempa bumi susulan (<em>aftershock</em>).</p>\n<p>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat. Imbauan kepada masyarakat:</p>\n<ol>\n<li>Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.</li>\n<li>Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.</li>\n</ol>\n<p>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi (Instagram/Twitter @infoBMKG), website (http://www.bmkg.go.id atau https://inatews.bmkg.go.id/web/detail?name=20261222163258&amp;day=578), telegram channel (https://t.me/InaTEWS_BMKG) atau melalui Mobile Apps (IOS dan Android): wrs-bmkg atau infobmkg.*</p>\n<h4> </h4>\n<p>Jakarta, 22 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG</p>\n<h4><br><strong>Dr. WIJAYANTO, S.T., M.Sc.</strong></h4>\n<p> </p>"
+ "narrativeHtml": "<p></p>\n<p><strong>GEMPABUMI TEKTONIK M5,1 DI SELAT SUNDA, LAMPUNG, TIDAK BERPOTENSI TSUNAMI</strong></p>\n<p> </p>\n<p>Hari Selasa, 22 Desember 2026, pukul 16.30.16 WIB, wilayah Selat Sunda diguncang gempa bumi tektonik. Hasil analisis BMKG menunjukkan gempa bumi ini memiliki parameter <em>update</em> dengan magnitudo <strong>M5,1</strong> pada kedalaman <strong>48 km</strong>. Episenter gempa bumi terletak pada koordinat 6,26° LS ; 104,24° BT, atau tepatnya berlokasi di <strong>laut</strong> 99 km barat daya Tanggamus, Lampung. Hasil pemodelan tsunami menunjukkan bahwa gempa bumi ini <strong>TIDAK BERPOTENSI TSUNAMI</strong>.</p>\n<p>Dengan memperhatikan lokasi episenter dan kedalaman hiposenternya, gempa bumi yang terjadi merupakan jenis gempa bumi dangkal akibat aktivitas subduksi Lempeng Indo-Australia yang menunjam di bawah Lempeng Eurasia. Hasil analisis mekanisme sumber menunjukkan bahwa gempa bumi memiliki mekanisme sesar naik (<em>thrust fault</em>).</p>\n<p>Berdasarkan laporan masyarakat, gempa bumi ini dirasakan dengan skala intensitas:</p>\n<ol>\n<li>III MMI (<strong>Getaran dirasakan nyata dalam rumah. Terasa getaran seakan akan truk berlalu</strong>) di Bengkunat, Pematang Sawa, Lemong, Liwa.</li>\n<li>II MMI (<strong>Getaran dirasakan oleh beberapa orang, benda-benda ringan yang digantung bergoyang</strong>) di Semaka.</li>\n</ol>\n<p>Hingga pukul 16.50.00 WIB, hasil monitoring BMKG belum menunjukkan adanya aktivitas gempa bumi susulan (<em>aftershock</em>).</p>\n<p>BMKG akan terus memonitor aktivitas gempa bumi susulan serta menyampaikan pemutakhiran informasi kepada stakeholder dan masyarakat. Imbauan kepada masyarakat:</p>\n<ol>\n<li>Tetap tenang dan tidak terpengaruh oleh isu yang tidak dapat dipertanggungjawabkan kebenarannya.</li>\n<li>Menghindari bangunan yang retak atau rusak diakibatkan oleh gempa bumi.</li>\n</ol>\n<p>Pastikan informasi resmi hanya bersumber dari BMKG yang disebarkan melalui kanal komunikasi resmi yang telah terverifikasi (Instagram/Twitter @infoBMKG), website (http://www.bmkg.go.id atau https://inatews.bmkg.go.id/web/detail?name=20261222163258&amp;day=578), telegram channel (https://t.me/InaTEWS_BMKG) atau melalui Mobile Apps (IOS dan Android): wrs-bmkg atau infobmkg.*</p>\n<h4> </h4>\n<p>Jakarta, 22 Desember 2026<br>Direktur Gempabumi dan Tsunami BMKG</p>\n<h4><br><strong>Dr. WIJAYANTO, S.T., M.Sc.</strong></h4>\n<p> </p>",
+ "seismographs": {
+  "stations": [
+   {
+    "code": "PSSM",
+    "name": "Pematang Sawah Lampung",
+    "lat": -5.864,
+    "lon": 104.695,
+    "publicData": false
+   },
+   {
+    "code": "BBSR",
+    "name": "REIS Bengkunat",
+    "lat": -5.524,
+    "lon": 104.234,
+    "publicData": false
+   },
+   {
+    "code": "KASI",
+    "name": "Kota Agung Lampung",
+    "lat": -5.5236,
+    "lon": 104.4967,
+    "publicData": false
+   },
+   {
+    "code": "AU.XMI",
+    "name": "Christmas Island Airport",
+    "lat": -10.4501,
+    "lon": 105.6884,
+    "elevation": 252.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "MS.UBIN",
+    "name": "Ubin",
+    "lat": 1.4179,
+    "lon": 103.9538,
+    "elevation": 26.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.KOM",
+    "name": "Kota Tinggi",
+    "lat": 1.7922,
+    "lon": 103.8467,
+    "elevation": 49.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "II.COCO",
+    "name": "West Island, Cocos (Keeling) Islands",
+    "lat": -12.1901,
+    "lon": 96.8349,
+    "elevation": 1.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "MY.KSM",
+    "name": "Kuching",
+    "lat": 1.4733,
+    "lon": 110.3083,
+    "elevation": 66.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.IPM",
+    "name": "Ipoh",
+    "lat": 4.4795,
+    "lon": 101.0255,
+    "elevation": 247.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.SBM",
+    "name": "Sibu",
+    "lat": 2.4529,
+    "lon": 112.214,
+    "elevation": 237.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "MY.KUM",
+    "name": "Kulim",
+    "lat": 5.2902,
+    "lon": 100.6492,
+    "elevation": 74.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "II.KAPI",
+    "name": "Kappang, Sulawesi, Indonesia",
+    "lat": -5.0142,
+    "lon": 119.7517,
+    "elevation": 300.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "S1.AUKAR",
+    "name": "St Luke's College",
+    "lat": -20.752,
+    "lon": 116.8178,
+    "elevation": 45.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.GIRL",
+    "name": "Giralia, WA",
+    "lat": -22.643,
+    "lon": 114.234,
+    "elevation": 111.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "S1.AUCAR",
+    "name": "St Mary Star of the Sea",
+    "lat": -24.8851,
+    "lon": 113.6586,
+    "elevation": 17.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "S1.AUBRM",
+    "name": "Broome Senior High School",
+    "lat": -17.9565,
+    "lon": 122.2321,
+    "elevation": 20.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.PSAC1",
+    "name": "Pilbara Seismic Array Element C1",
+    "lat": -21.5337,
+    "lon": 119.8093,
+    "elevation": 303.0,
+    "publicData": true,
+    "location": "00"
+   },
+   {
+    "code": "AU.FITZ",
+    "name": "Fitzroy Crossing",
+    "lat": -18.0982,
+    "lon": 125.6403,
+    "elevation": 110.0,
+    "publicData": true,
+    "location": ""
+   },
+   {
+    "code": "AU.MEEK",
+    "name": "Meekatharra, Western Australia",
+    "lat": -26.638,
+    "lon": 118.615,
+    "elevation": 530.0,
+    "publicData": true,
+    "location": "00"
+   }
+  ],
+  "networks": {
+   "AU": {
+    "name": "Australian National Seismograph Network",
+    "doi": "10.26186/144675"
+   },
+   "II": {
+    "name": "Global Seismograph Network - II",
+    "doi": "10.7914/SN/II"
+   },
+   "MS": {
+    "name": "Singapore Seismological Network"
+   },
+   "MY": {
+    "name": "Malaysian National Seismic Network"
+   },
+   "S1": {
+    "name": "Australian Seismometers in Schools",
+    "doi": "10.7914/SN/S1"
+   }
+  }
+ }
 }

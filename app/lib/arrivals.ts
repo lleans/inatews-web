@@ -29,7 +29,7 @@ export function stationRows(quake: Quake, stations: Station[], picks: Arrivals['
   for (const { code, name, lat, lon } of shaking) {
     // the reviewed list has fuller names, but its coordinates only matter for stations not listed elsewhere
     const known = all.get(code)
-    all.set(code, { code, name: name || known?.name || code, lat: known?.lat ?? lat, lon: known?.lon ?? lon })
+    all.set(code, { code, lat, lon, ...known, name: name || known?.name || code })
   }
   return [...all.values()].map((station) => {
     const km = haversine(quake, station)

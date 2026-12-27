@@ -31,6 +31,14 @@ describe('the heading of a place with an instrument', () => {
     mount(() => h(PlaceHeading, { at: { lat: -8.731, lon: 116.072 } }, { default: () => 'Recorded sea level', description: () => h('p', 'Lembar harbour, Lombok') }))
     expect(said()).toEqual(['Recorded sea level', 'Lembar harbour, Lombok', '8.731° S, 116.072° E, open in Google Maps'])
   })
+  it.each([
+    [{ elevation: 304.6 }, '305 m elevation'], [{ elevation: 1250 }, '1,250 m elevation'], [{ elevation: -7.7 }, 'under 10 m elevation'], [{ elevation: -2907 }, '−2,907 m elevation'],
+    [{ elevation: 0 }, 'under 10 m elevation'], [{}, ''],
+  ])('says beside the coordinates how high a station stands, as its network publishes it: %o', (known, words) => {
+    mount(() => h(PlaceHeading, { at: { lat: -8.731, lon: 116.072, ...known } }, () => 'Lembar'))
+    expect(document.querySelector('a')!.parentElement!.textContent).toBe(`8.731° S, 116.072° E${words}`)
+    expect(all('button')).toEqual([])
+  })
   it('does without what is not known', () => {
     mount(() => h(PlaceHeading, null, () => 'Station'))
     expect(said()).toEqual(['Station'])
@@ -40,7 +48,7 @@ describe('the heading of a place with an instrument', () => {
 describe('the heading of a trace', () => {
   const SOURCE = 'https://example.org/recording'
   const row = (source: string) => ({
-    code: 'II.KAPI', place: 'Kappang, South Sulawesi', net: 'II', lat: -5.0142, lon: 119.7517, km: 648, marks: [], trace: null, end: 0, note: '',
+    code: 'II.KAPI', place: 'Kappang, South Sulawesi', lat: -5.0142, lon: 119.7517, km: 648, marks: [], trace: null, end: 0, note: '',
     words: 'Loading', state: 'loading', waiting: 'Loading…', label: '', source,
   }) as unknown as Row
   const show = (source: string, more = {}) => mount(() => h(TraceRow, { row: row(source), from: 0, to: 1, ...more }))
@@ -71,7 +79,7 @@ describe('the heading of a trace', () => {
     expect(all('div').find(el => el.textContent === 'Loading…')!.closest('[inert]')).not.toBeNull()
   })
   function stack() {
-    mount(() => h(TraceStack, { rows: [row(SOURCE)], view: { from: 0, to: 600e3, origin: 0, rolling: false } as Snapshot, age: () => '', active: null }))
+    mount(() => h(TraceStack, { rows: [row(SOURCE)], without: [], view: { from: 0, to: 600e3, origin: 0, rolling: false } as Snapshot, age: () => '', active: null }))
     return document.querySelector('[role=group]')!
   }
   it('gives the time under the pointer, but not over a link, which says something itself', async () => {
@@ -116,7 +124,7 @@ describe('the recorded sea level', () => {
     })
     mount(() => h(EventWater, { event, gauges, recorded, unheard: false, pointed: null }))
     await settle()
-    const WORDS = ['Recorded sea level', 'Lembar harbour, Lombok', 'Nearest public recording, 586 km away', '8.731° S, 116.072° E, open in Google Maps']
+    const WORDS = ['Recorded sea level', 'Lembar', 'Nearest public recording, 586 km away', '8.731° S, 116.072° E, open in Google Maps']
     const section = () => all('section').at(-1)!
     const heading = document.querySelector('section:last-of-type h2')!
     const words = () => said().filter(w => WORDS.includes(w))

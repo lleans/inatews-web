@@ -7,7 +7,8 @@ export type WatchEvent = 'quake' | 'tsunami'
 export interface Sent { at: string, ok: boolean, note: string }
 /** `address` is only its host and end: the API never gives the whole one back. */
 export interface Hook { id: string, address: string, template: string, last: Sent | null }
-export interface Watch { id: string, name: string, area: Area, minMag: number, on: boolean, hooks: Hook[] }
+/** `maxDepth`: in km; none for any depth. */
+export interface Watch { id: string, name: string, area: Area, minMag: number, maxDepth?: number | null, on: boolean, hooks: Hook[] }
 export interface Preset { name: string, text: string }
 /** `early`: how far below an alert's minimum BMKG's first value of a quake counts. */
 export interface Overview { alerts: Watch[], presets: Preset[], sample: Record<string, unknown>, early?: number }
