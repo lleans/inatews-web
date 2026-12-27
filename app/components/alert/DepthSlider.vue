@@ -1,19 +1,19 @@
 <script setup lang="ts">
-/* Down to which depth, in steps of 25 km. The last step is no limit. */
+/* Down to which depth, in steps of 15 km. The last step is no limit. */
 import { computed } from 'vue'
 import StepSlider from './StepSlider.vue'
 
-const [STEP, ANY] = [25, 325]
+const [STEP, ANY] = [15, 315]
 
-/** In km. undefined: any depth. */
+/** In km. undefined: any depth. A stored one may lie between two steps, and is kept until the thumb is moved. */
 const depth = defineModel<number | undefined>({ required: true })
 const at = computed({
   get: () => depth.value ?? ANY,
   set: (km) => { depth.value = km < ANY ? km : undefined },
 })
 const words = computed(() => (depth.value === undefined ? 'Any' : `${depth.value} km`))
-/** 300 has no room beside "Any". */
-const mark = (km: number) => (km === ANY ? 'Any' : km % 50 === 0 && km < 300 ? String(km) : '')
+/** Every fourth step: 300 has no room beside "Any". */
+const mark = (km: number) => (km === ANY ? 'Any' : km % 60 === 0 && km < 300 ? String(km) : '')
 </script>
 
 <template>

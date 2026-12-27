@@ -26,13 +26,19 @@ describe('the depth slider', () => {
   it('stands at its end without a limit, and says so', async () => {
     await mount()
     expect([thumb().getAttribute('aria-valuetext'), thumb().getAttribute('aria-describedby')]).toEqual(['Any', null])
-    expect(document.body.textContent).toBe('Maximum depthAny50100150200250Any')
+    expect(document.body.textContent).toBe('Maximum depthAny60120180240Any')
   })
 
-  it('goes from no limit to 300 km and back, in steps of 25', async () => {
+  it('goes from no limit to 300 km and back, in steps of 15', async () => {
     await mount()
-    expect([await press('ArrowLeft'), await press('ArrowLeft'), await press('ArrowRight'), await press('ArrowRight')]).toEqual([300, 275, 300, undefined])
-    expect([await press('Home'), await press('ArrowLeft'), await press('End')]).toEqual([25, 25, undefined])
+    expect([await press('ArrowLeft'), await press('ArrowLeft'), await press('ArrowRight'), await press('ArrowRight')]).toEqual([300, 285, 300, undefined])
+    expect([await press('Home'), await press('ArrowLeft'), await press('End')]).toEqual([15, 15, undefined])
+  })
+
+  it('shows a stored value that is no step as it is, and goes on from there in steps', async () => {
+    await mount(100)
+    expect([thumb().getAttribute('aria-valuetext'), depth.value]).toEqual(['100 km', 100])
+    expect((await press('ArrowRight'))! % 15).toBe(0)
   })
 
   it('says with a limit that tsunami warnings come all the same', async () => {
